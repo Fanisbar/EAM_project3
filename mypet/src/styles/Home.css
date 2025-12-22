@@ -16,7 +16,7 @@ html, body {
 	width: 100%;
 	padding: 120px 80px;
 
-	background-image: url('./media/home_hero_image.png');
+	background-image: url('../media/home_hero_image.png');
 	background-size: contain;
 	background-position: center;
 	background-repeat: no-repeat;
@@ -33,7 +33,7 @@ html, body {
 	font-weight: 800;
 	color: #000000;
 	line-height: 1.15;
-	max-width: 520px;
+	max-width: 600px;
 	margin-bottom: 16px;
 }
 
@@ -47,7 +47,7 @@ html, body {
 	background-color: #8d8d8d;
 	color: #ffffff;
 
-	width: 600px;
+	width: 350px;
 	padding: 24px 20px;
 	margin-top: 40px;
 
@@ -90,7 +90,7 @@ html, body {
 	transition: background-color 0.1s ease;
 }
 
-.keep_button:hover {
+.not_keep_button:hover {
 	background-color: #34a443;
 }
 
