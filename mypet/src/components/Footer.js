@@ -1,5 +1,6 @@
 import React from 'react';
 import '../styles/Footer.css';
+import { Link } from "react-router-dom";
 
 function Footer() {
   return (
@@ -71,24 +72,23 @@ function Footer() {
           ))}
 
           <h3 className="section-spacing">Σχετικά με εμάς</h3>
-          {[
-            'Ποιοι είμαστε',
-            'Αποστολή & Όραμα',
-            'Η Ομάδα μας',
-            'Συνεργασίες',
-          ].map((item) => (
-            <a key={item} href="#" className="footer-link">
-              {item}
-            </a>
-          ))}
+          <Link to="/about" className="footer-link">
+            Ποιοι είμαστε
+          </Link>
+
+          <a href="#" className="footer-link">Αποστολή & Όραμα</a>
+          <a href="#" className="footer-link">Η Ομάδα μας</a>
+          <a href="#" className="footer-link">Συνεργασίες</a>
+
         </div>
       </div>
 
       {/* Bottom Section */}
       <div className="footer-bottom">
-        <a href="/contact" className="footer-cta">
+        <Link to="/contact" className="footer-cta">
           Έχετε πρόβλημα; <span>Επικοινωνήστε μαζί μας!</span>
-        </a>
+        </Link>
+
 
         <p className="footer-copy">
           © 2025 MyPet. Όλα τα δικαιώματα διατηρούνται. Προστατεύουμε τα δεδομένα
