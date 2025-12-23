@@ -20,7 +20,7 @@ function Home() {
 			</div>
 
 			<div className="Found_pet">
-				<p className="found_text">Βρήκες χαμμένο κατοικίδιο;</p>
+				<p className="found_text">Βρήκες χαμένο κατοικίδιο;</p>
 				<button className="keep_button" onClick={() => navigate("vet_search")}>
 					Αναζήτησε κτηνίατρο
 				</button>
