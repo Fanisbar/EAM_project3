@@ -16,9 +16,10 @@ html, body {
 	width: 100%;
 	padding: 120px 80px;
 
-	background-image: url('../media/home_hero_image.png');
-	background-size: contain;
-	background-position: center;
+	background-image: url('../media/home_hero_image2.png');
+	background-size: 100% auto;
+	/* 70px should be changed once the header is added, so that the background photo starts just after the header */
+	background-position: center 70px;
 	background-repeat: no-repeat;
 
 	display: flex;
@@ -111,6 +112,100 @@ html, body {
 
 .keep_button:hover {
 	background-color: #34a443;
+}
+
+.InfoSectionContainer {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 200px;
+    width: 100%;
+    margin-top: 100px;
+    flex-wrap: wrap;
+}
+
+.InfoColumn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 400px;
+}
+
+.InfoIcon {
+    height: 100px;
+    width: auto;
+    margin-bottom: 0px;
+}
+
+.InfoColumn h3 {
+    font-size: 24px;
+    font-weight: 730;
+    margin-bottom: 20px;
+    color: #000000;
+}
+
+.FeatureList {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.FeatureItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    padding: 5px;
+    border-radius: 8px;
+}
+
+.FeatureItem:hover {
+    background-color: rgba(59, 181, 74, 0.1);
+    transform: translateX(5px);
+}
+
+.FeatureItem span {
+    font-size: 18px;
+    font-weight: 500;
+    color: #000000;
+    text-align: left;
+}
+
+.tick-icon {
+    min-width: 24px;
+}
+
+.ExtraText {
+    margin-top: 60px;
+    text-align: center;
+    width: 100%;
+}
+
+.ExtraText p {
+    font-size: 18px;
+    color: #333;
+    font-weight: 500;
+}
+
+@media (max-width: 900px) {
+    .InfoSectionContainer {
+        gap: 40px;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .InfoColumn {
+        width: 100%;
+        max-width: 100%;
+        align-items: center;
+    }
+    
+    .FeatureItem {
+        justify-content: center;
+    }
 }
 
 @media (max-width: 1024px) {
