@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import PetLogo from "../media/mypet_logo_white.png";
+import "../styles/Header.css";
 import { AppBar, Toolbar, Button, Box, Menu, MenuItem } from "@mui/material";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
@@ -51,31 +52,18 @@ export default function Header() {
   };
 
   return (
-    <AppBar
-      position="fixed"
-      sx={{
-        backgroundColor: "#1E2B5D",
-        boxShadow: "none",
-        width: "100%",
-        left: 0,
-        top: 0,
-        zIndex: 1100,
-      }}
-    >
-      <Toolbar sx={{ justifyContent: "space-between", height: "90px", px: 4 }}>
+    <AppBar position="fixed" className="header-appbar">
+      <Toolbar className="header-toolbar">
         <Box sx={{ display: "flex", alignItems: "center", gap: 4 }}>
           <Link to="/" style={{ display: "flex", alignItems: "center" }}>
-            <img
-              src={PetLogo}
-              alt="MyPet Logo"
-              style={{ height: "70px", width: "auto", transition: "0.3s" }}
-            />
+            <img src={PetLogo} alt="MyPet Logo" className="header-logo" />
           </Link>
 
           {navigationMenu.map((menu) => (
             <Box key={menu.label}>
               <Button
                 color="inherit"
+                className="header-nav-button"
                 endIcon={
                   activeMenu === menu.label ? (
                     <KeyboardArrowUpIcon />
@@ -84,11 +72,6 @@ export default function Header() {
                   )
                 }
                 onClick={(e) => handleOpenMenu(e, menu.label)}
-                sx={{
-                  textTransform: "none",
-                  fontSize: "1.05rem",
-                  fontWeight: 500,
-                }}
               >
                 {menu.label}
               </Button>
@@ -98,25 +81,15 @@ export default function Header() {
                 onClose={handleCloseMenu}
                 disableScrollLock={true}
                 slotProps={{
-                  paper: {
-                    sx: {
-                      backgroundColor: "#1E2B5D",
-                      color: "white",
-                      minWidth: "220px",
-                      marginTop: "12px",
-                      borderRadius: "8px",
-                      boxShadow: "0px 10px 30px rgba(0,0,0,0.4)",
-                      "& .MuiMenuItem-root": {
-                        fontSize: "0.95rem",
-                        py: 1.5,
-                        "&:hover": { backgroundColor: "#2a3c7d" },
-                      },
-                    },
-                  },
+                  paper: { className: "dropdown-menu-paper" },
                 }}
               >
                 {menu.items.map((item) => (
-                  <MenuItem key={item} onClick={handleCloseMenu}>
+                  <MenuItem
+                    key={item}
+                    onClick={handleCloseMenu}
+                    className="dropdown-item"
+                  >
                     {item}
                   </MenuItem>
                 ))}
@@ -128,7 +101,7 @@ export default function Header() {
             color="inherit"
             component={Link}
             to="/contact"
-            sx={{ textTransform: "none", fontSize: "1.05rem" }}
+            className="header-nav-button"
           >
             Επικοινωνία
           </Button>
@@ -139,13 +112,7 @@ export default function Header() {
             variant="contained"
             component={Link}
             to="/register"
-            sx={{
-              backgroundColor: "#4f6ef7",
-              textTransform: "none",
-              borderRadius: "8px",
-              px: 4,
-              fontSize: "1rem",
-            }}
+            className="btn-register"
           >
             Εγγραφή
           </Button>
@@ -153,13 +120,7 @@ export default function Header() {
             variant="contained"
             component={Link}
             to="/login"
-            sx={{
-              backgroundColor: "#1e88e5",
-              textTransform: "none",
-              borderRadius: "8px",
-              px: 4,
-              fontSize: "1rem",
-            }}
+            className="btn-login"
           >
             Είσοδος
           </Button>
