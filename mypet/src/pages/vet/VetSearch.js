@@ -1,4 +1,4 @@
-import '../styles/Vet_search.css';
+import '../../styles/VetSearch.css';
 import { useNavigate } from "react-router-dom";
 
 function Vet_search() {

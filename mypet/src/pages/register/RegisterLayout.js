@@ -24,7 +24,7 @@ function RegisterLayout() {
   const currentStep = getCurrentStep();
 
   const steps = [
-    { id: 1, label: "Ρόλος" },
+    { id: 1, label: "Ιδιότητα" },
     { id: 2, label: "Λογαριασμός" },
     { id: 3, label: "Στοιχεία" },
     { id: 4, label: "Επιβεβαίωση" },

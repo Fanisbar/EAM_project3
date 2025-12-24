@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
 import Found_Pet from "./pages/Found_pet";
-import Vet_Search from "./pages/Vet_search";
+import Vet_Search from "./pages/vet/VetSearch";
 import AboutUs from "./pages/AboutUs";
 import Contact from "./pages/Contact";
 import Footer from "./components/Footer";
@@ -20,6 +20,17 @@ import StepDetailsOwner from "./pages/register/owner/StepDetails";
 import StepDetailsVet from "./pages/register/vet/StepDetails";
 
 import Login from "./pages/login/Login";
+
+import OwnerLayout from "./components/OwnerLayout";
+import OwnerHome from "./pages/owner/OwnerHome";
+
+
+import VetLayout from "./components/VetLayout";
+import VetHome from "./pages/vet/VetHome";
+
+import OwnerHelp from "./pages/owner/OwnerHelp";
+import VetHelp from "./pages/vet/VetHelp";
+
 
 function App() {
   return (
@@ -55,6 +66,25 @@ function App() {
           element={<div style={{ padding: 40 }}>Σελίδα υπό κατασκευή</div>}
         />
         <Route path="/login" element={<Login />} />
+
+        <Route path="/owner" element={<OwnerLayout />}>
+          {/* <Route path="pets" element={<Pets />} />
+          <Route path="appointments" element={<Appointments />} />
+          <Route path="vets" element={<Vets />} />
+          <Route path="reports" element={<Reports />} />
+          <Route path="history" element={<History />} />
+          <Route path="reviews" element={<Reviews />} /> */}
+        </Route>
+
+        <Route path="/owner" element={<OwnerLayout />}>
+          <Route index element={<OwnerHome />} />
+        </Route>
+        <Route path="/vet" element={<VetLayout />}>
+          <Route index element={<VetHome />} />
+        </Route>
+
+        <Route path="/owner/help" element={<OwnerHelp />} />
+        <Route path="/vet/help" element={<VetHelp />} />
 
       </Routes>
 
