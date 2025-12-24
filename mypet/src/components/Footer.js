@@ -1,11 +1,12 @@
-import React from 'react';
-import '../styles/Footer.css';
+import React from "react";
+import "../styles/Footer.css";
 import { Link } from "react-router-dom";
 
 function Footer() {
   return (
     <footer className="footer">
       <div className="footer-grid">
+
         {/* Επικοινωνία */}
         <div className="footer-column">
           <h3>Επικοινωνία</h3>
@@ -18,77 +19,54 @@ function Footer() {
           </p>
         </div>
 
-        {/* Γρήγορη Πλοήγηση - Ιδιοκτήτες */}
+        {/* Ιδιοκτήτες */}
         <div className="footer-column">
           <h3>Γρήγορη Πλοήγηση - Ιδιοκτήτες</h3>
-          {[
-            'Τα Κατοικίδιά μου',
-            'Νέο Ραντεβού',
-            'Τα Ραντεβού μου',
-            'Αναζήτηση Κτηνιάτρου',
-            'Νέα Δήλωση',
-            'Ιστορικό Δηλώσεων',
-            'Αξιολογήσεις',
-            'Βοήθεια',
-          ].map((item) => (
-            <a key={item} href="#" className="footer-link">
-              {item}
-            </a>
-          ))}
+          <Link to="/my-pets" className="footer-link">Τα Κατοικίδιά μου</Link>
+          <Link to="/new-appointment" className="footer-link">Νέο Ραντεβού</Link>
+          <Link to="/my-appointments" className="footer-link">Τα Ραντεβού μου</Link>
+          <Link to="/vet-search" className="footer-link">Αναζήτηση Κτηνιάτρου</Link>
+          <Link to="/new-report" className="footer-link">Νέα Δήλωση</Link>
+          <Link to="/reports-history" className="footer-link">Ιστορικό Δηλώσεων</Link>
+          <Link to="/reviews" className="footer-link">Αξιολογήσεις</Link>
+          <Link to="/help" className="footer-link">Βοήθεια</Link>
         </div>
 
-        {/* Γρήγορη Πλοήγηση - Κτηνίατροι */}
+        {/* Κτηνίατροι */}
         <div className="footer-column">
           <h3>Γρήγορη Πλοήγηση - Κτηνίατροι</h3>
-          {[
-            'Καταχώρηση νέου ζώου',
-            'Ιατρικές πράξεις',
-            'Ιστορικά',
-            'Δηλώσεις συμβάντων',
-            'Διαθεσιμότητα',
-            'Ραντεβού',
-            'Αξιολογήσεις',
-            'Βοήθεια',
-          ].map((item) => (
-            <a key={item} href="#" className="footer-link">
-              {item}
-            </a>
-          ))}
+          <Link to="/register-pet" className="footer-link">Καταχώρηση νέου ζώου</Link>
+          <Link to="/medical-actions" className="footer-link">Ιατρικές πράξεις</Link>
+          <Link to="/records" className="footer-link">Ιστορικά</Link>
+          <Link to="/incidents" className="footer-link">Δηλώσεις συμβάντων</Link>
+          <Link to="/availability" className="footer-link">Διαθεσιμότητα</Link>
+          <Link to="/appointments" className="footer-link">Ραντεβού</Link>
+          <Link to="/vet-reviews" className="footer-link">Αξιολογήσεις</Link>
+          <Link to="/help" className="footer-link">Βοήθεια</Link>
         </div>
 
-        {/* Νομικά & Σχετικά */}
+        {/* Νομικά & About */}
         <div className="footer-column">
           <h3>Νομικά</h3>
-          {[
-            'Όροι Χρήσης',
-            'Πολιτική Απορρήτου',
-            'Cookies',
-            'Πολιτική Προστασίας Ζώων',
-            'Πνευματικά Δικαιώματα',
-          ].map((item) => (
-            <a key={item} href="#" className="footer-link">
-              {item}
-            </a>
-          ))}
+          <Link to="/terms" className="footer-link">Όροι Χρήσης</Link>
+          <Link to="/privacy" className="footer-link">Πολιτική Απορρήτου</Link>
+          <Link to="/cookies" className="footer-link">Cookies</Link>
+          <Link to="/animal-policy" className="footer-link">Πολιτική Προστασίας Ζώων</Link>
+          <Link to="/copyright" className="footer-link">Πνευματικά Δικαιώματα</Link>
 
           <h3 className="section-spacing">Σχετικά με εμάς</h3>
-          <Link to="/about" className="footer-link">
-            Ποιοι είμαστε
-          </Link>
-
-          <a href="#" className="footer-link">Αποστολή & Όραμα</a>
-          <a href="#" className="footer-link">Η Ομάδα μας</a>
-          <a href="#" className="footer-link">Συνεργασίες</a>
-
+          <Link to="/about" className="footer-link">Ποιοι είμαστε</Link>
+          <Link to="/mission" className="footer-link">Αποστολή & Όραμα</Link>
+          <Link to="/team" className="footer-link">Η Ομάδα μας</Link>
+          <Link to="/partners" className="footer-link">Συνεργασίες</Link>
         </div>
       </div>
 
-      {/* Bottom Section */}
+      {/* CTA */}
       <div className="footer-bottom">
         <Link to="/contact" className="footer-cta">
           Έχετε πρόβλημα; <span>Επικοινωνήστε μαζί μας!</span>
         </Link>
-
 
         <p className="footer-copy">
           © 2025 MyPet. Όλα τα δικαιώματα διατηρούνται. Προστατεύουμε τα δεδομένα

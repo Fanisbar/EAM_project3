@@ -1,0 +1,73 @@
+.step-verify {
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.step-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+}
+
+.verify-text {
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.verify-subtext {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.resend-btn {
+  background: transparent;
+  border: none;
+  color: #1677ff;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: 0.8rem;
+}
+
+.resend-btn:hover {
+  text-decoration: underline;
+}
+
+.resent-msg {
+  font-size: 0.85rem;
+  color: #1db954;
+  margin-bottom: 1.5rem;
+}
+
+.next-btn {
+  width: 100%;
+  padding: 0.9rem;
+  background: #1677ff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.next-btn:hover {
+  background: #0f5ed7;
+}
+
+.test-btn {
+  margin-top: 0.8rem;
+  width: 100%;
+  padding: 0.7rem;
+  background: #f5f5f5;
+  border: 1px dashed #999;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: #333;
+}
+
+.test-btn:hover {
+  background: #eee;
+}

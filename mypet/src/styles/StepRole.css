@@ -1,0 +1,54 @@
+.step-role {
+  text-align: center;
+}
+
+.step-role-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+}
+
+/* Buttons */
+.role-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.role-btn {
+  width: 100%;
+  padding: 0.9rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+}
+
+.role-btn.primary {
+  border-color: #1677ff;
+  color: #1677ff;
+  font-weight: 600;
+}
+
+.role-btn.primary:hover {
+  background: #1677ff;
+  color: white;
+}
+
+.role-btn:hover {
+  background: #f5f5f5;
+}
+
+/* Login */
+.login-link {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.login-link span {
+  color: #1677ff;
+  cursor: pointer;
+  font-weight: 500;
+}
