@@ -2,8 +2,8 @@ import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
-import Found_Pet from "./pages/Found_pet";
-import Vet_Search from "./pages/vet/VetSearch";
+import Found_Pet from "./pages/FoundPet";
+import Vet_Search from "./pages/VetSearch";
 import AboutUs from "./pages/AboutUs";
 import Contact from "./pages/Contact";
 import Footer from "./components/Footer";

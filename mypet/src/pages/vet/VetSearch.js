@@ -1,7 +1,7 @@
 import '../../styles/VetSearch.css';
 import { useNavigate } from "react-router-dom";
 
-function Vet_search() {
+function VetSearch() {
     const navigate = useNavigate();
 
 	return (
@@ -11,4 +11,4 @@ function Vet_search() {
     );
 }
 
-export default Vet_search;
+export default VetSearch;
