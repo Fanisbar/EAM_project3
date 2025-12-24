@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useRegister } from "../RegisterContext";
-import "../../../styles/StepAccount.css";
+import { useRegister } from "./RegisterContext";
+import "../../styles/StepAccount.css";
 
 function StepAccount() {
   const navigate = useNavigate();
@@ -42,7 +42,14 @@ function StepAccount() {
       payload: form,
     });
 
-    navigate("/register/owner/details");
+    if (state.role === "owner") {
+      navigate("/register/owner/details");
+    }
+
+    if (state.role === "vet") {
+      navigate("/register/vet/details");
+    }
+
   };
 
   return (

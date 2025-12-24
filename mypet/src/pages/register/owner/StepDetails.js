@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useRegister } from "../RegisterContext";
-import "../../../styles/StepDetails.css";
+import "../../../styles/StepDetails_owner.css";
 
 function StepDetails() {
   const navigate = useNavigate();
@@ -47,7 +47,7 @@ function StepDetails() {
       payload: form,
     });
 
-    navigate("/register/owner/verify");
+    navigate("/register/verify");
   };
 
   return (

@@ -9,7 +9,12 @@ function StepRole() {
 
   const handleOwner = () => {
     dispatch({ type: "SET_ROLE", payload: "owner" });
-    navigate("/register/owner/account");
+    navigate("/register/account");
+  };
+
+  const handleVet = () => {
+    dispatch({ type: "SET_ROLE", payload: "vet" });
+    navigate("/register/account");
   };
 
   return (
@@ -21,10 +26,7 @@ function StepRole() {
           Ιδιοκτήτης
         </button>
 
-        <button
-          className="role-btn"
-          onClick={() => alert("Σύντομα διαθέσιμο")}
-        >
+        <button className="role-btn" onClick={handleVet}>
           Κτηνίατρος
         </button>
       </div>

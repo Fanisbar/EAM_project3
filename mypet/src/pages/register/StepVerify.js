@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useRegister } from "../RegisterContext";
-import "../../../styles/StepVerify.css";
+import { useRegister } from "./RegisterContext";
+import "../../styles/StepVerify.css";
 
 function StepVerify() {
     const navigate = useNavigate();
@@ -9,13 +9,12 @@ function StepVerify() {
     const [resent, setResent] = useState(false);
 
     const handleResend = () => {
-        // εδώ αργότερα θα μπει API call
         setResent(true);
         setTimeout(() => setResent(false), 3000);
     };
 
     const handleContinue = () => {
-        navigate("/register/owner/success");
+        navigate("/register/success");
     };
 
     return (
@@ -47,7 +46,7 @@ function StepVerify() {
             <button className="next-btn" onClick={handleContinue}>
                 Συνέχεια
             </button>
-            <button className="test-btn" onClick={() => navigate("/register/owner/success")}>
+            <button className="test-btn" onClick={() => navigate("/register/success")}>
                 TEST: Επιβεβαίωση χωρίς email
             </button>
 

@@ -1,29 +1,54 @@
 import React from "react";
-import { Outlet, useNavigate } from "react-router-dom";
-import RegisterSteps from "./RegisterSteps";
+import { Outlet, useLocation } from "react-router-dom";
 import "../../styles/RegisterLayout.css";
 
-function RegisterLayout({ currentStep }) {
-  const navigate = useNavigate();
+function RegisterLayout() {
+  const location = useLocation();
+
+  const getCurrentStep = () => {
+    const path = location.pathname;
+
+    if (path === "/register") return 1;
+    if (path.includes("/register/account")) return 2;
+    if (
+      path.includes("/register/owner/details") ||
+      path.includes("/register/vet/details")
+    )
+      return 3;
+    if (path.includes("/register/verify")) return 4;
+    if (path.includes("/register/success")) return 5;
+
+    return 1;
+  };
+
+  const currentStep = getCurrentStep();
+
+  const steps = [
+    { id: 1, label: "Ρόλος" },
+    { id: 2, label: "Λογαριασμός" },
+    { id: 3, label: "Στοιχεία" },
+    { id: 4, label: "Επιβεβαίωση" },
+    { id: 5, label: "Ολοκλήρωση" },
+  ];
 
   return (
-    <div className="register-container">
-      {/* Top bar */}
-      <div className="register-top">
-        <button className="back-btn" onClick={() => navigate(-1)}>
-          ← Επιστροφή
-        </button>
+    <div className="register-layout">
+      {/* Progress bar */}
+      <div className="register-progress">
+        {steps.map((step) => {
+          let status = "upcoming";
 
-        <div className="breadcrumbs">
-          <span>Αρχική</span> &gt; <span>Εγγραφή</span>
-        </div>
+          if (step.id < currentStep) status = "completed";
+          if (step.id === currentStep) status = "current";
+
+          return (
+            <div key={step.id} className={`progress-step ${status}`}>
+              <div className="step-circle">{step.id}</div>
+              <div className="step-label">{step.label}</div>
+            </div>
+          );
+        })}
       </div>
-
-      {/* Title */}
-      <h1 className="register-title">Δημιουργία Λογαριασμού</h1>
-
-      {/* Steps */}
-      <RegisterSteps currentStep={currentStep} />
 
       {/* Step content */}
       <div className="register-content">

@@ -1,0 +1,121 @@
+/* Page */
+.login-page {
+  min-height: 70vh;
+  width: 100%;
+  position: relative;
+}
+
+
+/* Top breadcrumb */
+.login-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start !important; 
+  gap: 1.5rem;
+
+  padding: 1.5rem 2rem;
+  font-size: 0.85rem;
+  box-sizing: border-box;
+
+  text-align: left;
+}
+
+
+
+.back-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #333;
+} 
+
+.back-btn:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb span {
+  margin-left: 0;
+}
+
+
+.breadcrumb a {
+  color: #666;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb span {
+  margin-left: 0.4rem;
+}
+
+.breadcrumb .current {
+  color: #000;
+  font-weight: 500;
+}
+
+/* Login box */
+.login-box {
+  max-width: 420px;
+  margin: 3rem auto 6rem;
+  padding: 2rem;
+  text-align: center;
+}
+.login-box h2 {
+  margin-bottom: 2rem;
+}
+
+/* Form */
+.login-box label {
+  display: block;
+  text-align: left;
+  margin-bottom: 1.2rem;
+  font-size: 0.9rem;
+}
+
+.login-box input {
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.7rem;
+  border-radius: 6px;
+  border: 1px solid #bbb;
+}
+
+/* Buttons */
+.primary-btn {
+  width: 100%;
+  padding: 0.9rem;
+  margin-top: 1rem;
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-btn:hover {
+  background: #155fa0;
+}
+
+.secondary-btn {
+  margin-top: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  background: none;
+  border: 1px solid #1976d2;
+  color: #1976d2;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.secondary-btn:hover {
+  background: #f0f6ff;
+}
+
+/* Register CTA */
+.register-cta {
+  margin-top: 2rem;
+}
