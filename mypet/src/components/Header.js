@@ -10,30 +10,35 @@ const navigationMenu = [
   {
     label: "Κτηνίατροι",
     items: [
-      "Καταχώριση νέου ζώου",
-      "Ιατρικές πράξεις",
-      "Ιστορικά",
-      "Δηλώσεις συμβάντων",
-      "Διαθεσιμότητα",
-      "Ραντεβού",
-      "Αξιολογήσεις",
+      { text: "Καταχώριση νέου ζώου", path: "/vet/register" },
+      { text: "Ιατρικές πράξεις", path: "/vet/records" },
+      { text: "Ιστορικά", path: "/vet/history" },
+      { text: "Δηλώσεις συμβάντων", path: "/vet/reports" },
+      { text: "Διαθεσιμότητα", path: "/vet/availability" },
+      { text: "Ραντεβού", path: "/vet/appointments" },
+      { text: "Αξιολογήσεις", path: "/vet/reviews" },
     ],
   },
   {
     label: "Ιδιοκτήτες",
     items: [
-      "Τα Κατοικίδια σας",
-      "Νέο Ραντεβού",
-      "Τα ραντεβού μου",
-      "Αναζήτηση Κτηνιάτρου",
-      "Νέα Δήλωση",
-      "Ιστορικό Δηλώσεων",
-      "Αξιολογήσεις",
+      { text: "Τα Κατοικίδια σας", path: "/mypets" },
+      { text: "Νέο Ραντεβού", path: "/owner/new-appointment" },
+      { text: "Τα ραντεβού μου", path: "/owner/appointments" },
+      { text: "Αναζήτηση Κτηνιάτρου", path: "/vet_search" },
+      { text: "Νέα Δήλωση", path: "/owner/lost-found" },
+      { text: "Ιστορικό Δηλώσεων", path: "/owner/history" },
+      { text: "Αξιολογήσεις", path: "/owner/reviews" },
     ],
   },
   {
     label: "Σχετικά με εμάς",
-    items: ["Ποιοι είμαστε", "Αποστολή & Όραμα", "Η ομάδα μας", "Συνεργασίες"],
+    items: [
+      { text: "Ποιοι είμαστε", path: "/about/who" },
+      { text: "Αποστολή & Όραμα", path: "/about/mission" },
+      { text: "Η ομάδα μας", path: "/about/team" },
+      { text: "Συνεργασίες", path: "/about/partners" },
+    ],
   },
 ];
 
@@ -86,11 +91,13 @@ export default function Header() {
               >
                 {menu.items.map((item) => (
                   <MenuItem
-                    key={item}
+                    key={item.text}
                     onClick={handleCloseMenu}
                     className="dropdown-item"
+                    component={Link} // Κάνουμε το MenuItem να λειτουργεί ως Link
+                    to={item.path} // Ορίζουμε τη διαδρομή
                   >
-                    {item}
+                    {item.text}
                   </MenuItem>
                 ))}
               </Menu>

@@ -1,0 +1,85 @@
+.about-page-container {
+  padding-top: 120px; /* Για να μην κρύβεται πίσω από το Header */
+  max-width: 1000px;
+  margin: 0 auto;
+  padding-bottom: 50px;
+  min-height: 80vh;
+}
+
+.about-header-section {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.about-title {
+  color: #1e2b5d;
+  font-weight: bold !important;
+  margin-bottom: 10px !important;
+}
+
+.about-content {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05);
+  line-height: 1.8;
+  color: #444;
+}
+
+.about-image {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 30px;
+}
+
+.team-grid {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center; /* Κεντράρει τα μέλη οριζόντια */
+  gap: 40px;
+  margin-top: 50px;
+}
+
+.team-member {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Κεντράρει το περιεχόμενο κάθε μέλους */
+  max-width: 250px;
+  text-align: center;
+}
+.member-photo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: #eee;
+  margin: 0 auto 15px;
+}
+
+.partners-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 30px;
+}
+
+.partner-card {
+  background: #f8f9fa;
+  border-left: 5px solid #1e2b5d;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 0 8px 8px 0;
+  transition: transform 0.2s;
+}
+
+.partner-card:hover {
+  transform: translateX(10px);
+  background: #f0f2f5;
+}
+
+.partner-title {
+  color: #1e2b5d;
+  font-weight: bold !important;
+  display: block;
+  margin-bottom: 5px;
+}
