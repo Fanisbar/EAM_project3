@@ -24,13 +24,16 @@ import Login from "./pages/login/Login";
 import OwnerLayout from "./components/OwnerLayout";
 import OwnerHome from "./pages/owner/OwnerHome";
 
-
 import VetLayout from "./components/VetLayout";
 import VetHome from "./pages/vet/VetHome";
 
 import OwnerHelp from "./pages/owner/OwnerHelp";
 import VetHelp from "./pages/vet/VetHelp";
 
+import Team from "./pages/Team";
+import WhoWeAre from "./pages/WhoWeAre";
+import Mission from "./pages/Mission";
+import Partners from "./pages/Partners";
 
 function App() {
   return (
@@ -40,7 +43,10 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/found_pet" element={<Found_Pet />} />
         <Route path="/vet_search" element={<Vet_Search />} />
-        <Route path="/about" element={<AboutUs />} />
+        <Route path="/about/who" element={<WhoWeAre />} />
+        <Route path="/about/mission" element={<Mission />} />
+        <Route path="/about/team" element={<Team />} />
+        <Route path="/about/partners" element={<Partners />} />
         <Route path="/contact" element={<Contact />} />
 
         {/* Register flow */}
@@ -85,11 +91,9 @@ function App() {
 
         <Route path="/owner/help" element={<OwnerHelp />} />
         <Route path="/vet/help" element={<VetHelp />} />
-
       </Routes>
 
       <Footer />
-
     </Router>
   );
 }
