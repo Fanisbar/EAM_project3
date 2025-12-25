@@ -14,13 +14,12 @@ html, body {
 .HomeScreen {
 	min-height: 100vh;
 	width: 100%;
-	/* change second number of padding pixels to the height of the header exactly */
 	padding: 120px 90px;
 
 	background-image: url('../media/home_hero_image2.png');
 	background-size: 100% auto;
-	/* 70px should be changed once the header is added, so that the background photo starts just after the header */
-	background-position: center 70px;
+	/* 76px should be exactly the height of the header */
+	background-position: center 76px;
 	background-repeat: no-repeat;
 
 	display: flex;

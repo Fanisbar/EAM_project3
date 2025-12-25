@@ -1,13 +1,12 @@
 import React from "react";
-//import Header from "../components/Header";
+import Header from "../components/Header";
 import "../styles/AboutUs.css";
 
 function AboutUs() {
   return (
-    <>
-      {/*<Header />*/}
-
       <main className="about-container">
+        <Header />
+
         {/* Breadcrumbs */}
         <div className="breadcrumbs">
           <a href="/" className="back-link">← Επιστροφή στην Αρχική</a>
@@ -53,7 +52,6 @@ function AboutUs() {
           </p>
         </section>
       </main>
-    </>
   );
 }
 

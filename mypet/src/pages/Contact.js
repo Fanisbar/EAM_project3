@@ -1,9 +1,12 @@
 import React from "react";
 import "../styles/Contact.css";
+import Header from "../components/Header";
 
 function Contact() {
   return (
     <main className="contact-container">
+      <Header />
+
       {/* Breadcrumbs */}
       <div className="contact-breadcrumbs">
         <a href="/" className="contact-back">← Επιστροφή</a>

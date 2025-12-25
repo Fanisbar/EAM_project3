@@ -9,19 +9,19 @@
 
 .header-toolbar {
   justify-content: space-between;
-  height: 90px;
-  padding: 0 32px !important;
+  height: 76px;
+  padding: 0 22px !important;
 }
 
 .header-logo {
-  height: 70px;
+  height: 55px;
   width: auto;
   transition: 0.3s;
 }
 
 .header-nav-button {
   text-transform: none !important;
-  font-size: 1.05rem !important;
+  font-size: 1.25rem !important;
   font-weight: 500 !important;
 }
 
@@ -48,16 +48,20 @@
   background-color: #4f6ef7 !important;
   text-transform: none !important;
   border-radius: 8px !important;
-  padding-left: 32px !important;
-  padding-right: 32px !important;
-  font-size: 1rem !important;
+  height: 43px !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  font-size: 1.3rem !important;
+  font-weight: 500 !important;
 }
 
 .btn-login {
   background-color: #1e88e5 !important;
   text-transform: none !important;
   border-radius: 8px !important;
-  padding-left: 32px !important;
-  padding-right: 32px !important;
-  font-size: 1rem !important;
+  height: 43px !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  font-size: 1.3rem !important;
+  font-weight: 500 !important;
 }
