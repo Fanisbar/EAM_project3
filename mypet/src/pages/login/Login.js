@@ -7,10 +7,33 @@ function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // TODO: backend auth
-    navigate("/");
+
+    const res = await fetch(
+      `http://localhost:3001/users?email=${email}&password=${password}`
+    );
+
+    const data = await res.json();
+
+    if (data.length === 1) {
+      // successful login
+      const user = data[0];
+      localStorage.setItem("user", JSON.stringify(user));
+      if (user.role === "vet") {
+        navigate("/vet-home");
+      }
+      else if (user.role === "owner"){
+        navigate("/owner-home");
+      }
+      else {
+        // fallback
+        navigate("/");
+      }
+    }
+    else {
+      alert("Λάθος email ή κωδικός");
+    }
   };
 
   return (

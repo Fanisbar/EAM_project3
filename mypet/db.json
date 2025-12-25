@@ -1,0 +1,16 @@
+{
+    "users": [
+        {
+            "id": 3,
+            "email": "vet@email.com",
+            "password": "12345",
+            "role": "vet"
+        },
+        {
+            "id": 4,
+            "email": "owner@email.com",
+            "password": "12345",
+            "role": "owner"
+        }
+    ]
+}
