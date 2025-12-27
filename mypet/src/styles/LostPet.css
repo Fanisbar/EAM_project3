@@ -1,6 +1,5 @@
 .lostpet-page {
     padding-top: 76px;
-    padding-bottom: 30px;
 }
 
 .nav {
@@ -88,7 +87,7 @@
     font-size: 18px;
     cursor: pointer;
     font-weight: 600;
-    margin-bottom: 35px;
+    margin-bottom: 65px;
 }
 
 .report-button:hover {
