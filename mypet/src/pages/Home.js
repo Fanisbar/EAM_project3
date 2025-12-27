@@ -97,7 +97,7 @@ function Home() {
 
             {/*================ lost pets section ================*/}
             <div className="LostPetsSection">
-                <h2 className="SectionTitle">Απολεσθέντα κατοικίδια</h2>
+                <h2 className="SectionTitle" onClick={() => navigate('/all_lost_pets')}>Απολεσθέντα κατοικίδια</h2>
 
                 <div className="BlueContainer">
                     
@@ -138,7 +138,7 @@ function Home() {
                                         <td className="DetailsCell">
                                             <button 
                                                 className="DetailsLink"
-                                                onClick={() => navigate(`/lost-pet`)}
+                                                onClick={() => navigate('/lost_pet')}
                                             >
                                                 Λεπτομέρειες
                                             </button>
@@ -152,7 +152,7 @@ function Home() {
 
                 </div>
                 <div className="SeeMoreContainer">
-                    <button className="SeeMoreBtn" onClick={() => navigate('/all-lost-pets')}>
+                    <button className="SeeMoreBtn" onClick={() => navigate('/all_lost_pets')}>
                         Δείτε περισσότερα...
                     </button>
                 </div>

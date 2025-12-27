@@ -1,7 +1,7 @@
-import '../styles/LostPet.css';
+import '../../styles/VetSearch.css';
 import { useNavigate } from "react-router-dom";
 
-function LostPet() {
+function VetSearch() {
     const navigate = useNavigate();
 
 	return (
@@ -9,4 +9,4 @@ function LostPet() {
     );
 }
 
-export default LostPet;
+export default VetSearch;
