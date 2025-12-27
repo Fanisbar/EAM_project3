@@ -1,55 +1,60 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
+/* Public pages */
 import Home from "./pages/Home";
 import Found_Pet from "./pages/FoundPet";
 import Vet_Search from "./pages/VetSearch";
-import AboutUs from "./pages/AboutUs";
 import Contact from "./pages/Contact";
-import Footer from "./components/Footer";
-
-import { RegisterProvider } from "./pages/register/RegisterContext";
-import RegisterLayout from "./pages/register/RegisterLayout";
-
-import StepRole from "./pages/register/owner/StepRole";
-import StepAccount from "./pages/register/StepAccount";
-import StepVerify from "./pages/register/StepVerify";
-import StepSuccess from "./pages/register/StepSuccess";
-
-import StepDetailsOwner from "./pages/register/owner/StepDetails";
-import StepDetailsVet from "./pages/register/vet/StepDetails";
-
 import Login from "./pages/login/Login";
 
-import OwnerLayout from "./components/OwnerLayout";
-import OwnerHome from "./pages/owner/OwnerHome";
-
-import VetLayout from "./components/VetLayout";
-import VetHome from "./pages/vet/VetHome";
-
-import OwnerHelp from "./pages/owner/OwnerHelp";
-import VetHelp from "./pages/vet/VetHelp";
-
+/* About */
 import Team from "./pages/Team";
 import WhoWeAre from "./pages/WhoWeAre";
 import Mission from "./pages/Mission";
 import Partners from "./pages/Partners";
 
+/* Footer */
+import Footer from "./components/Footer";
+
+/* Register */
+import { RegisterProvider } from "./pages/register/RegisterContext";
+import RegisterLayout from "./pages/register/RegisterLayout";
+import StepRole from "./pages/register/owner/StepRole";
+import StepAccount from "./pages/register/StepAccount";
+import StepDetailsOwner from "./pages/register/owner/StepDetails";
+import StepDetailsVet from "./pages/register/vet/StepDetails";
+import StepVerify from "./pages/register/StepVerify";
+import StepSuccess from "./pages/register/StepSuccess";
+
+/* Owner */
+import OwnerLayout from "./components/OwnerLayout";
+import OwnerHome from "./pages/owner/OwnerHome";
+import OwnerHelp from "./pages/owner/OwnerHelp";
+
+/* Vet */
+import VetLayout from "./components/VetLayout";
+import VetHome from "./pages/vet/VetHome";
+import VetHelp from "./pages/vet/VetHelp";
+
 function App() {
   return (
     <Router>
       <Routes>
-        {/* Public pages */}
+        {/* ---------------- PUBLIC ---------------- */}
         <Route path="/" element={<Home />} />
         <Route path="/found_pet" element={<Found_Pet />} />
         <Route path="/vet_search" element={<Vet_Search />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/login" element={<Login />} />
+
+        {/* ---------------- ABOUT ---------------- */}
         <Route path="/about/who" element={<WhoWeAre />} />
         <Route path="/about/mission" element={<Mission />} />
         <Route path="/about/team" element={<Team />} />
         <Route path="/about/partners" element={<Partners />} />
-        <Route path="/contact" element={<Contact />} />
 
-        {/* Register flow */}
+        {/* ---------------- REGISTER (FIXED) ---------------- */}
         <Route
           path="/register"
           element={
@@ -66,31 +71,23 @@ function App() {
           <Route path="success" element={<StepSuccess />} />
         </Route>
 
-        {/* Fallback */}
+        {/* ---------------- OWNER (FIXED) ---------------- */}
+        <Route path="/owner" element={<OwnerLayout />}>
+          <Route index element={<OwnerHome />} />
+          <Route path="help" element={<OwnerHelp />} />
+        </Route>
+
+        {/* ---------------- VET (FIXED) ---------------- */}
+        <Route path="/vet" element={<VetLayout />}>
+          <Route index element={<VetHome />} />
+          <Route path="help" element={<VetHelp />} />
+        </Route>
+
+        {/* ---------------- FALLBACK ---------------- */}
         <Route
           path="*"
           element={<div style={{ padding: 40 }}>Σελίδα υπό κατασκευή</div>}
         />
-        <Route path="/login" element={<Login />} />
-
-        <Route path="/owner" element={<OwnerLayout />}>
-          {/* <Route path="pets" element={<Pets />} />
-          <Route path="appointments" element={<Appointments />} />
-          <Route path="vets" element={<Vets />} />
-          <Route path="reports" element={<Reports />} />
-          <Route path="history" element={<History />} />
-          <Route path="reviews" element={<Reviews />} /> */}
-        </Route>
-
-        <Route path="/owner" element={<OwnerLayout />}>
-          <Route index element={<OwnerHome />} />
-        </Route>
-        <Route path="/vet" element={<VetLayout />}>
-          <Route index element={<VetHome />} />
-        </Route>
-
-        <Route path="/owner/help" element={<OwnerHelp />} />
-        <Route path="/vet/help" element={<VetHelp />} />
       </Routes>
 
       <Footer />

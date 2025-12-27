@@ -43,7 +43,7 @@ function StepDetails() {
     if (err) return setError(err);
 
     dispatch({
-      type: "SET_DETAILS",
+      type: "SET_OWNER_DETAILS",
       payload: form,
     });
 

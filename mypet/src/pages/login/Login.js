@@ -6,35 +6,39 @@ function Login() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  try {
+    const normalizedEmail = email.trim().toLowerCase();
+    const inputPassword = password;
 
-    const res = await fetch(
-      `http://localhost:3001/users?email=${email}&password=${password}`
+    const res = await fetch("http://localhost:5000/users");
+    const users = await res.json();
+
+    const user = users.find(
+      (u) => u.email === normalizedEmail
     );
 
-    const data = await res.json();
-
-    if (data.length === 1) {
-      // successful login
-      const user = data[0];
-      localStorage.setItem("user", JSON.stringify(user));
-      if (user.role === "vet") {
-        navigate("/vet-home");
-      }
-      else if (user.role === "owner"){
-        navigate("/owner-home");
-      }
-      else {
-        // fallback
-        navigate("/");
-      }
-    }
-    else {
+    if (!user) {
       alert("Λάθος email ή κωδικός");
+      return;
     }
-  };
+
+    if (String(user.password) !== inputPassword) {
+      alert("Λάθος email ή κωδικός");
+      return;
+    }
+
+    localStorage.setItem("user", JSON.stringify(user));
+    navigate(user.role === "vet" ? "/vet" : "/owner");
+  } catch (err) {
+    console.error(err);
+    alert("Σφάλμα σύνδεσης");
+  }
+};
+
+
 
   return (
     <div className="login-page">

@@ -1,16 +1,48 @@
 {
-    "users": [
-        {
-            "id": 3,
-            "email": "vet@email.com",
-            "password": "12345",
-            "role": "vet"
-        },
-        {
-            "id": 4,
-            "email": "owner@email.com",
-            "password": "12345",
-            "role": "owner"
-        }
-    ]
+  "users": [
+    {
+      "id": "3",
+      "email": "vet@email.com",
+      "password": "12345",
+      "role": "vet"
+    },
+    {
+      "id": "4",
+      "email": "owner@email.com",
+      "password": "12345",
+      "role": "owner"
+    },
+    {
+      "id": "59c3",
+      "role": "owner",
+      "email": "as@sg.c",
+      "password": ",W:>9w?S!ZHx.sn",
+      "firstName": "A",
+      "lastName": "LN",
+      "phone": "6906775412",
+      "afm": "123456789",
+      "address": "ADDRE",
+      "city": "ATH",
+      "country": "GR",
+      "zip": "16121"
+    },
+    {
+      "id": "a826",
+      "role": "vet",
+      "email": "as@g.c",
+      "password": "102030",
+      "firstName": "avet",
+      "lastName": "LN",
+      "personalPhone": "6906",
+      "afm": "123456789",
+      "clinicAddress": "DEB",
+      "clinicCity": "ATH",
+      "clinicCountry": "GFR",
+      "clinicZip": "16121",
+      "workPhone": "1234",
+      "experienceYears": "50",
+      "licenseFile": null,
+      "signFile": null
+    }
+  ]
 }
