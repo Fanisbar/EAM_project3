@@ -1,0 +1,82 @@
+.owner-help {
+  padding: 2rem;
+  max-width: 900px;
+}
+
+.owner-help-top {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.breadcrumb {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.breadcrumb span {
+  margin: 0 0.3rem;
+}
+
+.breadcrumb .current {
+  font-weight: 600;
+  color: #000;
+}
+
+.owner-help h1 {
+  margin-bottom: 2rem;
+}
+
+.faq h2,
+.guides h2 {
+  margin-bottom: 1rem;
+}
+
+.faq-list {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 2rem;
+}
+
+.faq-item {
+  margin-bottom: 0.6rem;
+}
+
+.faq-question {
+  width: 100%;
+  background: #e0e0e0;
+  border: none;
+  padding: 0.9rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.faq-answer {
+  background: #f7f7f7;
+  padding: 0.8rem 1rem;
+  font-size: 0.9rem;
+}
+
+.guides ul {
+  padding-left: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.guides li {
+  margin-bottom: 0.5rem;
+}
+
+.contact-cta {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}
+
+.contact-cta a {
+  color: #1e5eff;
+  font-weight: 500;
+  text-decoration: none;
+}

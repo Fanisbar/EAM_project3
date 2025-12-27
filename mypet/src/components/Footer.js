@@ -29,7 +29,7 @@ function Footer() {
           <Link to="/new-report" className="footer-link">Νέα Δήλωση</Link>
           <Link to="/reports-history" className="footer-link">Ιστορικό Δηλώσεων</Link>
           <Link to="/reviews" className="footer-link">Αξιολογήσεις</Link>
-          <Link to="/help" className="footer-link">Βοήθεια</Link>
+          <Link to="/owner/help" className="footer-link">Βοήθεια</Link>
         </div>
 
         {/* Κτηνίατροι */}
@@ -42,7 +42,7 @@ function Footer() {
           <Link to="/availability" className="footer-link">Διαθεσιμότητα</Link>
           <Link to="/appointments" className="footer-link">Ραντεβού</Link>
           <Link to="/vet-reviews" className="footer-link">Αξιολογήσεις</Link>
-          <Link to="/help" className="footer-link">Βοήθεια</Link>
+          <Link to="/vet/help" className="footer-link">Βοήθεια</Link>
         </div>
 
         {/* Νομικά & About */}
