@@ -2,8 +2,10 @@ import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
-import Found_Pet from "./pages/FoundPet";
-import Vet_Search from "./pages/VetSearch";
+import Report_Found from "./pages/pet_loss/ReportFound";
+import Lost_Pet from "./pages/pet_loss/LostPet";
+import Vet_Search from "./pages/owner/VetSearch";
+import All_Lost_Pets from "./pages/pet_loss/AllLostPets";
 import AboutUs from "./pages/AboutUs";
 import Contact from "./pages/Contact";
 import Footer from "./components/Footer";
@@ -41,7 +43,9 @@ function App() {
       <Routes>
         {/* Public pages */}
         <Route path="/" element={<Home />} />
-        <Route path="/found_pet" element={<Found_Pet />} />
+        <Route path="/report_found" element={<Report_Found />} />
+        <Route path="/lost_pet" element={<Lost_Pet />} />
+        <Route path="/all_lost_pets" element={<All_Lost_Pets />} />
         <Route path="/vet_search" element={<Vet_Search />} />
         <Route path="/about/who" element={<WhoWeAre />} />
         <Route path="/about/mission" element={<Mission />} />
