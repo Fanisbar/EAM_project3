@@ -5,6 +5,9 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { ThemeProvider, CssBaseline } from "@mui/material";
 import theme from "./theme"; // Το αρχείο που φτιάξαμε πριν
 
+/*SCROLL UP*/
+import ScrollToTop from "./components/common/ScrollToTop";
+
 /* Public pages */
 import Home from "./pages/Home";
 import Report_Found from "./pages/pet_loss/ReportFound";
@@ -49,8 +52,11 @@ function App() {
   return (
     // 3. ΕΝΕΡΓΟΠΟΙΗΣΗ ΤΟΥ THEME ΣΕ ΟΛΟ ΤΟ APP
     <ThemeProvider theme={theme}>
-      <CssBaseline /> {/* Μηδενίζει margins και βάζει το σωστό background color */}
+      <CssBaseline />{" "}
+      {/* Μηδενίζει margins και βάζει το σωστό background color */}
       <Router>
+        {/*καθε φορά που αλλάζει το route πάει στην αρχή της σελίδας*/}
+        <ScrollToTop />
         <Routes>
           {/* ---------------- PUBLIC ---------------- */}
           <Route path="/" element={<Home />} />
