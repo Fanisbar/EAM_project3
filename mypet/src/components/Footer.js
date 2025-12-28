@@ -1,80 +1,215 @@
 import React from "react";
-import "../styles/Footer.css";
-import { Link } from "react-router-dom";
+import { Link as RouterLink } from "react-router-dom";
+import { Box, Container, Grid, Typography, Link, Button } from "@mui/material";
 
-function Footer() {
+export default function Footer() {
+  const linkStyle = {
+    display: "block",
+    color: "rgba(255, 255, 255, 0.9)",
+    textDecoration: "none",
+    fontSize: "1rem",
+    marginBottom: "0.7rem",
+    transition: "opacity 0.2s ease",
+    "&:hover": {
+      opacity: 0.75,
+      textDecoration: "none",
+    },
+    fontFamily: "inherit",
+  };
+
+  const headerStyle = {
+    fontSize: "1.25rem",
+    fontWeight: 600,
+    marginBottom: "1rem",
+    color: "#ffffff",
+    fontFamily: "inherit",
+  };
+
   return (
-    <footer className="footer">
-      <div className="footer-grid">
+    <Box
+      component="footer"
+      sx={{
+        background: "linear-gradient(180deg, #1f2f5c, #2b3e73)",
+        color: "white",
+        pt: 8,
+        px: 15,
+        pb: 6,
+        mt: "auto",
+      }}
+    >
+      <Container maxWidth="xl">
+        <Grid container spacing={12}>
+          {" "}
+          {/* spacing=5 είναι 40px, κοντά στο gap: 2.5rem */}
+          {/* --- ΣΤΗΛΗ 1: Επικοινωνία --- */}
+          <Grid item xs={12} sm={6} md={3}>
+            <Typography component="h3" sx={headerStyle}>
+              Επικοινωνία
+            </Typography>
+            <Typography variant="body1" sx={{ mb: 1, fontSize: "1rem" }}>
+              Διεύθυνση: Ευαγγελιστρίας 2, 10183 Αθήνα
+            </Typography>
+            <Typography variant="body1" sx={{ mb: 1, fontSize: "1rem" }}>
+              Email: info@mypet.gr
+            </Typography>
+            <Typography variant="body1" sx={{ mb: 1, fontSize: "1rem" }}>
+              Τηλέφωνο: +30 213 164 0000
+            </Typography>
 
-        {/* Επικοινωνία */}
-        <div className="footer-column">
-          <h3>Επικοινωνία</h3>
-          <p>Διεύθυνση: Ευαγγελιστρίας 2, 10183 Αθήνα</p>
-          <p>Email: info@mypet.gr</p>
-          <p>Τηλέφωνο: +30 213 164 0000</p>
-          <p className="small-spacing">
-            Εξυπηρέτηση πελατών:<br />
-            Δευτέρα έως Παρασκευή 09:30 - 18:00
-          </p>
-        </div>
+            <Box sx={{ mt: "0.75rem" }}>
+              {" "}
+              {/* .small-spacing */}
+              <Typography variant="body1" sx={{ fontSize: "1rem" }}>
+                Εξυπηρέτηση πελατών:
+              </Typography>
+              <Typography variant="body1" sx={{ fontSize: "1rem" }}>
+                Δευτέρα έως Παρασκευή 09:30 - 18:00
+              </Typography>
+            </Box>
+          </Grid>
+          {/* --- ΣΤΗΛΗ 2: Ιδιοκτήτες --- */}
+          <Grid item xs={20} sm={6} md={3}>
+            <Typography component="h3" sx={headerStyle}>
+              Γρήγορη Πλοήγηση - Ιδιοκτήτες
+            </Typography>
+            <Link component={RouterLink} to="/my-pets" sx={linkStyle}>
+              Τα Κατοικίδιά μου
+            </Link>
+            <Link component={RouterLink} to="/new-appointment" sx={linkStyle}>
+              Νέο Ραντεβού
+            </Link>
+            <Link component={RouterLink} to="/my-appointments" sx={linkStyle}>
+              Τα Ραντεβού μου
+            </Link>
+            <Link component={RouterLink} to="/vet-search" sx={linkStyle}>
+              Αναζήτηση Κτηνιάτρου
+            </Link>
+            <Link component={RouterLink} to="/new-report" sx={linkStyle}>
+              Νέα Δήλωση
+            </Link>
+            <Link component={RouterLink} to="/my-reports" sx={linkStyle}>
+              Ιστορικό Δηλώσεων
+            </Link>
+            <Link component={RouterLink} to="/owner-reviews" sx={linkStyle}>
+              Αξιολογήσεις
+            </Link>
+            <Link component={RouterLink} to="/owner/help" sx={linkStyle}>
+              Βοήθεια
+            </Link>
+          </Grid>
+          {/* --- ΣΤΗΛΗ 3: Κτηνίατροι --- */}
+          <Grid item xs={12} sm={6} md={3}>
+            <Typography component="h3" sx={headerStyle}>
+              Γρήγορη Πλοήγηση - Κτηνίατροι
+            </Typography>
+            <Link component={RouterLink} to="/vet/register-pet" sx={linkStyle}>
+              Καταχώριση νέου ζώου
+            </Link>
+            <Link component={RouterLink} to="/vet/medical-acts" sx={linkStyle}>
+              Ιατρικές πράξεις
+            </Link>
+            <Link component={RouterLink} to="/vet/history" sx={linkStyle}>
+              Ιστορικά
+            </Link>
+            <Link component={RouterLink} to="/vet/reports" sx={linkStyle}>
+              Δηλώσεις συμβάντων
+            </Link>
+            <Link component={RouterLink} to="/vet/availability" sx={linkStyle}>
+              Διαθεσιμότητα
+            </Link>
+            <Link component={RouterLink} to="/vet/appointments" sx={linkStyle}>
+              Ραντεβού
+            </Link>
+            <Link component={RouterLink} to="/vet-reviews" sx={linkStyle}>
+              Αξιολογήσεις
+            </Link>
+            <Link component={RouterLink} to="/vet/help" sx={linkStyle}>
+              Βοήθεια
+            </Link>
+          </Grid>
+          {/* --- ΣΤΗΛΗ 4: Νομικά & About --- */}
+          <Grid item xs={12} sm={6} md={3}>
+            <Typography component="h3" sx={headerStyle}>
+              Νομικά
+            </Typography>
+            <Link component={RouterLink} to="/terms" sx={linkStyle}>
+              Όροι Χρήσης
+            </Link>
+            <Link component={RouterLink} to="/privacy" sx={linkStyle}>
+              Πολιτική Απορρήτου
+            </Link>
+            <Link component={RouterLink} to="/cookies" sx={linkStyle}>
+              Cookies
+            </Link>
+            <Link component={RouterLink} to="/animal-policy" sx={linkStyle}>
+              Πολιτική Προστασίας Ζώων
+            </Link>
+            <Link component={RouterLink} to="/copyright" sx={linkStyle}>
+              Πνευματικά Δικαιώματα
+            </Link>
 
-        {/* Ιδιοκτήτες */}
-        <div className="footer-column">
-          <h3>Γρήγορη Πλοήγηση - Ιδιοκτήτες</h3>
-          <Link to="/my-pets" className="footer-link">Τα Κατοικίδιά μου</Link>
-          <Link to="/new-appointment" className="footer-link">Νέο Ραντεβού</Link>
-          <Link to="/my-appointments" className="footer-link">Τα Ραντεβού μου</Link>
-          <Link to="/vet-search" className="footer-link">Αναζήτηση Κτηνιάτρου</Link>
-          <Link to="/new-report" className="footer-link">Νέα Δήλωση</Link>
-          <Link to="/reports-history" className="footer-link">Ιστορικό Δηλώσεων</Link>
-          <Link to="/reviews" className="footer-link">Αξιολογήσεις</Link>
-          <Link to="/owner/help" className="footer-link">Βοήθεια</Link>
-        </div>
+            {/* .section-spacing (margin-top: 2rem) */}
+            <Typography component="h3" sx={{ ...headerStyle, mt: 4 }}>
+              Σχετικά με εμάς
+            </Typography>
+            <Link component={RouterLink} to="/about/who" sx={linkStyle}>
+              Ποιοι είμαστε
+            </Link>
+            <Link component={RouterLink} to="/about/mission" sx={linkStyle}>
+              Αποστολή & Όραμα
+            </Link>
+            <Link component={RouterLink} to="/about/team" sx={linkStyle}>
+              Η Ομάδα μας
+            </Link>
+            <Link component={RouterLink} to="/about/partners" sx={linkStyle}>
+              Συνεργασίες
+            </Link>
+          </Grid>
+        </Grid>
 
-        {/* Κτηνίατροι */}
-        <div className="footer-column">
-          <h3>Γρήγορη Πλοήγηση - Κτηνίατροι</h3>
-          <Link to="/register-pet" className="footer-link">Καταχώρηση νέου ζώου</Link>
-          <Link to="/medical-actions" className="footer-link">Ιατρικές πράξεις</Link>
-          <Link to="/records" className="footer-link">Ιστορικά</Link>
-          <Link to="/incidents" className="footer-link">Δηλώσεις συμβάντων</Link>
-          <Link to="/availability" className="footer-link">Διαθεσιμότητα</Link>
-          <Link to="/appointments" className="footer-link">Ραντεβού</Link>
-          <Link to="/vet-reviews" className="footer-link">Αξιολογήσεις</Link>
-          <Link to="/vet/help" className="footer-link">Βοήθεια</Link>
-        </div>
+        {/* --- ΚΑΤΩ ΜΕΡΟΣ --- */}
+        <Box
+          sx={{
+            mt: 2, // margin-top: 3rem
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 2,
+            borderTop: "1px solid rgba(255,255,255,0.1)",
+            pt: 4,
+          }}
+        >
+          <Button
+            component={RouterLink}
+            to="/contact"
+            variant="outlined"
+            sx={{
+              color: "black",
+              borderColor: "white",
+              bgcolor: "white",
+              borderWidth: "1px",
+              borderRadius: "50px", // Στρογγυλοποίηση
+              padding: "10px 30px",
+              textTransform: "none", // Όχι κεφαλαία
+              fontSize: "1rem",
+              fontWeight: 400,
+              "&:hover": {
+                borderColor: "white",
+                backgroundColor: "rgba(255,255,255,0.1)", // Ελαφρύ άσπρο στο hover
+              },
+            }}
+          >
+            Έχετε πρόβλημα; &nbsp;{" "}
+            <span style={{ fontWeight: "bold", color: "black" }}>
+              Επικοινωνήστε μαζί μας
+            </span>
+          </Button>
 
-        {/* Νομικά & About */}
-        <div className="footer-column">
-          <h3>Νομικά</h3>
-          <Link to="/terms" className="footer-link">Όροι Χρήσης</Link>
-          <Link to="/privacy" className="footer-link">Πολιτική Απορρήτου</Link>
-          <Link to="/cookies" className="footer-link">Cookies</Link>
-          <Link to="/animal-policy" className="footer-link">Πολιτική Προστασίας Ζώων</Link>
-          <Link to="/copyright" className="footer-link">Πνευματικά Δικαιώματα</Link>
-
-          <h3 className="section-spacing">Σχετικά με εμάς</h3>
-          <Link to="/about" className="footer-link">Ποιοι είμαστε</Link>
-          <Link to="/mission" className="footer-link">Αποστολή & Όραμα</Link>
-          <Link to="/team" className="footer-link">Η Ομάδα μας</Link>
-          <Link to="/partners" className="footer-link">Συνεργασίες</Link>
-        </div>
-      </div>
-
-      {/* CTA */}
-      <div className="footer-bottom">
-        <Link to="/contact" className="footer-cta">
-          Έχετε πρόβλημα; <span>Επικοινωνήστε μαζί μας!</span>
-        </Link>
-
-        <p className="footer-copy">
-          © 2025 MyPet. Όλα τα δικαιώματα διατηρούνται. Προστατεύουμε τα δεδομένα
-          σας με βάση τον GDPR.
-        </p>
-      </div>
-    </footer>
+          <Typography variant="body2" sx={{ opacity: 0.6, fontSize: "0.9rem" }}>
+            © 2025 MyPet. All rights reserved.
+          </Typography>
+        </Box>
+      </Container>
+    </Box>
   );
 }
-
-export default Footer;

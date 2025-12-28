@@ -45,12 +45,9 @@ import OwnerHelp from "./pages/owner/OwnerHelp";
 import VetLayout from "./components/VetLayout";
 import VetHome from "./pages/vet/VetHome";
 import VetHelp from "./pages/vet/VetHelp";
-// // 2. ΕΙΣΑΓΩΓΗ ΤΗΣ ΣΕΛΙΔΑΣ ΡΑΝΤΕΒΟΥ ΠΟΥ ΦΤΙΑΞΑΜΕ
-// import VetAppointments from "./pages/vet/VetAppointments";
 
 function App() {
   return (
-    // 3. ΕΝΕΡΓΟΠΟΙΗΣΗ ΤΟΥ THEME ΣΕ ΟΛΟ ΤΟ APP
     <ThemeProvider theme={theme}>
       <CssBaseline />{" "}
       {/* Μηδενίζει margins και βάζει το σωστό background color */}
@@ -100,8 +97,6 @@ function App() {
           <Route path="/vet" element={<VetLayout />}>
             <Route index element={<VetHome />} />
             <Route path="help" element={<VetHelp />} />
-            {/* ΠΡΟΣΘΗΚΗ: Η σελίδα ραντεβού που φτιάξαμε */}
-            {/* <Route path="appointments" element={<VetAppointments />} /> */}
           </Route>
 
           {/* ---------------- FALLBACK ---------------- */}
