@@ -1,13 +1,17 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
+// 1. ΕΙΣΑΓΩΓΕΣ ΓΙΑ ΤΟ THEME (Global Styles)
+import { ThemeProvider, CssBaseline } from "@mui/material";
+import theme from "./theme"; // Το αρχείο που φτιάξαμε πριν
+
 /* Public pages */
 import Home from "./pages/Home";
 import Report_Found from "./pages/pet_loss/ReportFound";
 import Lost_Pet from "./pages/pet_loss/LostPet";
 import Vet_Search from "./pages/owner/VetSearch";
 import All_Lost_Pets from "./pages/pet_loss/AllLostPets";
-import AboutUs from "./pages/AboutUs";
+import AboutUs from "./pages/AboutUs"; // Σημείωση: Δεν χρησιμοποιείται κάτω, αλλά το αφήνω όπως ήταν
 import Contact from "./pages/Contact";
 import Login from "./pages/login/Login";
 
@@ -39,64 +43,72 @@ import OwnerHelp from "./pages/owner/OwnerHelp";
 import VetLayout from "./components/VetLayout";
 import VetHome from "./pages/vet/VetHome";
 import VetHelp from "./pages/vet/VetHelp";
+// // 2. ΕΙΣΑΓΩΓΗ ΤΗΣ ΣΕΛΙΔΑΣ ΡΑΝΤΕΒΟΥ ΠΟΥ ΦΤΙΑΞΑΜΕ
+// import VetAppointments from "./pages/vet/VetAppointments";
 
 function App() {
   return (
-    <Router>
-      <Routes>
-        {/* ---------------- PUBLIC ---------------- */}
-        <Route path="/" element={<Home />} />
-        <Route path="/report_found" element={<Report_Found />} />
-        <Route path="/lost_pet" element={<Lost_Pet />} />
-        <Route path="/all_lost_pets" element={<All_Lost_Pets />} />
-        <Route path="/vet_search" element={<Vet_Search />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/login" element={<Login />} />
+    // 3. ΕΝΕΡΓΟΠΟΙΗΣΗ ΤΟΥ THEME ΣΕ ΟΛΟ ΤΟ APP
+    <ThemeProvider theme={theme}>
+      <CssBaseline /> {/* Μηδενίζει margins και βάζει το σωστό background color */}
+      <Router>
+        <Routes>
+          {/* ---------------- PUBLIC ---------------- */}
+          <Route path="/" element={<Home />} />
+          <Route path="/report_found" element={<Report_Found />} />
+          <Route path="/lost_pet" element={<Lost_Pet />} />
+          <Route path="/all_lost_pets" element={<All_Lost_Pets />} />
+          <Route path="/vet_search" element={<Vet_Search />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/login" element={<Login />} />
 
-        {/* ---------------- ABOUT ---------------- */}
-        <Route path="/about/who" element={<WhoWeAre />} />
-        <Route path="/about/mission" element={<Mission />} />
-        <Route path="/about/team" element={<Team />} />
-        <Route path="/about/partners" element={<Partners />} />
+          {/* ---------------- ABOUT ---------------- */}
+          <Route path="/about/who" element={<WhoWeAre />} />
+          <Route path="/about/mission" element={<Mission />} />
+          <Route path="/about/team" element={<Team />} />
+          <Route path="/about/partners" element={<Partners />} />
 
-        {/* ---------------- REGISTER (FIXED) ---------------- */}
-        <Route
-          path="/register"
-          element={
-            <RegisterProvider>
-              <RegisterLayout />
-            </RegisterProvider>
-          }
-        >
-          <Route index element={<StepRole />} />
-          <Route path="account" element={<StepAccount />} />
-          <Route path="owner/details" element={<StepDetailsOwner />} />
-          <Route path="vet/details" element={<StepDetailsVet />} />
-          <Route path="verify" element={<StepVerify />} />
-          <Route path="success" element={<StepSuccess />} />
-        </Route>
+          {/* ---------------- REGISTER ---------------- */}
+          <Route
+            path="/register"
+            element={
+              <RegisterProvider>
+                <RegisterLayout />
+              </RegisterProvider>
+            }
+          >
+            <Route index element={<StepRole />} />
+            <Route path="account" element={<StepAccount />} />
+            <Route path="owner/details" element={<StepDetailsOwner />} />
+            <Route path="vet/details" element={<StepDetailsVet />} />
+            <Route path="verify" element={<StepVerify />} />
+            <Route path="success" element={<StepSuccess />} />
+          </Route>
 
-        {/* ---------------- OWNER (FIXED) ---------------- */}
-        <Route path="/owner" element={<OwnerLayout />}>
-          <Route index element={<OwnerHome />} />
-          <Route path="help" element={<OwnerHelp />} />
-        </Route>
+          {/* ---------------- OWNER ---------------- */}
+          <Route path="/owner" element={<OwnerLayout />}>
+            <Route index element={<OwnerHome />} />
+            <Route path="help" element={<OwnerHelp />} />
+          </Route>
 
-        {/* ---------------- VET (FIXED) ---------------- */}
-        <Route path="/vet" element={<VetLayout />}>
-          <Route index element={<VetHome />} />
-          <Route path="help" element={<VetHelp />} />
-        </Route>
+          {/* ---------------- VET ---------------- */}
+          <Route path="/vet" element={<VetLayout />}>
+            <Route index element={<VetHome />} />
+            <Route path="help" element={<VetHelp />} />
+            {/* ΠΡΟΣΘΗΚΗ: Η σελίδα ραντεβού που φτιάξαμε */}
+            {/* <Route path="appointments" element={<VetAppointments />} /> */}
+          </Route>
 
-        {/* ---------------- FALLBACK ---------------- */}
-        <Route
-          path="*"
-          element={<div style={{ padding: 40 }}>Σελίδα υπό κατασκευή</div>}
-        />
-      </Routes>
+          {/* ---------------- FALLBACK ---------------- */}
+          <Route
+            path="*"
+            element={<div style={{ padding: 40 }}>Σελίδα υπό κατασκευή</div>}
+          />
+        </Routes>
 
-      <Footer />
-    </Router>
+        <Footer />
+      </Router>
+    </ThemeProvider>
   );
 }
 
