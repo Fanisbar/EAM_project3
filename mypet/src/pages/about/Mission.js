@@ -1,47 +1,74 @@
 import React from "react";
 import Header from "../../components/Header.js";
-import "../../styles/AboutPages.css";
-import { Box, Typography } from "@mui/material";
+import Navigation from "../../components/Navigation.js";
+import { Box, Typography, Container, Paper } from "@mui/material";
 
 export default function Mission() {
   return (
-    <div className="about-page-container">
+    <Box sx={{ backgroundColor: "background.default", minHeight: "100vh" }}>
       <Header />
-      <Box className="about-header-section">
-        <Typography variant="h3" className="about-title">
-          Αποστολή & Όραμα
-        </Typography>
-      </Box>
-      <Box className="about-content">
-        <Typography
-          variant="h5"
-          sx={{ color: "#1E2B5D", fontWeight: "bold", mb: 2 }}
-        >
-          Η Αποστολή μας
-        </Typography>
-        <Typography variant="body1">
-          Η αποστολή μας είναι να εκσυγχρονίσουμε τον κτηνιατρικό κλάδο
-          προσφέροντας εργαλεία που μειώνουν τη γραφειοκρατία και αυξάνουν τον
-          χρόνο που αφιερώνει ο γιατρός στη φροντίδα του ζώου. Θέλουμε κάθε
-          ιδιοκτήτης να αισθάνεται ασφαλής, γνωρίζοντας ότι όλα τα δεδομένα
-          υγείας του κατοικιδίου του είναι κρυπτογραφημένα και προσβάσιμα με ένα
-          κλικ.
-        </Typography>
+      <Container maxWidth="md" sx={{ pt: "120px", pb: 8 }}>
+        <Navigation
+          backLabel="Επιστροφή"
+          backPath="/"
+          crumbs={[
+            { label: "Αρχική", path: "/" },
+            { label: "Αποστολή & Όραμα" },
+          ]}
+        />
 
-        <Typography
-          variant="h5"
-          sx={{ color: "#1E2B5D", fontWeight: "bold", mt: 4, mb: 2 }}
+        <Box sx={{ textAlign: "center", mt: 4, mb: 5 }}>
+          <Typography
+            variant="h3"
+            sx={{ color: "primary.main", fontWeight: 800 }}
+          >
+            Αποστολή & Όραμα
+          </Typography>
+        </Box>
+
+        <Paper
+          elevation={0}
+          sx={{
+            p: { xs: 3, md: 5 },
+            borderRadius: 3,
+            boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.05)",
+          }}
         >
-          Το Όραμά μας
-        </Typography>
-        <Typography variant="body1">
-          Οραματιζόμαστε ένα μέλλον όπου το MyPet θα αποτελεί το εθνικό πρότυπο
-          για την ψηφιακή διαχείριση της δημόσιας υγείας των ζώων συντροφιάς.
-          Στόχος μας είναι η εξάλειψη των αδέσποτων μέσω του συστήματος
-          ιχνηλασιμότητας και η δημιουργία μιας κοινότητας όπου η πρόληψη θα
-          είναι προτεραιότητα για κάθε σπίτι.
-        </Typography>
-      </Box>
-    </div>
+          <Typography
+            variant="h5"
+            sx={{ color: "primary.main", fontWeight: "bold", mb: 2 }}
+          >
+            Η Αποστολή μας
+          </Typography>
+          <Typography
+            variant="body1"
+            sx={{ mb: 4, fontSize: "1.1rem", color: "#444", lineHeight: 1.8 }}
+          >
+            Η αποστολή μας είναι να εκσυγχρονίσουμε τον κτηνιατρικό κλάδο
+            προσφέροντας εργαλεία που μειώνουν τη γραφειοκρατία και αυξάνουν τον
+            χρόνο που αφιερώνει ο γιατρός στη φροντίδα του ζώου. Θέλουμε κάθε
+            ιδιοκτήτης να αισθάνεται ασφαλής, γνωρίζοντας ότι όλα τα δεδομένα
+            υγείας του κατοικιδίου του είναι κρυπτογραφημένα και προσβάσιμα με
+            ένα κλικ.
+          </Typography>
+
+          <Typography
+            variant="h5"
+            sx={{ color: "primary.main", fontWeight: "bold", mb: 2 }}
+          >
+            Το Όραμά μας
+          </Typography>
+          <Typography
+            variant="body1"
+            sx={{ fontSize: "1.1rem", color: "#444", lineHeight: 1.8 }}
+          >
+            Οραματιζόμαστε ένα μέλλον όπου το MyPet θα αποτελεί το εθνικό
+            πρότυπο για την ψηφιακή διαχείριση της υγείας των ζώων,
+            διευκολύνοντας την επικοινωνία μεταξύ πολιτών, γιατρών και δημόσιων
+            φορέων.
+          </Typography>
+        </Paper>
+      </Container>
+    </Box>
   );
 }

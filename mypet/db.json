@@ -43,6 +43,20 @@
       "experienceYears": "50",
       "licenseFile": null,
       "signFile": null
+    },
+    {
+      "id": "8690",
+      "role": "owner",
+      "email": "123@gmai.com",
+      "password": "12345678",
+      "firstName": "1",
+      "lastName": "1",
+      "phone": "+301111111",
+      "afm": "123456789",
+      "address": "1",
+      "city": "1",
+      "country": "1",
+      "zip": "1"
     }
   ]
 }
