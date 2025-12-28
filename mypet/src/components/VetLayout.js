@@ -1,31 +1,119 @@
 import { NavLink, Outlet } from "react-router-dom";
-import "../styles/VetLayout.css";
+import {
+  Box,
+  Drawer,
+  List,
+  ListItemButton,
+  ListItemText,
+} from "@mui/material";
+
+const drawerWidth = 260;
+
+const navItems = [
+  { label: "Αρχική", to: "/vet", end: true },
+  { label: "Καταχώρηση νέου ζώου", to: "/vet/register-pet" },
+  { label: "Ιατρικό ιστορικό", to: "/vet/medical-records" },
+  { label: "Ιατρικές πράξεις", to: "/vet/procedures" },
+  { label: "Διαθεσιμότητα", to: "/vet/availability" },
+  { label: "Ραντεβού", to: "/vet/appointments" },
+  { label: "Αξιολογήσεις", to: "/vet/reviews" },
+];
 
 export default function VetLayout() {
   return (
-    <div className="vet-layout">
+    <Box
+      sx={{
+        display: "flex",
+        flex: 1,
+        minHeight: 0,
+      }}
+    >
       {/* SIDEBAR */}
-     <aside className="vet-sidebar">
-  <nav className="sidebar-main">
-    <NavLink to="/vet" end>Αρχική</NavLink>
-    <NavLink to="/vet/register-pet">Καταχώρηση νέου ζώου</NavLink>
-    <NavLink to="/vet/medical-records">Ιατρικό ιστορικό</NavLink>
-    <NavLink to="/vet/procedures">Ιατρικές πράξεις</NavLink>
-    <NavLink to="/vet/availability">Διαθεσιμότητα</NavLink>
-    <NavLink to="/vet/appointments">Ραντεβού</NavLink>
-    <NavLink to="/vet/reviews">Αξιολογήσεις</NavLink>
-  </nav>
+      <Drawer
+        variant="permanent"
+        sx={{
+          width: drawerWidth,
+          flexShrink: 0,
+          "& .MuiDrawer-paper": {
+            width: drawerWidth,
+            position: "relative",
+            bgcolor: "#D9D9D9",
+            borderRight: "none",
+            display: "flex",
+            flexDirection: "column",
+          },
+        }}
+      >
+        <Box sx={{ flex: 1 }}>
+          <List disablePadding>
+            {navItems.map((item) => (
+              <ListItemButton
+                key={item.to}
+                component={NavLink}
+                to={item.to}
+                end={item.end}
+                sx={{
+                  px: 2,
+                  py: 2,
+                  borderLeft: "4px solid transparent",
+                  color: "text.primary",
+                  "&.active": {
+                    bgcolor: "#eef3ff",
+                    borderLeftColor: "primary.main",
+                    color: "primary.main",
+                    fontWeight: 600,
+                  },
+                  "&:hover": {
+                    bgcolor: "#eef3ff",
+                  },
+                }}
+              >
+                <ListItemText primary={item.label} />
+              </ListItemButton>
+            ))}
+          </List>
+        </Box>
 
-  <nav className="sidebar-bottom">
-    <NavLink to="/vet/help">Βοήθεια</NavLink>
-  </nav>
-</aside>
-
+        {/* BOTTOM */}
+        <Box sx={{ pb: 2 }}>
+          <List disablePadding>
+            <ListItemButton
+              component={NavLink}
+              to="/vet/help"
+              sx={{
+                px: 2,
+                py: 2,
+                borderLeft: "4px solid transparent",
+                color: "text.primary",
+                "&.active": {
+                  bgcolor: "#eef3ff",
+                  borderLeftColor: "primary.main",
+                  color: "primary.main",
+                  fontWeight: 600,
+                },
+                "&:hover": {
+                  bgcolor: "#eef3ff",
+                },
+              }}
+            >
+              <ListItemText primary="Βοήθεια" />
+            </ListItemButton>
+          </List>
+        </Box>
+      </Drawer>
 
       {/* CONTENT */}
-      <main className="vet-content">
+      <Box
+        component="main"
+        sx={{
+          flex: 1,
+          p: 3,
+          bgcolor: "background.default",
+          overflow: "auto",
+        }}
+      >
         <Outlet />
-      </main>
-    </div>
+      </Box>
+    </Box>
   );
 }

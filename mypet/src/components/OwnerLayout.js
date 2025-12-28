@@ -1,33 +1,120 @@
 import { NavLink, Outlet } from "react-router-dom";
-import "../styles/OwnerLayout.css";
+import {
+  Box,
+  Drawer,
+  List,
+  ListItemButton,
+  ListItemText,
+} from "@mui/material";
+
+const drawerWidth = 260;
+
+const navItems = [
+  { label: "Αρχική", to: "/owner", end: true },
+  { label: "Τα Κατοικίδιά σας", to: "/owner/pets" },
+  { label: "Τα Ραντεβού σας", to: "/owner/appointments" },
+  { label: "Αναζήτηση Κτηνιάτρου", to: "/owner/vets" },
+  { label: "Νέα Δήλωση", to: "/owner/reports" },
+  { label: "Ιστορικό Δηλώσεων", to: "/owner/history" },
+  { label: "Αξιολογήσεις", to: "/owner/reviews" },
+];
 
 function OwnerLayout() {
   return (
-
-    <div className="owner-layout">
+    <Box
+      sx={{
+        display: "flex",
+        flex: 1,
+        minHeight: 0,
+      }}
+    >
       {/* SIDEBAR */}
-      <aside className="owner-sidebar">
-        <nav className="sidebar-main">
-          <NavLink to="/owner" end>Αρχική</NavLink>
-          <NavLink to="/owner/pets">Τα Κατοικίδιά σας</NavLink>
-          <NavLink to="/owner/appointments">Τα Ραντεβού σας</NavLink>
-          <NavLink to="/owner/vets">Αναζήτηση Κτηνιάτρου</NavLink>
-          <NavLink to="/owner/reports">Νέα Δήλωση</NavLink>
-          <NavLink to="/owner/history">Ιστορικό Δηλώσεων</NavLink>
-          <NavLink to="/owner/reviews">Αξιολογήσεις</NavLink>
-        </nav>
+      <Drawer
+        variant="permanent"
+        sx={{
+          width: drawerWidth,
+          flexShrink: 0,
+          "& .MuiDrawer-paper": {
+            width: drawerWidth,
+            position: "relative",
+            bgcolor: "#D9D9D9",
+            borderRight: "none",
+            display: "flex",
+            flexDirection: "column",
+          },
+        }}
+      >
+        <Box sx={{ flex: 1 }}>
+          <List disablePadding>
+            {navItems.map((item) => (
+              <ListItemButton
+                key={item.to}
+                component={NavLink}
+                to={item.to}
+                end={item.end}
+                sx={{
+                  px: 2,
+                  py: 2,
+                  borderLeft: "4px solid transparent",
+                  color: "text.primary",
+                  "&.active": {
+                    bgcolor: "#e6f0ff",
+                    borderLeftColor: "primary.main",
+                    color: "primary.main",
+                    fontWeight: 600,
+                  },
+                  "&:hover": {
+                    bgcolor: "#e6f0ff",
+                  },
+                }}
+              >
+                <ListItemText primary={item.label} />
+              </ListItemButton>
+            ))}
+          </List>
+        </Box>
 
-        <nav className="sidebar-bottom">
-          <NavLink to="/owner/help">Βοήθεια</NavLink>
-        </nav>
-      </aside>
+        {/* BOTTOM */}
+        <Box sx={{ pb: 2 }}>
+          <List disablePadding>
+            <ListItemButton
+              component={NavLink}
+              to="/owner/help"
+              sx={{
+                px: 2,
+                py: 2,
+                borderLeft: "4px solid transparent",
+                color: "text.primary",
+                "&.active": {
+                  bgcolor: "#e6f0ff",
+                  borderLeftColor: "primary.main",
+                  color: "primary.main",
+                  fontWeight: 600,
+                },
+                "&:hover": {
+                  bgcolor: "#e6f0ff",
+                },
+              }}
+            >
+              <ListItemText primary="Βοήθεια" />
+            </ListItemButton>
+          </List>
+        </Box>
+      </Drawer>
 
-
-      {/* PAGE CONTENT */}
-      <main className="owner-content">
+      {/* CONTENT */}
+      <Box
+        component="main"
+        sx={{
+          flex: 1,
+          p: 3,
+          bgcolor: "background.default",
+          overflow: "auto",
+        }}
+      >
         <Outlet />
-      </main>
-    </div>
+      </Box>
+    </Box>
   );
 }
 
