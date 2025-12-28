@@ -1,6 +1,16 @@
-import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
-import "../../styles/VetHelp.css";
+import { useNavigate, Link as RouterLink } from "react-router-dom";
+import {
+  Box,
+  Typography,
+  Button,
+  Breadcrumbs,
+  Link,
+  Accordion,
+  AccordionSummary,
+  AccordionDetails,
+  Stack,
+} from "@mui/material";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
 const faqs = [
   "Πώς καταχωρώ μία ιατρική πράξη;",
@@ -11,74 +21,89 @@ const faqs = [
 
 export default function VetHelp() {
   const navigate = useNavigate();
-  const [openIndex, setOpenIndex] = useState(null);
-
-  const toggle = (i) => {
-    setOpenIndex(openIndex === i ? null : i);
-  };
 
   return (
-    <div className="vet-help">
-      {/* top row */}
-      <div className="vet-help-top">
-        <button className="back-btn" onClick={() => navigate(-1)}>
+    <Box sx={{ maxWidth: 900 }}>
+      {/* TOP ROW */}
+      <Stack
+        direction="row"
+        alignItems="center"
+        spacing={2}
+        sx={{ mb: 4 }}
+      >
+        <Button
+          variant="text"
+          onClick={() => navigate(-1)}
+        >
           ← Επιστροφή
-        </button>
+        </Button>
 
-        <div className="breadcrumb">
-          <Link to="/">Αρχική</Link>
-          <span>›</span>
-          <span>Κτηνίατρος</span>
-          <span>›</span>
-          <span className="current">Βοήθεια</span>
-        </div>
-      </div>
+        <Breadcrumbs sx={{ fontSize: "0.85rem" }}>
+          <Link component={RouterLink} to="/" underline="hover">
+            Αρχική
+          </Link>
+          <Typography color="text.secondary">Κτηνίατρος</Typography>
+          <Typography color="text.primary" fontWeight={600}>
+            Βοήθεια
+          </Typography>
+        </Breadcrumbs>
+      </Stack>
 
-      <h1>Βοήθεια</h1>
+      <Typography variant="h2" sx={{ mb: 4 }}>
+        Βοήθεια
+      </Typography>
 
       {/* FAQ */}
-      <section className="faq">
-        <h2>Συχνές Ερωτήσεις (FAQ)</h2>
+      <Box sx={{ mb: 5 }}>
+        <Typography variant="h4" sx={{ mb: 2 }}>
+          Συχνές Ερωτήσεις (FAQ)
+        </Typography>
 
-        <ul className="faq-list">
+        <Stack spacing={1}>
           {faqs.map((q, i) => (
-            <li key={i} className="faq-item">
-              <button
-                className="faq-question"
-                onClick={() => toggle(i)}
-              >
-                {q}
-                <span className="arrow">
-                  {openIndex === i ? "▲" : "▼"}
-                </span>
-              </button>
-
-              {openIndex === i && (
-                <div className="faq-answer">
+            <Accordion key={i} disableGutters>
+              <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+                <Typography fontWeight={500}>{q}</Typography>
+              </AccordionSummary>
+              <AccordionDetails>
+                <Typography variant="body2">
                   Εδώ θα εμφανίζεται η απάντηση της ερώτησης.
-                </div>
-              )}
-            </li>
+                </Typography>
+              </AccordionDetails>
+            </Accordion>
           ))}
-        </ul>
-      </section>
+        </Stack>
+      </Box>
 
-      {/* Guides */}
-      <section className="guides">
-        <h2>Οδηγοί (βήμα - βήμα)</h2>
-        <ul>
-          <li>Ιστορικό – Πλήρης οδηγός</li>
-          <li>Διαθεσιμότητα – Πώς να ορίσεις ωράρια και υπηρεσίες</li>
-          <li>Ιατρικές πράξεις – Πώς να τις καταχωρείς σωστά</li>
-          <li>Προβολή & επεξεργασία ραντεβού</li>
-        </ul>
-      </section>
+      {/* GUIDES */}
+      <Box sx={{ mb: 5 }}>
+        <Typography variant="h4" sx={{ mb: 2 }}>
+          Οδηγοί (βήμα - βήμα)
+        </Typography>
 
-      {/* Contact */}
-      <p className="contact-cta">
+        <Stack component="ul" spacing={1} sx={{ pl: 2 }}>
+          <Typography component="li">
+            Ιστορικό – Πλήρης οδηγός
+          </Typography>
+          <Typography component="li">
+            Διαθεσιμότητα – Πώς να ορίσεις ωράρια και υπηρεσίες
+          </Typography>
+          <Typography component="li">
+            Ιατρικές πράξεις – Πώς να τις καταχωρείς σωστά
+          </Typography>
+          <Typography component="li">
+            Προβολή & επεξεργασία ραντεβού
+          </Typography>
+        </Stack>
+      </Box>
+
+      {/* CONTACT */}
+      <Typography variant="body2">
         Έχετε να αναφέρετε πρόβλημα;{" "}
-        <Link to="/contact">Επικοινωνήστε μαζί μας!</Link>
-      </p>
-    </div>
+        <Link component={RouterLink} to="/contact" underline="hover">
+          Επικοινωνήστε μαζί μας!
+        </Link>
+      </Typography>
+    </Box>
   );
 }
