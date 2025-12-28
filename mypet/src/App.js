@@ -11,15 +11,14 @@ import Report_Found from "./pages/pet_loss/ReportFound";
 import Lost_Pet from "./pages/pet_loss/LostPet";
 import Vet_Search from "./pages/owner/VetSearch";
 import All_Lost_Pets from "./pages/pet_loss/AllLostPets";
-import AboutUs from "./pages/AboutUs"; // Σημείωση: Δεν χρησιμοποιείται κάτω, αλλά το αφήνω όπως ήταν
 import Contact from "./pages/Contact";
 import Login from "./pages/login/Login";
 
 /* About */
-import Team from "./pages/Team";
-import WhoWeAre from "./pages/WhoWeAre";
-import Mission from "./pages/Mission";
-import Partners from "./pages/Partners";
+import Team from "./pages/about/Team";
+import WhoWeAre from "./pages/about/WhoWeAre";
+import Mission from "./pages/about/Mission";
+import Partners from "./pages/about/Partners";
 
 /* Footer */
 import Footer from "./components/Footer";

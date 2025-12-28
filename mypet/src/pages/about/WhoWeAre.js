@@ -1,6 +1,6 @@
 import React from "react";
-import Header from "../components/Header.js";
-import "../styles/AboutPages.css";
+import Header from "../../components/Header.js";
+import "../../styles/AboutPages.css";
 import { Box, Typography, Grid } from "@mui/material";
 
 export default function WhoWeAre() {
