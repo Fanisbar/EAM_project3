@@ -14,6 +14,7 @@ const navItems = [
   { label: "Καταχώριση νέου ζώου", to: "/vet/register-pet" },
   { label: "Ιατρικό ιστορικό", to: "/vet/medical-records" },
   { label: "Ιατρικές πράξεις", to: "/vet/procedures" },
+  { label: "Αναφορές συμβάντων", to: "/vet/reports" },
   { label: "Διαθεσιμότητα", to: "/vet/availability" },
   { label: "Ραντεβού", to: "/vet/appointments" },
   { label: "Αξιολογήσεις", to: "/vet/reviews" },

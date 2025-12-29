@@ -41,6 +41,7 @@ import OwnerLayout from "./components/OwnerLayout";
 import OwnerHome from "./pages/owner/OwnerHome";
 import OwnerHelp from "./pages/owner/OwnerHelp";
 import OwnerProfile from "./pages/owner/OwnerProfile";
+import OwnerEventReport from "./pages/owner/OwnerEventReport";
 
 
 /* Vet */
@@ -48,7 +49,10 @@ import VetLayout from "./components/VetLayout";
 import VetHome from "./pages/vet/VetHome";
 import VetHelp from "./pages/vet/VetHelp";
 import VetProfile from "./pages/vet/VetProfile";
-
+import VetEventReport from "./pages/vet/VetEventReport";
+import VetRegisterPet from "./pages/vet/VetRegisterPet";
+import VetMedicalProcedure from "./pages/vet/VetMedicalProcedure";
+import VetHistory from "./pages/vet/VetHistory";
 
 function App() {
   return (
@@ -94,22 +98,21 @@ function App() {
           {/* ---------------- OWNER ---------------- */}
           <Route path="/owner" element={<OwnerLayout />}>
             <Route index element={<OwnerHome />} />
-            <Route path="help" element={<OwnerHelp />} />
-          </Route>
-          <Route path="/owner" element={<OwnerLayout />}>
-            <Route index element={<OwnerHome />} />
             <Route path="profile" element={<OwnerProfile />} />
+            <Route path="reports/new" element={<OwnerEventReport />} />
             <Route path="help" element={<OwnerHelp />} />
           </Route>
+
           {/* ---------------- VET ---------------- */}
-          <Route path="/vet" element={<VetLayout />}>
-            <Route index element={<VetHome />} />
-            <Route path="help" element={<VetHelp />} />
-          </Route>
+
           <Route path="/vet" element={<VetLayout />}>
             <Route index element={<VetHome />} />
             <Route path="profile" element={<VetProfile />} />
             <Route path="help" element={<VetHelp />} />
+            <Route path="reports" element={<VetEventReport />} />
+            <Route path="register-pet" element={<VetRegisterPet />} />
+            <Route path="procedures" element={<VetMedicalProcedure />} />
+            <Route path="medical-records" element={<VetHistory />} />
           </Route>
 
           {/* ---------------- FALLBACK ---------------- */}

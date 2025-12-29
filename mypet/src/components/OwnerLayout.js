@@ -14,7 +14,7 @@ const navItems = [
   { label: "Τα Κατοικίδιά σας", to: "/owner/pets" },
   { label: "Τα Ραντεβού σας", to: "/owner/appointments" },
   { label: "Αναζήτηση Κτηνιάτρου", to: "/owner/vets" },
-  { label: "Νέα Δήλωση", to: "/owner/reports" },
+  { label: "Νέα Δήλωση", to: "/owner/reports/new" },
   { label: "Ιστορικό Δηλώσεων", to: "/owner/history" },
   { label: "Αξιολογήσεις", to: "/owner/reviews" },
 ];
