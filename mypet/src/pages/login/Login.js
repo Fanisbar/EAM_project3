@@ -30,8 +30,11 @@ function Login() {
         return;
       }
 
-      localStorage.setItem("user", JSON.stringify(user));
+      localStorage.setItem("userId", user.id);
+      localStorage.setItem("userRole", user.role);
+
       navigate(user.role === "vet" ? "/vet" : "/owner");
+
     } catch (err) {
       console.error(err);
       alert("Σφάλμα σύνδεσης");

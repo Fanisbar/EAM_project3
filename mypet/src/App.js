@@ -40,11 +40,15 @@ import StepSuccess from "./pages/register/StepSuccess";
 import OwnerLayout from "./components/OwnerLayout";
 import OwnerHome from "./pages/owner/OwnerHome";
 import OwnerHelp from "./pages/owner/OwnerHelp";
+import OwnerProfile from "./pages/owner/OwnerProfile";
+
 
 /* Vet */
 import VetLayout from "./components/VetLayout";
 import VetHome from "./pages/vet/VetHome";
 import VetHelp from "./pages/vet/VetHelp";
+import VetProfile from "./pages/vet/VetProfile";
+
 
 function App() {
   return (
@@ -92,10 +96,19 @@ function App() {
             <Route index element={<OwnerHome />} />
             <Route path="help" element={<OwnerHelp />} />
           </Route>
-
+          <Route path="/owner" element={<OwnerLayout />}>
+            <Route index element={<OwnerHome />} />
+            <Route path="profile" element={<OwnerProfile />} />
+            <Route path="help" element={<OwnerHelp />} />
+          </Route>
           {/* ---------------- VET ---------------- */}
           <Route path="/vet" element={<VetLayout />}>
             <Route index element={<VetHome />} />
+            <Route path="help" element={<VetHelp />} />
+          </Route>
+          <Route path="/vet" element={<VetLayout />}>
+            <Route index element={<VetHome />} />
+            <Route path="profile" element={<VetProfile />} />
             <Route path="help" element={<VetHelp />} />
           </Route>
 
