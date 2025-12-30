@@ -29,7 +29,7 @@ function Login() {
         alert("Λάθος email ή κωδικός");
         return;
       }
-
+      localStorage.setItem("user", JSON.stringify(user));
       localStorage.setItem("userId", user.id);
       localStorage.setItem("userRole", user.role);
 

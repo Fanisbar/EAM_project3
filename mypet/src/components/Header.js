@@ -1,18 +1,30 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import PetLogo from "../media/mypet_logo_white.png";
 import "../styles/Header.css";
-import { AppBar, Toolbar, Button, Box, Menu, MenuItem } from "@mui/material";
+
+import {
+  AppBar,
+  Toolbar,
+  Button,
+  Box,
+  Menu,
+  MenuItem,
+  Typography,
+  IconButton,
+} from "@mui/material";
+
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
 
 const navigationMenu = [
   {
     label: "Κτηνίατροι",
     items: [
-      { text: "Καταχώριση νέου ζώου", path: "/vet/register" },
-      { text: "Ιατρικές πράξεις", path: "/vet/records" },
-      { text: "Ιστορικά", path: "/vet/history" },
+      { text: "Καταχώριση νέου ζώου", path: "/vet/register-pet" },
+      { text: "Ιατρικές πράξεις", path: "/vet/procedures" },
+      { text: "Ιστορικά", path: "/vet/medical-records" },
       { text: "Δηλώσεις συμβάντων", path: "/vet/reports" },
       { text: "Διαθεσιμότητα", path: "/vet/availability" },
       { text: "Ραντεβού", path: "/vet/appointments" },
@@ -22,11 +34,8 @@ const navigationMenu = [
   {
     label: "Ιδιοκτήτες",
     items: [
-      { text: "Τα Κατοικίδια σας", path: "/mypets" },
-      { text: "Νέο Ραντεβού", path: "/owner/new-appointment" },
-      { text: "Τα ραντεβού μου", path: "/owner/appointments" },
-      { text: "Αναζήτηση Κτηνιάτρου", path: "/vet_search" },
-      { text: "Νέα Δήλωση", path: "/owner/lost-found" },
+      { text: "Τα Κατοικίδια σας", path: "/owner" },
+      { text: "Νέα Δήλωση", path: "/owner/reports/new" },
       { text: "Ιστορικό Δηλώσεων", path: "/owner/history" },
       { text: "Αξιολογήσεις", path: "/owner/reviews" },
     ],
@@ -43,8 +52,27 @@ const navigationMenu = [
 ];
 
 export default function Header() {
+  const navigate = useNavigate();
+
+  // dropdown menus
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [activeMenu, setActiveMenu] = React.useState(null);
+
+  // user menu
+  const [userMenuAnchor, setUserMenuAnchor] = React.useState(null);
+
+  // SINGLE source of truth
+  const storedUser = localStorage.getItem("user");
+  const user = storedUser ? JSON.parse(storedUser) : null;
+
+  // display name logic (FIXED)
+  const displayName = user
+    ? user.firstName && user.lastName
+      ? `${user.firstName} ${user.lastName}`.toUpperCase()
+      : user.role === "vet"
+        ? "ΚΤΗΝΙΑΤΡΟΣ"
+        : "ΙΔΙΟΚΤΗΤΗΣ"
+    : "";
 
   const handleOpenMenu = (event, label) => {
     setAnchorEl(event.currentTarget);
@@ -56,9 +84,29 @@ export default function Header() {
     setActiveMenu(null);
   };
 
+  const handleOpenUserMenu = (e) => {
+    setUserMenuAnchor(e.currentTarget);
+  };
+
+  const handleCloseUserMenu = () => {
+    setUserMenuAnchor(null);
+  };
+
+  const handleProfile = () => {
+    handleCloseUserMenu();
+    navigate(user.role === "vet" ? "/vet/profile" : "/owner/profile");
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem("user");
+    handleCloseUserMenu();
+    navigate("/login");
+  };
+
   return (
     <AppBar position="fixed" className="header-appbar">
       <Toolbar className="header-toolbar">
+        {/* LEFT SIDE */}
         <Box sx={{ display: "flex", alignItems: "center", gap: 4 }}>
           <Link to="/" style={{ display: "flex", alignItems: "center" }}>
             <img src={PetLogo} alt="MyPet Logo" className="header-logo" />
@@ -80,11 +128,12 @@ export default function Header() {
               >
                 {menu.label}
               </Button>
+
               <Menu
                 anchorEl={anchorEl}
                 open={activeMenu === menu.label}
                 onClose={handleCloseMenu}
-                disableScrollLock={true}
+                disableScrollLock
                 slotProps={{
                   paper: { className: "dropdown-menu-paper" },
                 }}
@@ -92,10 +141,10 @@ export default function Header() {
                 {menu.items.map((item) => (
                   <MenuItem
                     key={item.text}
+                    component={Link}
+                    to={item.path}
                     onClick={handleCloseMenu}
                     className="dropdown-item"
-                    component={Link} // Κάνουμε το MenuItem να λειτουργεί ως Link
-                    to={item.path} // Ορίζουμε τη διαδρομή
                   >
                     {item.text}
                   </MenuItem>
@@ -114,23 +163,61 @@ export default function Header() {
           </Button>
         </Box>
 
-        <Box sx={{ display: "flex", gap: 2 }}>
-          <Button
-            variant="contained"
-            component={Link}
-            to="/register"
-            className="btn-register"
-          >
-            Εγγραφή
-          </Button>
-          <Button
-            variant="contained"
-            component={Link}
-            to="/login"
-            className="btn-login"
-          >
-            Είσοδος
-          </Button>
+        {/* RIGHT SIDE */}
+        <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+          {!user ? (
+            <>
+              <Button
+                variant="contained"
+                component={Link}
+                to="/register"
+                className="btn-register"
+              >
+                Εγγραφή
+              </Button>
+              <Button
+                variant="contained"
+                component={Link}
+                to="/login"
+                className="btn-login"
+              >
+                Είσοδος
+              </Button>
+            </>
+          ) : (
+            <>
+              <Typography
+                sx={{
+                  color: "primary.contrastText",
+                  fontWeight: 600,
+                  fontSize: "0.85rem",
+                }}
+              >
+                {displayName}
+              </Typography>
+
+              <IconButton
+                size="small"
+                onClick={handleOpenUserMenu}
+                sx={{ color: "primary.contrastText" }}
+              >
+                <MoreVertIcon />
+              </IconButton>
+
+              <Menu
+                anchorEl={userMenuAnchor}
+                open={Boolean(userMenuAnchor)}
+                onClose={handleCloseUserMenu}
+              >
+                <MenuItem onClick={handleProfile}>
+                  Προφίλ
+                </MenuItem>
+                <MenuItem onClick={handleLogout}>
+                  Αποσύνδεση
+                </MenuItem>
+              </Menu>
+            </>
+          )}
         </Box>
       </Toolbar>
     </AppBar>
