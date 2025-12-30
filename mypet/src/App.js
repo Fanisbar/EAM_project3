@@ -105,9 +105,9 @@ function App() {
             <Route path="profile" element={<VetProfile />} />
             <Route path="help" element={<VetHelp />} />
             <Route path="reports" element={<VetEventReport />} />
-            <Route path="register_pet" element={<VetRegisterPet />} />
+            <Route path="register-pet" element={<VetRegisterPet />} />
             <Route path="procedures" element={<VetMedicalProcedure />} />
-            <Route path="medical_records" element={<VetHistory />} />
+            <Route path="medical-records" element={<VetHistory />} />
           </Route>
 
           {/* ---------------- FALLBACK ---------------- */}
