@@ -72,14 +72,18 @@ export default function Footer() {
             <Typography component="h3" sx={headerStyle}>
               Γρήγορη Πλοήγηση - Ιδιοκτήτες
             </Typography>
-            <Link component={RouterLink} to="/my-pets" sx={linkStyle}>
-              Τα Κατοικίδιά μου
+            <Link component={RouterLink} to="/owner/my_pets" sx={linkStyle}>
+              Τα Κατοικίδιά σας
             </Link>
             <Link component={RouterLink} to="/new-appointment" sx={linkStyle}>
               Νέο Ραντεβού
             </Link>
-            <Link component={RouterLink} to="/my-appointments" sx={linkStyle}>
-              Τα Ραντεβού μου
+            <Link
+              component={RouterLink}
+              to="/owner/appointments"
+              sx={linkStyle}
+            >
+              Τα Ραντεβού σας
             </Link>
             <Link component={RouterLink} to="/vet-search" sx={linkStyle}>
               Αναζήτηση Κτηνιάτρου

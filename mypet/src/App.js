@@ -42,6 +42,8 @@ import OwnerHelp from "./pages/owner/OwnerHelp";
 import OwnerProfile from "./pages/owner/OwnerProfile";
 import OwnerEventReport from "./pages/owner/OwnerEventReport";
 import OwnerHistory from "./pages/owner/OwnerHistory";
+import OwnerPets from "./pages/owner/OwnerPets";
+import OwnerAppointments from "./pages/owner/OwnerAppointments";
 
 /* Vet */
 import VetLayout from "./components/VetLayout";
@@ -98,6 +100,8 @@ function App() {
             <Route path="profile" element={<OwnerProfile />} />
             <Route path="reports/new" element={<OwnerEventReport />} />
             <Route path="history" element={<OwnerHistory />} />
+            <Route path="my_pets" element={<OwnerPets />} />
+            <Route path="appointments" element={<OwnerAppointments />} />
             <Route path="help" element={<OwnerHelp />} />
           </Route>
 

@@ -34,7 +34,8 @@ const navigationMenu = [
   {
     label: "Ιδιοκτήτες",
     items: [
-      { text: "Τα Κατοικίδια σας", path: "/owner" },
+      { text: "Τα Κατοικίδια σας", path: "/owner/my_pets" },
+      { text: "Τα ραντεβού σας", path: "/owner/appointments" },
       { text: "Νέα Δήλωση", path: "/owner/reports/new" },
       { text: "Ιστορικό Δηλώσεων", path: "/owner/history" },
       { text: "Αξιολογήσεις", path: "/owner/reviews" },
@@ -70,8 +71,8 @@ export default function Header() {
     ? user.firstName && user.lastName
       ? `${user.firstName} ${user.lastName}`.toUpperCase()
       : user.role === "vet"
-        ? "ΚΤΗΝΙΑΤΡΟΣ"
-        : "ΙΔΙΟΚΤΗΤΗΣ"
+      ? "ΚΤΗΝΙΑΤΡΟΣ"
+      : "ΙΔΙΟΚΤΗΤΗΣ"
     : "";
 
   const handleOpenMenu = (event, label) => {
@@ -209,12 +210,8 @@ export default function Header() {
                 open={Boolean(userMenuAnchor)}
                 onClose={handleCloseUserMenu}
               >
-                <MenuItem onClick={handleProfile}>
-                  Προφίλ
-                </MenuItem>
-                <MenuItem onClick={handleLogout}>
-                  Αποσύνδεση
-                </MenuItem>
+                <MenuItem onClick={handleProfile}>Προφίλ</MenuItem>
+                <MenuItem onClick={handleLogout}>Αποσύνδεση</MenuItem>
               </Menu>
             </>
           )}
