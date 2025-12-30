@@ -1,4 +1,3 @@
-import '../../styles/AllLostPets.css';
 import Header from '../../components/Header.js';
 import Navigation from '../../components/Navigation.js';
 import {
