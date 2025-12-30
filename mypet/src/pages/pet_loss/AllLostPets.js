@@ -1,14 +1,197 @@
 import '../../styles/AllLostPets.css';
-import Header from '../../components/Header.js'
+import Header from '../../components/Header.js';
+import Navigation from '../../components/Navigation.js';
+import {
+  Container,
+  Box,
+  Typography,
+  TextField,
+  Button,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  InputAdornment,
+  Link
+} from "@mui/material";
 import { useNavigate } from "react-router-dom";
+import SearchIcon from '@mui/icons-material/Search';
+import FilterListIcon from '@mui/icons-material/FilterList';
+import SwapVertIcon from '@mui/icons-material/SwapVert';
+
+const rows = [
+    { name: 'Ρεξ', microchip: '111520220900', type: 'Σκύλος', date: '11/11/2024', location: 'Ζωγράφου, Αθήνα' },
+    { name: 'Μπιάνκα', microchip: '111520220901', type: 'Γάτα', date: '03/06/2024', location: 'Αγ. Σοφία, Πάτρα' },
+    { name: 'Μαξ', microchip: '111520220902', type: 'Σκύλος', date: '26/03/2025', location: 'Εξαπλάτανος, Πέλλα' },
+    { name: 'Μόκα', microchip: '111520220903', type: 'Κουνέλι', date: '30/10/2025', location: 'Δαύλεια, Λιβαδειά' },
+    { name: 'Λούνα', microchip: '111520220904', type: 'Γάτα', date: '14/02/2021', location: 'Κέντρο, Θεσσαλονίκη' },
+    { name: 'Άρης', microchip: '111520220905', type: 'Σκύλος', date: '12/01/2024', location: 'Ηράκλειο, Κρήτη' },
+    { name: 'Λίλα', microchip: '111520220906', type: 'Χελώνα', date: '22/01/2023', location: 'Καρδίτσα' },
+    { name: 'Μάρκος', microchip: '111520220907', type: 'Φίδι', date: '29/08/2022', location: 'Καλαμαριά, Θεσσαλονίκη' },
+    { name: 'Μήτσος', microchip: '111520220908', type: 'Ιγκουάνα', date: '14/10/2023', location: 'Κηφισιά, Αθήνα' },
+    { name: 'Ντόλυ', microchip: '111520220909', type: 'Άλογο', date: '26/02/2020', location: 'Άγρια Δύση' },
+    { name: 'Μπρούνο', microchip: '111520220910', type: 'Σκύλος', date: '19/09/2024', location: 'Αρεόπολη, Λακωνία' },
+    { name: 'Ρία', microchip: '111520220911', type: 'Κουνάβι', date: '11/03/2020', location: 'Ιλίσια, Αθήνα' },
+];
+
+const cellStyle = {
+    color: 'primary.contrastText',
+    border: '1px solid #ffffff',
+    textAlign: 'center',
+    padding: '8px',
+    fontSize: '0.95rem'
+};
+
+const headerCellStyle = {
+    ...cellStyle,
+    fontWeight: 'bold',
+    fontSize: '1.1rem',
+};
 
 function AllLostPets() {
     const navigate = useNavigate();
 
-	return (
-		<div className='all_lost_pets'>
+    return (
+        <div className='all_lost_pets'>
             <Header />
-            Σελίδα υπό κατασκευή
+            <Navigation
+                backLabel="Επιστροφή στην Αρχική"
+                backPath="/"
+                crumbs={[{ label: "Αρχική", path: "/" }, { label: "Απολεσθέντα κατοικίδια" }]}
+            />
+
+            <Container maxWidth="lg" sx={{ mb: 8 }}>
+                <Typography
+                    variant="h1"
+                    sx={{
+                        fontSize: "35px",
+                        fontWeight: 550,
+                        marginBottom: "40px",
+                        textAlign: "center",
+                        lineHeight: 1.3,
+                        color: 'black'
+                    }}
+                >
+                    Απολεσθέντα κατοικίδια
+                </Typography>
+
+                <Box sx={{ 
+                    bgcolor: 'primary.main', 
+                    borderRadius: 2, 
+                    p: 2, 
+                    boxShadow: 3 
+                }}>
+
+                    <Box sx={{ display: 'flex', gap: 2, mb: 2, flexWrap: 'wrap' }}>
+                        <TextField
+                            placeholder="Αναζήτηση... (όνομα ή κωδικό μικροτσίπ)"
+                            variant="outlined"
+                            size="small"
+                            fullWidth
+                            sx={{
+                                flex: 2,
+                                '& .MuiOutlinedInput-root': {
+                                    color: 'white',
+                                    '& fieldset': { borderColor: 'white' },
+                                    '&:hover fieldset': { borderColor: 'white' },
+                                    '&.Mui-focused fieldset': { borderColor: 'white' },
+                                },
+                                '& .MuiSvgIcon-root': { color: 'white' }
+                            }}
+                            InputProps={{
+                                endAdornment: (
+                                    <InputAdornment position="end">
+                                        <SearchIcon />
+                                    </InputAdornment>
+                                ),
+                            }}
+                        />
+                        <Button 
+                            variant="outlined" 
+                            startIcon={<SwapVertIcon />}
+                            sx={{ color: 'white', borderColor: 'white', flex: 1, '&:hover': { borderColor: 'white', bgcolor: 'rgba(255,255,255,0.1)' } }}
+                        >
+                            Ταξινόμηση
+                        </Button>
+                        <Button 
+                            variant="outlined" 
+                            endIcon={<FilterListIcon />}
+                            sx={{ color: 'white', borderColor: 'white', flex: 1, '&:hover': { borderColor: 'white', bgcolor: 'rgba(255,255,255,0.1)' } }}
+                        >
+                            Φίλτρα
+                        </Button>
+                    </Box>
+
+                    <TableContainer>
+                        <Table sx={{ minWidth: 650, borderCollapse: 'collapse' }}>
+                            <TableHead>
+                                <TableRow>
+                                    <TableCell sx={headerCellStyle}>Όνομα</TableCell>
+                                    <TableCell sx={headerCellStyle}>Κωδικός μικροτσίπ</TableCell>
+                                    <TableCell sx={headerCellStyle}>Τύπος</TableCell>
+                                    <TableCell sx={headerCellStyle}>Ημερομηνία εξαφάνισης</TableCell>
+                                    <TableCell sx={headerCellStyle}>Τοποθεσία</TableCell>
+                                    <TableCell sx={{...headerCellStyle, border: 'none'}}></TableCell>
+                                </TableRow>
+                            </TableHead>
+                            <TableBody>
+                                {rows.map((row, index) => (
+                                    <TableRow key={index}>
+                                        <TableCell sx={cellStyle}>{row.name}</TableCell>
+                                        <TableCell sx={cellStyle}>{row.microchip}</TableCell>
+                                        <TableCell sx={cellStyle}>{row.type}</TableCell>
+                                        <TableCell sx={cellStyle}>{row.date}</TableCell>
+                                        <TableCell sx={cellStyle}>{row.location}</TableCell>
+                                        <TableCell sx={{ ...cellStyle }}>
+                                            <Link 
+                                                component="button" 
+                                                variant="body2" 
+                                                underline="always"
+                                                sx={{ color: 'white', fontWeight: 'bold', fontSize: '0.9rem' }}
+                                                onClick={() => console.log('Details clicked')}
+                                            >
+                                                Λεπτομέρειες
+                                            </Link>
+                                        </TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </TableContainer>
+
+                    <Box sx={{ textAlign: 'center', mt: 2 }}>
+                         <Link 
+                            component="button" 
+                            sx={{ color: 'white', textDecoration: 'none', fontSize: '1rem', '&:hover': { textDecoration: 'underline' } }}
+                        >
+                            Δείτε περισσότερα...
+                        </Link>
+                    </Box>
+                </Box>
+
+                <Box sx={{ textAlign: 'center', mt: 6 }}>
+                    <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 2 }}>
+                        Βρήκες κάποιο κατοικίδιο με κωδικό μικροτσίπ;
+                    </Typography>
+                    <Button
+                        variant="contained"
+                        color="secondary"
+                        size="large"
+                        sx={{ 
+                            color: 'white', 
+                            fontSize: '1.1rem', 
+                            px: 4, 
+                            py: 1 
+                        }}
+                        onClick={() => navigate('/register-found-pet')}
+                    >
+                        Καταχώρισέ το
+                    </Button>
+                </Box>
+
+            </Container>
         </div>
     );
 }

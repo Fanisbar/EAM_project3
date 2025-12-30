@@ -1,9 +1,8 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
-// 1. ΕΙΣΑΓΩΓΕΣ ΓΙΑ ΤΟ THEME (Global Styles)
 import { ThemeProvider, CssBaseline } from "@mui/material";
-import theme from "./theme"; // Το αρχείο που φτιάξαμε πριν
+import theme from "./theme";
 
 /*SCROLL UP*/
 import ScrollToTop from "./components/common/ScrollToTop";
@@ -43,7 +42,6 @@ import OwnerHelp from "./pages/owner/OwnerHelp";
 import OwnerProfile from "./pages/owner/OwnerProfile";
 import OwnerEventReport from "./pages/owner/OwnerEventReport";
 
-
 /* Vet */
 import VetLayout from "./components/VetLayout";
 import VetHome from "./pages/vet/VetHome";
@@ -58,9 +56,7 @@ function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />{" "}
-      {/* Μηδενίζει margins και βάζει το σωστό background color */}
       <Router>
-        {/*καθε φορά που αλλάζει το route πάει στην αρχή της σελίδας*/}
         <ScrollToTop />
         <Routes>
           {/* ---------------- PUBLIC ---------------- */}
@@ -104,15 +100,14 @@ function App() {
           </Route>
 
           {/* ---------------- VET ---------------- */}
-
           <Route path="/vet" element={<VetLayout />}>
             <Route index element={<VetHome />} />
             <Route path="profile" element={<VetProfile />} />
             <Route path="help" element={<VetHelp />} />
             <Route path="reports" element={<VetEventReport />} />
-            <Route path="register-pet" element={<VetRegisterPet />} />
+            <Route path="register_pet" element={<VetRegisterPet />} />
             <Route path="procedures" element={<VetMedicalProcedure />} />
-            <Route path="medical-records" element={<VetHistory />} />
+            <Route path="medical_records" element={<VetHistory />} />
           </Route>
 
           {/* ---------------- FALLBACK ---------------- */}

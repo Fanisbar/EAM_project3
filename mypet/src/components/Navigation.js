@@ -22,7 +22,7 @@ function Navigation({ backLabel, backPath, crumbs }) {
                 startIcon={<ArrowBackIcon sx={{ fontSize: 18 }} />}
                 onClick={() => navigate(backPath)}
                 sx={{
-                    backgroundColor: '#f2f2f2',
+                    backgroundColor: '#d5d5d5ff',
                     color: '#000',
                     textTransform: 'none',
                     borderRadius: 2,
