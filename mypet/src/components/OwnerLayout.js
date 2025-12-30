@@ -1,17 +1,11 @@
 import { NavLink, Outlet } from "react-router-dom";
-import {
-  Box,
-  Drawer,
-  List,
-  ListItemButton,
-  ListItemText,
-} from "@mui/material";
+import { Box, Drawer, List, ListItemButton, ListItemText } from "@mui/material";
 
 const drawerWidth = 260;
 
 const navItems = [
   { label: "Αρχική", to: "/owner", end: true },
-  { label: "Τα Κατοικίδιά σας", to: "/owner/pets" },
+  { label: "Τα Κατοικίδιά σας", to: "/owner/my_pets" },
   { label: "Τα Ραντεβού σας", to: "/owner/appointments" },
   { label: "Αναζήτηση Κτηνιάτρου", to: "/owner/vets" },
   { label: "Νέα Δήλωση", to: "/owner/reports/new" },
