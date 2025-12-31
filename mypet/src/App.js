@@ -54,6 +54,8 @@ import VetEventReport from "./pages/vet/VetEventReport";
 import VetRegisterPet from "./pages/vet/VetRegisterPet";
 import VetMedicalProcedure from "./pages/vet/VetMedicalProcedure";
 import VetHistory from "./pages/vet/VetHistory";
+import VetReviews from "./pages/vet/VetReviews";
+import VetAppointments from "./pages/vet/VetAppointments";
 
 function App() {
   return (
@@ -114,6 +116,8 @@ function App() {
             <Route path="register-pet" element={<VetRegisterPet />} />
             <Route path="procedures" element={<VetMedicalProcedure />} />
             <Route path="medical-records" element={<VetHistory />} />
+            <Route path="reviews" element={<VetReviews />} />
+            <Route path="appointments" element={<VetAppointments />} />
           </Route>
 
           {/* ---------------- FALLBACK ---------------- */}

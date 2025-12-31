@@ -1,45 +1,46 @@
 import React, { useState } from "react";
 import {
-  Box,
   Container,
-  Typography,
   Grid,
-  Card,
+  Typography,
+  Box,
   Button,
   Stack,
   Paper,
-  Collapse,
-  TextField,
-  Rating,
-  InputAdornment,
   Dialog,
   DialogTitle,
   DialogContent,
   DialogContentText,
   DialogActions,
+  TextField,
+  InputAdornment,
+  Collapse,
+  Rating,
 } from "@mui/material";
-import EventIcon from "@mui/icons-material/Event";
-import PlaceIcon from "@mui/icons-material/Place";
-import PhoneIcon from "@mui/icons-material/Phone";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import ExpandLessIcon from "@mui/icons-material/ExpandLess";
-import SearchIcon from "@mui/icons-material/Search";
-
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import dayjs from "dayjs";
 import "dayjs/locale/el";
-
+import EventIcon from "@mui/icons-material/Event";
+import SearchIcon from "@mui/icons-material/Search";
+import PlaceIcon from "@mui/icons-material/Place";
+import PhoneIcon from "@mui/icons-material/Phone";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import Navigation from "../../components/Navigation";
+import AppointmentCard from "../../components/common/AppointmentCard";
 
 dayjs.locale("el");
+
+// Σήμερα: 31 Δεκεμβρίου 2025
+const TODAY = dayjs("2025-12-31");
 
 const initialUpcomingData = [
   {
     id: 1,
-    dateObj: dayjs().date(2),
-    time: "11:00 AM",
+    dateObj: dayjs("2026-01-02"),
+    time: "11:00",
     vetName: "Δρ. Νίκος Γαλανός",
     specialty: "Παθολόγος",
     clinicAddress: "Λεωφ. Ιωνίας 5, Περιστέρι 14231",
@@ -48,41 +49,59 @@ const initialUpcomingData = [
   },
   {
     id: 2,
-    dateObj: dayjs().date(3),
-    time: "12:00 AM",
+    dateObj: dayjs("2026-01-05"),
+    time: "12:00",
     vetName: "Δρ. Μαρία Παπαδάκη",
     specialty: "Οφθαλμίατρος",
     clinicAddress: "Εγνατία 55, Αθήνα",
     phone: "+30 2101234567",
     status: "pending",
   },
+  {
+    id: 3,
+    dateObj: dayjs("2026-01-02"),
+    time: "17:30",
+    vetName: "Δρ. Κώστας Ρήγος",
+    specialty: "Χειρουργός",
+    clinicAddress: "Πατησίων 100, Αθήνα",
+    phone: "+30 2108888888",
+    status: "confirmed",
+  },
 ];
 
 const initialHistoryData = [
   {
     id: 101,
-    dateObj: dayjs().subtract(1, "month").date(10),
-    time: "11:00 AM",
+    dateObj: dayjs("2025-12-10"),
+    time: "11:00",
     vetName: "Δρ. Νίκος Γαλανός",
     specialty: "Παθολόγος",
+    status: "completed",
     hasReview: false,
+    reviewText: "",
+    rating: 0,
   },
   {
     id: 102,
-    dateObj: dayjs().subtract(2, "month").date(15),
-    time: "12:00 AM",
+    dateObj: dayjs("2025-11-15"),
+    time: "12:00",
     vetName: "Δρ. Ελένη Δημητρίου",
     specialty: "Χειρουργός",
+    status: "completed",
     hasReview: true,
+    reviewText: "Πολύ καλή εμπειρία!",
+    rating: 5,
   },
 ];
 
 const OwnerAppointments = () => {
   const [viewMode, setViewMode] = useState("upcoming");
+  const [selectedDate, setSelectedDate] = useState(null); // null = Προβολή όλων
   const [expandedId, setExpandedId] = useState(null);
+  const [reviewOpenId, setReviewOpenId] = useState(null);
   const [upcomingList, setUpcomingList] = useState(initialUpcomingData);
-  const [selectedDate, setSelectedDate] = useState(dayjs().date(2));
-  const [openDialog, setOpenDialog] = useState(false);
+  const [historyList, setHistoryList] = useState(initialHistoryData);
+  const [openCancelDialog, setOpenCancelDialog] = useState(false);
   const [appointmentToCancel, setAppointmentToCancel] = useState(null);
 
   const breadcrumbs = [
@@ -91,64 +110,45 @@ const OwnerAppointments = () => {
     { label: "Τα Ραντεβού σας", path: null },
   ];
 
-  const handleToggleExpand = (id) => {
-    setExpandedId(expandedId === id ? null : id);
-  };
-
-  const handleDateChange = (newDate) => {
-    setSelectedDate(newDate);
-    setViewMode("upcoming");
-  };
-
-  const handleCancelClick = (id) => {
-    setAppointmentToCancel(id);
-    setOpenDialog(true);
-  };
-
-  const handleConfirmCancel = () => {
-    const newList = upcomingList.filter(
-      (app) => app.id !== appointmentToCancel
+  const handleReviewSubmit = (id, rating, text) => {
+    setHistoryList(
+      historyList.map((app) =>
+        app.id === id
+          ? { ...app, hasReview: true, rating, reviewText: text }
+          : app
+      )
     );
-    setUpcomingList(newList);
-    setOpenDialog(false);
-    setAppointmentToCancel(null);
+    setReviewOpenId(null);
   };
 
-  const handleCloseDialog = () => {
-    setOpenDialog(false);
-    setAppointmentToCancel(null);
-  };
-
-  const getFilteredAppointments = () => {
-    if (viewMode === "history") {
-      return initialHistoryData;
+  const getDisplayedAppointments = () => {
+    let list = viewMode === "history" ? historyList : upcomingList;
+    if (selectedDate) {
+      return list.filter((app) => app.dateObj.isSame(selectedDate, "day"));
     }
-    return upcomingList.filter((app) =>
-      app.dateObj.isSame(selectedDate, "day")
-    );
+    return list;
   };
 
-  const displayedAppointments = getFilteredAppointments();
+  const displayedAppointments = getDisplayedAppointments();
 
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="el">
-      <Navigation
-        backLabel="Επιστροφή"
-        backPath="/owner"
-        crumbs={breadcrumbs}
-      />
       <Container maxWidth="lg" sx={{ mt: 4, mb: 8 }}>
+        <Navigation
+          backLabel="Επιστροφή"
+          backPath="/owner"
+          crumbs={breadcrumbs}
+        />
 
-        {/* --- Header & Tabs --- */}
         <Grid container spacing={3} alignItems="center" sx={{ mb: 4 }}>
           <Grid item xs={12} md={5}>
             <TextField
-              placeholder="Αναζήτηση ραντεβού..."
+              placeholder="Αναζήτηση γιατρού..."
               variant="outlined"
               fullWidth
               sx={{
                 "& .MuiOutlinedInput-root": {
-                  borderRadius: 5,
+                  borderRadius: 3,
                   bgcolor: "#fff",
                 },
               }}
@@ -165,156 +165,150 @@ const OwnerAppointments = () => {
             item
             xs={12}
             md={7}
-            sx={{
-              display: "flex",
-              justifyContent: { xs: "flex-start", md: "flex-end" },
-            }}
+            sx={{ display: "flex", justifyContent: "flex-end" }}
           >
             <Stack
               direction="row"
               spacing={1}
-              sx={{ bgcolor: "#e0e0e0", borderRadius: 3, p: 0.5 }}
+              sx={{ bgcolor: "#e0e0e0", borderRadius: 3, p: 0.8 }}
             >
               <Button
                 variant={viewMode === "upcoming" ? "contained" : "text"}
-                onClick={() => setViewMode("upcoming")}
+                onClick={() => {
+                  setViewMode("upcoming");
+                  setSelectedDate(null);
+                }}
                 disableElevation
                 sx={{
                   bgcolor: viewMode === "upcoming" ? "#1e2b5d" : "transparent",
                   color: viewMode === "upcoming" ? "#fff" : "#444",
-                  borderRadius: 3,
-                  textTransform: "none",
+                  borderRadius: 2,
                   fontWeight: "bold",
                   px: 3,
-                  "&:hover": {
-                    bgcolor: viewMode === "upcoming" ? "#1e2b5d" : "#d5d5d5",
-                  },
                 }}
               >
                 Επόμενα ραντεβού
               </Button>
               <Button
                 variant={viewMode === "history" ? "contained" : "text"}
-                onClick={() => setViewMode("history")}
+                onClick={() => {
+                  setViewMode("history");
+                  setSelectedDate(null);
+                }}
                 disableElevation
                 sx={{
                   bgcolor: viewMode === "history" ? "#1e2b5d" : "transparent",
                   color: viewMode === "history" ? "#fff" : "#444",
-                  borderRadius: 3,
-                  textTransform: "none",
+                  borderRadius: 2,
                   fontWeight: "bold",
                   px: 3,
-                  "&:hover": {
-                    bgcolor: viewMode === "history" ? "#1e2b5d" : "#d5d5d5",
-                  },
                 }}
               >
-                Προηγούμενα Ραντεβού
+                Ιστορικό
               </Button>
             </Stack>
           </Grid>
         </Grid>
 
-        <Typography
-          variant="h4"
-          sx={{ fontWeight: "800", mb: 3, color: "#1e2b5d" }}
+        <Box
+          sx={{
+            mb: 4,
+            bgcolor: "#1e2b5d",
+            p: 3,
+            borderRadius: 2,
+            color: "white",
+          }}
         >
-          {viewMode === "upcoming"
-            ? `Ραντεβού: ${selectedDate.format("dddd D MMMM YYYY")}`
-            : "Ιστορικό Ραντεβού"}
-        </Typography>
+          <Typography variant="h5" fontWeight="bold">
+            {viewMode === "upcoming"
+              ? "Προγραμματισμένα Ραντεβού"
+              : "Ιστορικό Επισκέψεων"}
+          </Typography>
+          <Typography variant="subtitle1" sx={{ mt: 0.5, opacity: 0.9 }}>
+            {selectedDate
+              ? selectedDate.format("dddd, D MMMM YYYY")
+              : "Προβολή όλων των ραντεβού"}
+          </Typography>
+        </Box>
 
         <Grid container spacing={4} alignItems="flex-start">
-          {/* ΑΡΙΣΤΕΡΑ: ΛΙΣΤΑ */}
           <Grid item xs={12} md={8}>
+            {/* Κουμπί επαναφοράς αν υπάρχει φίλτρο */}
+            {selectedDate && (
+              <Box sx={{ mb: 2, display: "flex", justifyContent: "flex-end" }}>
+                <Button
+                  variant="outlined"
+                  size="small"
+                  onClick={() => setSelectedDate(null)}
+                >
+                  Εμφάνιση Όλων
+                </Button>
+              </Box>
+            )}
+
             <Stack spacing={3}>
               {displayedAppointments.length > 0 ? (
                 displayedAppointments.map((app) => (
-                  <Card
+                  <AppointmentCard
                     key={app.id}
-                    elevation={3}
-                    sx={{
-                      bgcolor: "#fff",
-                      borderLeft: `8px solid ${
-                        viewMode === "upcoming" ? "#1e2b5d" : "#888"
-                      }`,
-                      borderRadius: 2,
-                      minHeight: "220px",
-                    }}
-                  >
-                    <Box
-                      sx={{
-                        p: 3,
-                        display: "flex",
-                        justifyContent: "space-between",
-                        flexWrap: "wrap",
-                        gap: 2,
-                      }}
-                    >
-                      <Box sx={{ flex: 1 }}>
+                    time={app.time}
+                    status={app.status}
+                    title={app.vetName}
+                    subtitle={
+                      <Box>
                         <Typography
-                          variant="subtitle1"
-                          sx={{ fontWeight: "bold", color: "#666" }}
+                          variant="body1"
+                          color="text.secondary"
+                          sx={{ fontWeight: 500 }}
                         >
-                          {app.dateObj.format("dddd D MMMM YYYY")}
-                        </Typography>
-                        <Typography
-                          variant="h4"
-                          sx={{ fontWeight: "900", my: 1, color: "#000" }}
-                        >
-                          {app.time}
-                        </Typography>
-                        <Typography
-                          variant="h6"
-                          fontWeight="bold"
-                          color="primary.main"
-                        >
-                          {app.vetName}
-                        </Typography>
-                        <Typography variant="body1" color="text.secondary">
                           {app.specialty}
                         </Typography>
+                        <Typography
+                          variant="body2"
+                          color="text.primary"
+                          sx={{ mt: 0.5 }}
+                        >
+                          {app.dateObj.format("dddd, D MMMM YYYY")}
+                        </Typography>
                       </Box>
-                      <Box
-                        sx={{
-                          display: "flex",
-                          flexDirection: "column",
-                          justifyContent: "space-between",
-                          alignItems: "flex-end",
-                          gap: 1,
-                        }}
-                      >
+                    }
+                    details="" // Κενό για να μην πιάνει χώρο αν δεν χρειάζεται
+                    actions={
+                      <Stack spacing={1} sx={{ width: "100%" }}>
                         {viewMode === "upcoming" ? (
                           <Button
                             variant="contained"
                             color="error"
-                            onClick={() => handleCancelClick(app.id)}
-                            sx={{
-                              textTransform: "none",
-                              px: 4,
-                              fontWeight: "bold",
-                              borderRadius: 2,
+                            onClick={() => {
+                              setAppointmentToCancel(app.id);
+                              setOpenCancelDialog(true);
                             }}
+                            fullWidth
+                            sx={{ py: 1, fontWeight: "bold" }}
                           >
                             Ακύρωση
                           </Button>
                         ) : (
                           <Button
                             variant="contained"
-                            onClick={() => handleToggleExpand(app.id)}
+                            fullWidth
                             sx={{
+                              py: 1,
                               bgcolor: "#1e2b5d",
-                              textTransform: "none",
-                              px: 3,
-                              borderRadius: 2,
+                              fontWeight: "bold",
                             }}
+                            onClick={() =>
+                              setReviewOpenId(
+                                reviewOpenId === app.id ? null : app.id
+                              )
+                            }
                           >
-                            {app.hasReview
-                              ? "Προβολή αξιολόγησης"
-                              : "Αξιολόγηση"}
+                            {app.hasReview ? "Προβολή Κριτικής" : "Αξιολόγηση"}
                           </Button>
                         )}
+
                         <Button
+                          variant="outlined"
                           endIcon={
                             expandedId === app.id ? (
                               <ExpandLessIcon />
@@ -322,166 +316,181 @@ const OwnerAppointments = () => {
                               <ExpandMoreIcon />
                             )
                           }
-                          onClick={() => handleToggleExpand(app.id)}
+                          onClick={() =>
+                            setExpandedId(expandedId === app.id ? null : app.id)
+                          }
                           sx={{
-                            color: "text.secondary",
                             textTransform: "none",
-                            mt: 2,
+                            color: "text.secondary",
+                            borderColor: "#ccc",
                           }}
+                          fullWidth
                         >
-                          {expandedId === app.id
-                            ? "Λιγότερα"
-                            : "Περισσότερα..."}
+                          {expandedId === app.id ? "Απόκρυψη" : "Περισσότερα"}
                         </Button>
-                      </Box>
-                    </Box>
-
+                      </Stack>
+                    }
+                  >
+                    {/* Λεπτομέρειες Ιατρείου */}
                     <Collapse
                       in={expandedId === app.id}
                       timeout="auto"
                       unmountOnExit
                     >
+                      <Box sx={{ mt: 2, pt: 2, borderTop: "1px solid #eee" }}>
+                        <Stack spacing={1.5}>
+                          <Box
+                            sx={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: 1.5,
+                            }}
+                          >
+                            <PlaceIcon
+                              fontSize="small"
+                              sx={{ color: "#1e2b5d" }}
+                            />
+                            <Typography variant="body2">
+                              {app.clinicAddress}
+                            </Typography>
+                          </Box>
+                          <Box
+                            sx={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: 1.5,
+                            }}
+                          >
+                            <PhoneIcon
+                              fontSize="small"
+                              sx={{ color: "#1e2b5d" }}
+                            />
+                            <Typography variant="body2">
+                              Τηλέφωνο: <strong>{app.phone}</strong>
+                            </Typography>
+                          </Box>
+                        </Stack>
+                      </Box>
+                    </Collapse>
+
+                    {/* Φόρμα Αξιολόγησης */}
+                    <Collapse
+                      in={reviewOpenId === app.id}
+                      timeout="auto"
+                      unmountOnExit
+                    >
                       <Box
                         sx={{
-                          px: 3,
-                          pb: 3,
+                          mt: 2,
                           pt: 2,
                           borderTop: "1px solid #eee",
-                          bgcolor: "#fafafa",
+                          bgcolor: "#f9f9f9",
+                          p: 2,
+                          borderRadius: 2,
                         }}
                       >
-                        {viewMode === "upcoming" ? (
-                          <Stack spacing={1.5}>
-                            <Typography
-                              variant="subtitle1"
-                              sx={{ fontWeight: "bold", color: "#1e2b5d" }}
-                            >
-                              Λεπτομέρειες Ιατρείου:
-                            </Typography>
-                            <Box
-                              sx={{
-                                display: "flex",
-                                alignItems: "center",
-                                gap: 1.5,
-                              }}
-                            >
-                              <PlaceIcon color="action" />
-                              <Typography variant="body1">
-                                {app.clinicAddress}
-                              </Typography>
-                            </Box>
-                            <Box
-                              sx={{
-                                display: "flex",
-                                alignItems: "center",
-                                gap: 1.5,
-                              }}
-                            >
-                              <PhoneIcon color="action" />
-                              <Typography variant="body1">
-                                Τηλέφωνο: <strong>{app.phone}</strong>
-                              </Typography>
-                            </Box>
-                          </Stack>
-                        ) : (
-                          <Box>
-                            <Typography
-                              variant="subtitle1"
-                              sx={{ mb: 1, fontWeight: "bold" }}
-                            >
-                              Η βαθμολογία σας:
-                            </Typography>
-                            <Rating
-                              value={5}
-                              readOnly={app.hasReview}
-                              size="large"
-                            />
-                            <TextField
-                              fullWidth
-                              multiline
-                              rows={3}
-                              placeholder="Σχόλια..."
-                              defaultValue={app.hasReview ? "Εξαιρετικός!" : ""}
-                              InputProps={{ readOnly: app.hasReview }}
-                              sx={{ mt: 2, bgcolor: "#fff" }}
-                            />
-                            {!app.hasReview && (
-                              <Button variant="contained" sx={{ mt: 2 }}>
-                                Υποβολή
-                              </Button>
-                            )}
-                          </Box>
+                        <Typography
+                          variant="subtitle2"
+                          fontWeight="bold"
+                          sx={{ mb: 1 }}
+                        >
+                          Η βαθμολογία σας:
+                        </Typography>
+                        <Rating
+                          value={app.rating || 0}
+                          readOnly={app.hasReview}
+                          size="large"
+                          onChange={(e, val) =>
+                            handleReviewSubmit(app.id, val, app.reviewText)
+                          }
+                        />
+                        <TextField
+                          fullWidth
+                          multiline
+                          rows={2}
+                          placeholder="Πώς ήταν η εμπειρία σας;"
+                          value={app.reviewText}
+                          onChange={(e) =>
+                            handleReviewSubmit(
+                              app.id,
+                              app.rating,
+                              e.target.value
+                            )
+                          }
+                          InputProps={{ readOnly: app.hasReview }}
+                          sx={{ mt: 1, bgcolor: "#fff" }}
+                        />
+                        {!app.hasReview && (
+                          <Button
+                            variant="contained"
+                            color="primary"
+                            sx={{ mt: 2 }}
+                            onClick={() =>
+                              handleReviewSubmit(
+                                app.id,
+                                app.rating,
+                                app.reviewText
+                              )
+                            }
+                          >
+                            Υποβολή
+                          </Button>
                         )}
                       </Box>
                     </Collapse>
-                  </Card>
+                  </AppointmentCard>
                 ))
               ) : (
                 <Paper
-                  elevation={0}
                   sx={{
-                    p: 4,
+                    p: 8,
                     textAlign: "center",
-                    bgcolor: "#f0f2f5",
-                    borderRadius: 3,
-                    border: "1px dashed #ccc",
-                    minHeight: "150px",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "center",
-                    alignItems: "center",
+                    bgcolor: "#f5f5f5",
+                    borderRadius: 4,
+                    border: "2px dashed #ddd",
                   }}
                 >
                   <Typography variant="h6" color="text.secondary">
-                    Δεν υπάρχουν ραντεβού
-                  </Typography>
-                  <Typography
-                    variant="body2"
-                    color="text.secondary"
-                    sx={{ mt: 1 }}
-                  >
-                    {selectedDate.format("D MMMM YYYY")}
+                    Δεν βρέθηκαν ραντεβού για τα κριτήρια αναζήτησης.
                   </Typography>
                 </Paper>
               )}
             </Stack>
           </Grid>
 
-          {/* ΔΕΞΙΑ: ΗΜΕΡΟΛΟΓΙΟ (Sticky) */}
-          <Grid
-            item
-            xs={12}
-            md={4}
-            sx={{ position: { md: "sticky" }, top: 20 }}
-          >
+          <Grid item xs={12} md={4} sx={{ position: "sticky", top: 20 }}>
             <Paper
-              elevation={3}
-              sx={{ borderRadius: 3, overflow: "hidden", mb: 4 }}
+              elevation={4}
+              sx={{
+                borderRadius: 3,
+                overflow: "hidden",
+                mb: 4,
+                border: "1px solid #eee",
+              }}
             >
-              <Box sx={{ bgcolor: "#1e2b5d", p: 2, textAlign: "center" }}>
-                <Typography
-                  variant="h6"
-                  sx={{ color: "#fff", fontWeight: "bold" }}
-                >
+              <Box
+                sx={{
+                  bgcolor: "#1e2b5d",
+                  p: 2,
+                  textAlign: "center",
+                  color: "#fff",
+                }}
+              >
+                <Typography variant="h6" fontWeight="bold">
                   Ημερολόγιο
                 </Typography>
               </Box>
-              <Box sx={{ p: 2 }}>
+              <Box sx={{ p: 1 }}>
                 <DateCalendar
                   value={selectedDate}
-                  onChange={handleDateChange}
+                  onChange={(val) => setSelectedDate(val)}
                   sx={{
                     width: "100%",
-
-                    "& .MuiPickersDay-root": {
-                      fontSize: "1.2rem",
-                      fontWeight: 600,
-                      width: "40px",
-                      height: "40px",
+                    "& .MuiPickersDay-root.Mui-selected": {
+                      bgcolor: "#3bb54a !important",
                     },
-                    "& .MuiDayCalendar-weekDayLabel": {
-                      fontSize: "1rem",
-                      fontWeight: "bold",
+                    "& .MuiPickersDay-today": {
+                      border: "2px solid #1e2b5d !important",
                     },
                   }}
                 />
@@ -498,58 +507,47 @@ const OwnerAppointments = () => {
             >
               <Typography
                 variant="subtitle1"
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 1.5,
-                  color: "#1565c0",
-                  fontWeight: "bold",
-                }}
+                fontWeight="bold"
+                color="primary.main"
+                sx={{ display: "flex", alignItems: "center", gap: 1 }}
               >
                 <EventIcon /> Υπενθύμιση
               </Typography>
-              <Typography
-                variant="body1"
-                sx={{ mt: 1.5, color: "#0d47a1", lineHeight: 1.5 }}
-              >
-                Μην ξεχάσετε το βιβλιάριο υγείας του κατοικιδίου σας στο επόμενο
-                ραντεβού!
+              <Typography variant="body2" sx={{ mt: 1, color: "#0d47a1" }}>
+                Μην ξεχάσετε το βιβλιάριο υγείας του κατοικιδίου σας!
               </Typography>
             </Paper>
           </Grid>
         </Grid>
 
         <Dialog
-          open={openDialog}
-          onClose={handleCloseDialog}
-          PaperProps={{ sx: { p: 1, borderRadius: 3 } }}
+          open={openCancelDialog}
+          onClose={() => setOpenCancelDialog(false)}
+          PaperProps={{ sx: { borderRadius: 3 } }}
         >
-          <DialogTitle
-            sx={{ fontSize: "1.3rem", fontWeight: "bold", color: "#d32f2f" }}
-          >
-            {"⚠️ Ακύρωση Ραντεβού;"}
+          <DialogTitle sx={{ fontWeight: "bold" }}>
+            Ακύρωση Ραντεβού
           </DialogTitle>
           <DialogContent>
-            <DialogContentText sx={{ fontSize: "1.1rem" }}>
+            <DialogContentText>
               Είστε σίγουροι ότι θέλετε να ακυρώσετε το ραντεβού;
-              <br />Η ενέργεια αυτή δεν μπορεί να αναιρεθεί.
             </DialogContentText>
           </DialogContent>
-          <DialogActions sx={{ p: 2, justifyContent: "space-between" }}>
-            <Button
-              onClick={handleCloseDialog}
-              color="primary"
-              variant="outlined"
-            >
-              ΟΧΙ, ΕΠΙΣΤΡΟΦΗ
+          <DialogActions sx={{ p: 2 }}>
+            <Button onClick={() => setOpenCancelDialog(false)}>
+              Επιστροφή
             </Button>
             <Button
-              onClick={handleConfirmCancel}
+              onClick={() => {
+                setUpcomingList(
+                  upcomingList.filter((a) => a.id !== appointmentToCancel)
+                );
+                setOpenCancelDialog(false);
+              }}
               color="error"
               variant="contained"
-              autoFocus
             >
-              ΝΑΙ, ΑΚΥΡΩΣΗ
+              Ναι, Ακύρωση
             </Button>
           </DialogActions>
         </Dialog>
