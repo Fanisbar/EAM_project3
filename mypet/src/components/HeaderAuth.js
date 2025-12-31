@@ -39,7 +39,7 @@ export default function HeaderAuth() {
   const handleLogout = () => {
     localStorage.removeItem("user");
     setUserMenuAnchor(null);
-    navigate("/login");
+    navigate("/");
   };
 
   return (
