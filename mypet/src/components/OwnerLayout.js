@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { Box, Drawer, List, ListItemButton, ListItemText } from "@mui/material";
+import Header from "./Header.js";
 
 const drawerWidth = 260;
 
@@ -20,8 +21,10 @@ function OwnerLayout() {
         display: "flex",
         flex: 1,
         minHeight: 0,
+        paddingTop: "76px"
       }}
     >
+    <Header />
       {/* SIDEBAR */}
       <Drawer
         variant="permanent"

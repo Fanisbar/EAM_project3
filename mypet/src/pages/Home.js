@@ -15,18 +15,16 @@ import {
     useMediaQuery
 } from '@mui/material';
 
-// Imports εικόνων και components
 import vetIcon from '../media/vet_icon.png'; 
 import ownerIcon from '../media/owner_icon.png';
-import heroImage from '../media/home_hero_image2.png'; // Βεβαιώσου ότι το path είναι σωστό
+import heroImage from '../media/home_hero_image2.png';
 import GreenTick from '../components/GreenTick.js';
 import Header from '../components/Header.js';
 
 function Home() {
     const navigate = useNavigate();
     const theme = useTheme();
-    
-    // Media queries για να ταιριάζουν με το CSS σου (max-width: 1024px, 900px, 768px, 480px)
+
     const isTablet = useMediaQuery('(max-width:1024px)');
     const isMobileLarge = useMediaQuery('(max-width:900px)');
     const isMobile = useMediaQuery('(max-width:768px)');
@@ -45,12 +43,11 @@ function Home() {
             minHeight: '100vh',
             width: '100%',
             bgcolor: 'background.paper',
-            // Padding logic από το CSS: padding: 120px 90px;
             pt: '120px',
             px: isMobile ? '30px' : (isTablet ? '50px' : '90px'),
             pb: '120px',
             
-            // Background image logic
+            // Background image
             backgroundImage: `url(${heroImage})`,
             backgroundSize: '100% auto',
             backgroundPosition: 'center 76px',
@@ -70,7 +67,7 @@ function Home() {
             <Box sx={{ mt: '16px', mb: '16px', maxWidth: '600px' }}>
                 <Typography variant="body1" sx={{
                     fontSize: isSmallMobile ? '34px' : (isMobile ? '40px' : (isTablet ? '48px' : '70px')),
-                    fontWeight: 750, // ή 800 βάσει του theme
+                    fontWeight: 750,
                     color: '#000000',
                     lineHeight: 1.15,
                 }}>
@@ -90,7 +87,7 @@ function Home() {
 
             {/*================ Found Pet Section ================*/}
             <Box sx={{
-                bgcolor: '#8d8d8d', // Γκρι από το CSS
+                bgcolor: '#8d8d8d',
                 color: '#ffffff',
                 width: '350px',
                 p: '24px 20px',
@@ -106,8 +103,7 @@ function Home() {
                 <Typography sx={{ fontSize: '20px', fontWeight: 600, textAlign: 'center' }}>
                     Βρήκες χαμένο κατοικίδιο;
                 </Typography>
-                
-                {/* Κουμπί Αναζήτηση Κτηνιάτρου */}
+
                 <Button 
                     onClick={() => navigate("vet_search")}
                     sx={{
@@ -127,7 +123,6 @@ function Home() {
                     Αναζήτησε κτηνίατρο
                 </Button>
 
-                {/* Κουμπί Ενημέρωση Ιδιοκτήτη */}
                 <Button 
                     onClick={() => navigate("/found_pet")}
                     sx={{

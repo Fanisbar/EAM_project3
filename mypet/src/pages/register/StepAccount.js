@@ -52,6 +52,10 @@ function StepAccount() {
 
   };
 
+  const handleBack = () => {
+    navigate("/register");
+  };
+
   return (
     <div className="step-account">
       <h2 className="step-title">Στοιχεία λογαριασμού</h2>
@@ -89,9 +93,14 @@ function StepAccount() {
 
       {error && <div className="form-error">{error}</div>}
 
-      <button className="next-btn" onClick={handleNext}>
-        Συνέχεια
-      </button>
+      <div className="form-actions">
+        <button className="back-btn" onClick={handleBack}>
+          Πίσω
+        </button>
+        <button className="next-btn" onClick={handleNext}>
+          Συνέχεια
+        </button>
+      </div>
     </div>
   );
 }

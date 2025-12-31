@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import "../../styles/Login.css";
+import Navigation from "../../components/Navigation.js";
+import PreLoginHeader from "../../components/PreLoginHeader.js";
 
 function Login() {
   const navigate = useNavigate();
@@ -41,22 +43,15 @@ function Login() {
     }
   };
 
-
-
   return (
     <div className="login-page">
-      {/* Breadcrumb + back */}
-      <div className="login-top">
-        <button className="back-btn" onClick={() => navigate(-1)}>
-          ← Επιστροφή
-        </button>
+      <PreLoginHeader />
 
-        <div className="breadcrumb">
-          <Link to="/">Αρχική</Link>
-          <span>›</span>
-          <span className="current">Είσοδος</span>
-        </div>
-      </div>
+      <Navigation
+        backLabel="Επιστροφή"
+        backPath="/"
+        crumbs={[{ label: "Αρχική", path: "/" }, { label: "Είσοδος" }]}
+      />
 
       {/* Login box */}
       <div className="login-box">

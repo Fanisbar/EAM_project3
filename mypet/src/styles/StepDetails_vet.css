@@ -48,6 +48,7 @@
   display: flex;
   gap: 1rem;
   margin-top: 2rem;
+  margin-bottom: 3rem;
 }
 
 .back-btn {
@@ -57,6 +58,7 @@
   border: none;
   border-radius: 6px;
   cursor: pointer;
+  font-size: 16px;
 }
 
 .next-btn {
@@ -67,8 +69,8 @@
   border: none;
   border-radius: 6px;
   font-weight: 600;
+  font-size: 19px !important;
   cursor: pointer;
-  margin-bottom: 2rem;
 }
 
 .next-btn:hover {

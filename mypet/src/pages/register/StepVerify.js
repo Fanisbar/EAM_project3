@@ -75,6 +75,15 @@ function StepVerify() {
     }
   };
 
+  const handleBack = () => {
+    if (state.role === "owner") {
+      navigate("/register/owner/details");
+    }
+    if (state.role === "vet") {
+      navigate("/register/vet/details");
+    }
+  };
+
   return (
     <div className="step-verify">
       <h2 className="step-title">Επιβεβαίωση email</h2>
@@ -98,14 +107,18 @@ function StepVerify() {
 
       {error && <div className="form-error">{error}</div>}
 
-      {}
-      <button
-        className="next-btn"
-        onClick={handleContinue}
-        disabled={loading}
-      >
-        {loading ? "Παρακαλώ περιμένετε..." : "Συνέχεια"}
-      </button>
+      <div className="form-actions">
+        <button className="back-btn" onClick={handleBack}>
+          Πίσω
+        </button>
+        <button
+          className="next-btn"
+          onClick={handleContinue}
+          disabled={loading}
+          >
+          {loading ? "Παρακαλώ περιμένετε..." : "Συνέχεια"}
+        </button>
+      </div>
 
       {/*  Test bypass (still works) */}
       <button

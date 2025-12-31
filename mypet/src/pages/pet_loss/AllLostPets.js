@@ -55,13 +55,13 @@ function AllLostPets() {
     return (
         <div className='all_lost_pets'>
             <Header />
-            <Navigation
-                backLabel="Επιστροφή στην Αρχική"
-                backPath="/"
-                crumbs={[{ label: "Αρχική", path: "/" }, { label: "Απολεσθέντα κατοικίδια" }]}
-            />
 
-            <Container maxWidth="lg" sx={{ mb: 8 }}>
+            <Container maxWidth="lg" sx={{ mb: 8, pt: 7.6 }}>
+                <Navigation
+                    backLabel="Επιστροφή στην Αρχική"
+                    backPath="/"
+                    crumbs={[{ label: "Αρχική", path: "/" }, { label: "Απολεσθέντα κατοικίδια" }]}
+                />
                 <Typography
                     variant="h1"
                     sx={{

@@ -26,7 +26,7 @@ const theme = createTheme({
 
   // 2. ΤΥΠΟΓΡΑΦΙΑ (Για να έχουν όλοι οι τίτλοι το ίδιο style)
   typography: {
-    fontFamily: "'Inter', sans-serif", // Η γραμματοσειρά που έχετε επιλέξει
+    fontFamily: "'Inter', sans-serif",
     h1: {
       fontWeight: 800,
       fontSize: '2.5rem',

@@ -28,7 +28,7 @@ import Footer from "./components/Footer";
 /* Register */
 import { RegisterProvider } from "./pages/register/RegisterContext";
 import RegisterLayout from "./pages/register/RegisterLayout";
-import StepRole from "./pages/register/owner/StepRole";
+import StepRole from "./pages/register/StepRole";
 import StepAccount from "./pages/register/StepAccount";
 import StepDetailsOwner from "./pages/register/owner/StepDetails";
 import StepDetailsVet from "./pages/register/vet/StepDetails";

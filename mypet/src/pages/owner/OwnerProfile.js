@@ -69,26 +69,6 @@ export default function OwnerProfile() {
 
   return (
     <Box sx={{ maxWidth: 1100 }}>
-      {/* TOP BAR */}
-      <Stack
-        direction="row"
-        justifyContent="space-between"
-        alignItems="center"
-        sx={{ mb: 3 }}
-      >
-        <Breadcrumbs sx={{ fontSize: "0.85rem" }}>
-          <Link component={RouterLink} to="/" underline="hover">
-            Αρχική
-          </Link>
-          <Typography color="text.secondary">Ιδιοκτήτης</Typography>
-          <Typography fontWeight={600}>Προφίλ</Typography>
-        </Breadcrumbs>
-
-        <Button variant="contained" color="error">
-          Διαγραφή λογαριασμού
-        </Button>
-      </Stack>
-
       {/* TITLE */}
       <Typography variant="h2" sx={{ mb: 1 }}>
         Προφίλ
@@ -136,6 +116,11 @@ export default function OwnerProfile() {
           </CardContent>
         </Card>
       </Stack>
+      <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 4, mb: 4 }}>
+        <Button variant="contained" color="error">
+          Διαγραφή λογαριασμού
+        </Button>
+      </Box>
     </Box>
   );
 }

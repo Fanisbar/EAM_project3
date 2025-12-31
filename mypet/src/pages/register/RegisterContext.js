@@ -1,4 +1,3 @@
-
 import React, { createContext, useReducer, useContext } from "react";
 import { registerReducer, initialState } from "./registerReducer";
 
