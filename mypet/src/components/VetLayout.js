@@ -6,7 +6,7 @@ import {
   ListItemButton,
   ListItemText,
 } from "@mui/material";
-import Header from "./Header.js";
+import HeaderAuth from "./HeaderAuth";
 
 const drawerWidth = 260;
 
@@ -23,39 +23,72 @@ const navItems = [
 
 export default function VetLayout() {
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flex: 1,
-        minHeight: 0,
-        paddingTop: "76px"
-      }}
-    >
-      <Header />
-      {/* SIDEBAR */}
-      <Drawer
-        variant="permanent"
+    <>
+      {/* AUTH HEADER */}
+      <HeaderAuth />
+
+      {/* spacer για fixed AppBar (76px όπως στο CSS σου) */}
+      <Box sx={{ height: "76px" }} />
+
+      <Box
         sx={{
-          width: drawerWidth,
-          flexShrink: 0,
-          "& .MuiDrawer-paper": {
-            width: drawerWidth,
-            position: "relative",
-            bgcolor: "#D9D9D9",
-            borderRight: "none",
-            display: "flex",
-            flexDirection: "column",
-          },
+          display: "flex",
+          minHeight: "calc(100vh - 76px)",
         }}
       >
-        <Box sx={{ flex: 1 }}>
-          <List disablePadding>
-            {navItems.map((item) => (
+        {/* SIDEBAR */}
+        <Drawer
+          variant="permanent"
+          sx={{
+            width: drawerWidth,
+            flexShrink: 0,
+            "& .MuiDrawer-paper": {
+              width: drawerWidth,
+              position: "relative",
+              bgcolor: "#D9D9D9",
+              borderRight: "none",
+              display: "flex",
+              flexDirection: "column",
+            },
+          }}
+        >
+          {/* TOP */}
+          <Box sx={{ flex: 1 }}>
+            <List disablePadding>
+              {navItems.map((item) => (
+                <ListItemButton
+                  key={item.to}
+                  component={NavLink}
+                  to={item.to}
+                  end={item.end}
+                  sx={{
+                    px: 2,
+                    py: 2,
+                    borderLeft: "4px solid transparent",
+                    color: "text.primary",
+                    "&.active": {
+                      bgcolor: "#eef3ff",
+                      borderLeftColor: "primary.main",
+                      color: "primary.main",
+                      fontWeight: 600,
+                    },
+                    "&:hover": {
+                      bgcolor: "#eef3ff",
+                    },
+                  }}
+                >
+                  <ListItemText primary={item.label} />
+                </ListItemButton>
+              ))}
+            </List>
+          </Box>
+
+          {/* BOTTOM */}
+          <Box sx={{ pb: 2 }}>
+            <List disablePadding>
               <ListItemButton
-                key={item.to}
                 component={NavLink}
-                to={item.to}
-                end={item.end}
+                to="/vet/help"
                 sx={{
                   px: 2,
                   py: 2,
@@ -72,52 +105,25 @@ export default function VetLayout() {
                   },
                 }}
               >
-                <ListItemText primary={item.label} />
+                <ListItemText primary="Βοήθεια" />
               </ListItemButton>
-            ))}
-          </List>
-        </Box>
+            </List>
+          </Box>
+        </Drawer>
 
-        {/* BOTTOM */}
-        <Box sx={{ pb: 2 }}>
-          <List disablePadding>
-            <ListItemButton
-              component={NavLink}
-              to="/vet/help"
-              sx={{
-                px: 2,
-                py: 2,
-                borderLeft: "4px solid transparent",
-                color: "text.primary",
-                "&.active": {
-                  bgcolor: "#eef3ff",
-                  borderLeftColor: "primary.main",
-                  color: "primary.main",
-                  fontWeight: 600,
-                },
-                "&:hover": {
-                  bgcolor: "#eef3ff",
-                },
-              }}
-            >
-              <ListItemText primary="Βοήθεια" />
-            </ListItemButton>
-          </List>
+        {/* CONTENT */}
+        <Box
+          component="main"
+          sx={{
+            flex: 1,
+            p: 3,
+            bgcolor: "background.default",
+            overflow: "auto",
+          }}
+        >
+          <Outlet />
         </Box>
-      </Drawer>
-
-      {/* CONTENT */}
-      <Box
-        component="main"
-        sx={{
-          flex: 1,
-          p: 3,
-          bgcolor: "background.default",
-          overflow: "auto",
-        }}
-      >
-        <Outlet />
       </Box>
-    </Box>
+    </>
   );
 }
