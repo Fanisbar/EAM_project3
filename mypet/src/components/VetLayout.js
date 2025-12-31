@@ -118,7 +118,7 @@ export default function VetLayout() {
             flex: 1,
             p: 3,
             bgcolor: "background.default",
-            overflow: "auto",
+            overflow: "auto ",
           }}
         >
           <Outlet />
