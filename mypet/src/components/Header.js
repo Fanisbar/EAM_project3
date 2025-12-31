@@ -190,8 +190,7 @@ export default function Header() {
               <Typography
                 sx={{
                   color: "primary.contrastText",
-                  fontWeight: 600,
-                  fontSize: "0.85rem",
+                  fontWeight: 750,
                 }}
               >
                 {displayName}

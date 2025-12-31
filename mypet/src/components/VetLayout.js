@@ -6,6 +6,7 @@ import {
   ListItemButton,
   ListItemText,
 } from "@mui/material";
+import Header from "./Header.js";
 
 const drawerWidth = 260;
 
@@ -27,8 +28,10 @@ export default function VetLayout() {
         display: "flex",
         flex: 1,
         minHeight: 0,
+        paddingTop: "76px"
       }}
     >
+      <Header />
       {/* SIDEBAR */}
       <Drawer
         variant="permanent"

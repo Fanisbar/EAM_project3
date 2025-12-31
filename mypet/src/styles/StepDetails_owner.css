@@ -36,16 +36,37 @@
   margin: 0.8rem 0;
 }
 
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.back-btn,
 .next-btn {
-  width: 100%;
+  flex: 1;
   padding: 0.9rem;
-  background: #1677ff;
-  color: white;
-  border: none;
   border-radius: 6px;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
+  border: none;
+  margin: 0;
+}
+
+.back-btn {
+  background: #eaeaea;
+  color: #333;
+}
+
+.back-btn:hover {
+  background: #dcdcdc;
+}
+
+.next-btn {
+  background: #1677ff;
+  color: white;
 }
 
 .next-btn:hover {

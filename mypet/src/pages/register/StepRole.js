@@ -1,7 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { useRegister } from "../RegisterContext";
-import "../../../styles/StepRole.css";
+import { useRegister } from "./RegisterContext";
+import "../../styles/StepRole.css";
 
 function StepRole() {
   const navigate = useNavigate();

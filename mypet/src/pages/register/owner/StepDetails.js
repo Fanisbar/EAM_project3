@@ -50,6 +50,10 @@ function StepDetails() {
     navigate("/register/verify");
   };
 
+  const handleBack = () => {
+    navigate("/register/account");
+  };
+
   return (
     <div className="step-details">
       <h2 className="step-title">Προσωπικά στοιχεία</h2>
@@ -135,9 +139,14 @@ function StepDetails() {
 
       {error && <div className="form-error">{error}</div>}
 
-      <button className="next-btn" onClick={handleNext}>
-        Συνέχεια
-      </button>
+      <div className="form-actions">
+        <button className="back-btn" onClick={handleBack}>
+          Πίσω
+        </button>
+        <button className="next-btn" onClick={handleNext}>
+          Συνέχεια
+        </button>
+      </div>
     </div>
   );
 }

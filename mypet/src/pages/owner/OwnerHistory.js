@@ -16,6 +16,7 @@ import {
   TableBody,
 } from "@mui/material";
 import { Link as RouterLink } from "react-router-dom";
+import Navigation from "../../components/Navigation.js";
 
 export default function OwnerReportsHistory() {
   const [pet, setPet] = useState("rex");
@@ -40,26 +41,16 @@ export default function OwnerReportsHistory() {
   ];
 
   return (
-    <Box sx={{ maxWidth: 1100 }}>
-      {/* TOP */}
-      <Stack direction="row" spacing={2} sx={{ mb: 2 }}>
-        <Button
-          variant="outlined"
-          size="small"
-          component={RouterLink}
-          to="/owner"
-        >
-          ← Επιστροφή
-        </Button>
-
-        <Breadcrumbs sx={{ fontSize: "0.85rem" }}>
-          <Link component={RouterLink} to="/" underline="hover">
-            Αρχική
-          </Link>
-          <Typography color="text.secondary">Ιδιοκτήτης</Typography>
-          <Typography fontWeight={600}>Ιστορικό Δηλώσεων</Typography>
-        </Breadcrumbs>
-      </Stack>
+    <Box>
+      <Navigation
+        backLabel="Επιστροφή"
+        backPath="/"
+        crumbs={[
+          { label: "Αρχική", path: "/" },
+          { label: "Ιδιοκτήτης", path: "/owner" },
+          { label: "Ιστορικό Δηλώσεων" },
+        ]}
+      />
 
       {/* TITLE */}
       <Typography variant="h2" sx={{ mb: 3 }}>

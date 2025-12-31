@@ -3,7 +3,7 @@
 }
 
 .step-role-title {
-  font-size: 1.1rem;
+  font-size: 35px;
   font-weight: 600;
   margin-bottom: 2rem;
 }
@@ -14,7 +14,7 @@
   justify-content: center;  
   gap: 3rem;
   margin-top: 3rem;
-   margin-bottom: 3rem;
+  margin-bottom: 3rem;
   max-width: 500px;         
   margin-left: auto;
   margin-right: auto;
@@ -24,10 +24,13 @@
   padding: 1rem;
   font-size: 0.95rem;
   font-weight: 600;
+  border-radius: 8px;
   cursor: pointer;
 }
 
-
+.role-btn:hover {
+  background-color: #dadada;
+} 
 
 /* Login */
 .login-link {
@@ -40,4 +43,8 @@
   color: #1677ff;
   cursor: pointer;
   font-weight: 500;
+}
+
+.login-link span:hover{
+  font-weight: 700;
 }

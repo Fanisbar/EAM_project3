@@ -1,6 +1,7 @@
 import React from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import "../../styles/RegisterLayout.css";
+import PreLoginHeader from "../../components/PreLoginHeader.js";
 
 function RegisterLayout() {
   const location = useLocation();
@@ -33,6 +34,7 @@ function RegisterLayout() {
 
   return (
     <div className="register-layout">
+      <PreLoginHeader />
       {/* Progress bar */}
       <div className="register-progress">
         {steps.map((step) => {

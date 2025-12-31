@@ -54,8 +54,7 @@ export default function OwnerEventReport() {
   };
 
   return (
-    <Box sx={{ maxWidth: 1100 }}>
-
+    <Box>
       <Navigation
         backLabel="Επιστροφή"
         backPath="/"
