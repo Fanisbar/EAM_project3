@@ -6,21 +6,34 @@ import "../styles/Header.css";
 import {
   AppBar,
   Toolbar,
+  Button,
   Box,
-  Typography,
-  IconButton,
   Menu,
   MenuItem,
-  Button,
+  Typography,
+  IconButton,
 } from "@mui/material";
 
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
+
+const aboutMenu = [
+  { text: "Ποιοι είμαστε", path: "/about/who" },
+  { text: "Αποστολή & Όραμα", path: "/about/mission" },
+  { text: "Η ομάδα μας", path: "/about/team" },
+  { text: "Συνεργασίες", path: "/about/partners" },
+];
 
 export default function HeaderAuth() {
   const navigate = useNavigate();
+
+  // about dropdown
+  const [aboutAnchor, setAboutAnchor] = React.useState(null);
+
+  // user menu
   const [userMenuAnchor, setUserMenuAnchor] = React.useState(null);
 
-  // SINGLE source of truth
   const storedUser = localStorage.getItem("user");
   const user = storedUser ? JSON.parse(storedUser) : null;
 
@@ -54,20 +67,47 @@ export default function HeaderAuth() {
           <Button
             color="inherit"
             component={Link}
-            to="/"
+            to={user ? (user.role === "vet" ? "/vet" : "/owner") : "/"}
             className="header-nav-button"
           >
             Αρχική
           </Button>
 
-          <Button
-            color="inherit"
-            component={Link}
-            to="/about/who"
-            className="header-nav-button"
-          >
-            Σχετικά με εμάς
-          </Button>
+          {/* ABOUT DROPDOWN */}
+          <Box>
+            <Button
+              color="inherit"
+              className="header-nav-button"
+              endIcon={
+                aboutAnchor ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />
+              }
+              onClick={(e) => setAboutAnchor(e.currentTarget)}
+            >
+              Σχετικά με εμάς
+            </Button>
+
+            <Menu
+              anchorEl={aboutAnchor}
+              open={Boolean(aboutAnchor)}
+              onClose={() => setAboutAnchor(null)}
+              disableScrollLock
+              slotProps={{
+                paper: { className: "dropdown-menu-paper" },
+              }}
+            >
+              {aboutMenu.map((item) => (
+                <MenuItem
+                  key={item.text}
+                  component={Link}
+                  to={item.path}
+                  onClick={() => setAboutAnchor(null)}
+                  className="dropdown-item"
+                >
+                  {item.text}
+                </MenuItem>
+              ))}
+            </Menu>
+          </Box>
 
           <Button
             color="inherit"

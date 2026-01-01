@@ -101,7 +101,7 @@ export default function Header() {
   const handleLogout = () => {
     localStorage.removeItem("user");
     handleCloseUserMenu();
-    navigate("/login");
+    navigate("/");
   };
 
   return (
