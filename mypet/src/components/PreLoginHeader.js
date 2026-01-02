@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import PetLogoBlack from "../media/mypet_logo_black.png"; 
+import PetLogoBlack from "../media/mypet_logo_white.png";
 import "../../src/theme.js";
 
 import { AppBar, Toolbar, Box, paperClasses } from "@mui/material";
@@ -11,7 +11,7 @@ export default function WhiteHeader() {
     <AppBar 
       position="fixed" 
       sx={{
-        backgroundColor: theme.palette.background.paper,
+        backgroundColor: theme.palette.primary.main,
         boxShadow: 'none',
         width: '100%',
         left: 0,

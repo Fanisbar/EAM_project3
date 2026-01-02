@@ -19,7 +19,7 @@ import vetIcon from '../media/vet_icon.png';
 import ownerIcon from '../media/owner_icon.png';
 import heroImage from '../media/home_hero_image2.png';
 import GreenTick from '../components/GreenTick.js';
-import Header from '../components/Header.js';
+import HomeHeader from '../components/HomeHeader.js';
 
 function Home() {
     const navigate = useNavigate();
@@ -61,7 +61,7 @@ function Home() {
             fontFamily: theme.typography.fontFamily,
         }}>
             
-            <Header />
+            <HomeHeader />
 
             {/*========== Titles ==========*/}
             <Box sx={{ mt: '16px', mb: '16px', maxWidth: '600px' }}>

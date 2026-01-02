@@ -6,7 +6,7 @@ import {
   ListItemButton,
   ListItemText,
 } from "@mui/material";
-import HeaderAuth from "./HeaderAuth";
+import Header from "../components/Header.js";
 
 const drawerWidth = 260;
 
@@ -25,7 +25,7 @@ export default function VetLayout() {
   return (
     <>
       {/* AUTH HEADER */}
-      <HeaderAuth />
+      <Header />
 
       {/* spacer για fixed AppBar (76px όπως στο CSS σου) */}
       <Box sx={{ height: "76px" }} />

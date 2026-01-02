@@ -18,7 +18,7 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 
-const navigationMenu = [
+const navigationMenu_general = [
   {
     label: "Κτηνίατροι",
     items: [
@@ -52,6 +52,54 @@ const navigationMenu = [
   },
 ];
 
+const navigationMenu_vet = [
+  {
+    label: "Κτηνίατροι",
+    items: [
+      { text: "Καταχώριση νέου ζώου", path: "/vet/register-pet" },
+      { text: "Ιατρικές πράξεις", path: "/vet/procedures" },
+      { text: "Ιστορικά", path: "/vet/medical-records" },
+      { text: "Δηλώσεις συμβάντων", path: "/vet/reports" },
+      { text: "Διαθεσιμότητα", path: "/vet/availability" },
+      { text: "Ραντεβού", path: "/vet/appointments" },
+      { text: "Αξιολογήσεις", path: "/vet/reviews" },
+    ],
+  },
+  {
+    label: "Σχετικά με εμάς",
+    items: [
+      { text: "Ποιοι είμαστε", path: "/about/who" },
+      { text: "Αποστολή & Όραμα", path: "/about/mission" },
+      { text: "Η ομάδα μας", path: "/about/team" },
+      { text: "Συνεργασίες", path: "/about/partners" },
+    ],
+  },
+];
+
+const navigationMenu_owner = [
+  {
+    label: "Ιδιοκτήτες",
+    items: [
+      { text: "Τα Κατοικίδια σας", path: "/owner/my_pets" },
+      { text: "Τα ραντεβού σας", path: "/owner/appointments" },
+      { text: "Νέα Δήλωση", path: "/owner/reports/new" },
+      { text: "Ιστορικό Δηλώσεων", path: "/owner/history" },
+      { text: "Αξιολογήσεις", path: "/owner/reviews" },
+    ],
+  },
+  {
+    label: "Σχετικά με εμάς",
+    items: [
+      { text: "Ποιοι είμαστε", path: "/about/who" },
+      { text: "Αποστολή & Όραμα", path: "/about/mission" },
+      { text: "Η ομάδα μας", path: "/about/team" },
+      { text: "Συνεργασίες", path: "/about/partners" },
+    ],
+  },
+];
+
+let navigationMenu = [];
+
 export default function Header() {
   const navigate = useNavigate();
 
@@ -65,6 +113,16 @@ export default function Header() {
   // SINGLE source of truth
   const storedUser = localStorage.getItem("user");
   const user = storedUser ? JSON.parse(storedUser) : null;
+
+  if (!user){
+    navigationMenu = navigationMenu_general;
+  }
+  else if (user.role === "owner"){
+    navigationMenu = navigationMenu_owner;
+  }
+  else if (user.role === "vet"){
+    navigationMenu = navigationMenu_vet;
+  }
 
   // display name logic (FIXED)
   const displayName = user
@@ -191,6 +249,7 @@ export default function Header() {
                 sx={{
                   color: "primary.contrastText",
                   fontWeight: 750,
+                  cursor:"pointer"
                 }}
               >
                 {displayName}

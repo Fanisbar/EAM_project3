@@ -1,6 +1,6 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { Box, Drawer, List, ListItemButton, ListItemText } from "@mui/material";
-import HeaderAuth from "./HeaderAuth";
+import Header from "../components/Header.js";
 
 const drawerWidth = 260;
 
@@ -18,7 +18,7 @@ function OwnerLayout() {
   return (
     <>
       {/* FIXED AUTH HEADER */}
-      <HeaderAuth />
+      <Header />
 
       {/* SPACER – SAME HEIGHT AS HEADER */}
       <Box sx={{
