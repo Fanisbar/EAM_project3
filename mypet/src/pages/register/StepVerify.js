@@ -66,7 +66,7 @@ function StepVerify() {
       dispatch({ type: "RESET_REGISTER" });
 
       // Redirect by role
-      navigate(savedUser.role === "owner" ? "/owner" : "/vet");
+      navigate("/register/success");
     } catch (err) {
       console.error(err);
       setError("Κάτι πήγε στραβά. Προσπαθήστε ξανά.");
@@ -89,8 +89,9 @@ function StepVerify() {
       <h2 className="step-title">Επιβεβαίωση email</h2>
 
       <p className="verify-text">
+        <br/>
         Έχουμε στείλει email επιβεβαίωσης στη διεύθυνση:
-        <br />
+        <br/>
         <strong>{state.account.email}</strong>
       </p>
 

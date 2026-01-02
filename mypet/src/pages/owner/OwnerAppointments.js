@@ -104,12 +104,6 @@ const OwnerAppointments = () => {
   const [openCancelDialog, setOpenCancelDialog] = useState(false);
   const [appointmentToCancel, setAppointmentToCancel] = useState(null);
 
-  const breadcrumbs = [
-    { label: "Αρχική", path: "/" },
-    { label: "Ιδιοκτήτης", path: "/owner" },
-    { label: "Τα Ραντεβού σας", path: null },
-  ];
-
   const handleReviewSubmit = (id, rating, text) => {
     setHistoryList(
       historyList.map((app) =>
@@ -133,12 +127,16 @@ const OwnerAppointments = () => {
 
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="el">
+      <Navigation
+        backLabel="Επιστροφή"
+        backPath="/owner"
+        crumbs={[
+          { label: "Αρχική", path: "/" },
+          { label: "Ιδιοκτήτης", path: "/owner" },
+          { label: "Τα Ραντεβού σας", path: null },
+        ]}
+      />
       <Container maxWidth="lg" sx={{ mt: 4, mb: 8 }}>
-        <Navigation
-          backLabel="Επιστροφή"
-          backPath="/owner"
-          crumbs={breadcrumbs}
-        />
 
         <Grid container spacing={3} alignItems="center" sx={{ mb: 4 }}>
           <Grid item xs={12} md={5}>

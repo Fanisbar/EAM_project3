@@ -63,24 +63,6 @@
       "city": "1",
       "country": "1",
       "zip": "1"
-    },
-    {
-      "id": "40e7",
-      "role": "vet",
-      "email": "owner@email.com",
-      "password": "12345678",
-      "firstName": "",
-      "lastName": "",
-      "personalPhone": "",
-      "afm": "",
-      "clinicAddress": "",
-      "clinicCity": "",
-      "clinicCountry": "",
-      "clinicZip": "",
-      "workPhone": "",
-      "experienceYears": "",
-      "licenseFile": null,
-      "signFile": null
     }
   ]
 }

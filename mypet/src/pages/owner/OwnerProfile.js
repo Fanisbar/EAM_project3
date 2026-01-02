@@ -11,17 +11,56 @@ import {
   Divider,
   CircularProgress,
   Alert,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogContentText,
+  DialogActions
 } from "@mui/material";
-import { Link as RouterLink } from "react-router-dom";
+import { Link as RouterLink, useNavigate } from "react-router-dom";
 
 const API_BASE = "http://localhost:5000/users";
 
 export default function OwnerProfile() {
-  const userId = localStorage.getItem("userId"); // e.g. "59c3"
+  const navigate = useNavigate();
+  const userId = localStorage.getItem("userId");
 
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+
+  const [openDialog, setOpenDialog] = useState(false);
+  
+  const handleClickDelete = () => {
+    setOpenDialog(true);
+  };
+
+  const handleCloseDialog = () => {
+    setOpenDialog(false);
+  };
+
+  const handleConfirmDelete = async () => {
+    try {
+      const res = await fetch(`${API_BASE}/${userId}`, {
+        method: "DELETE",
+      });
+
+      if (res.ok) {
+        localStorage.clear();
+        alert("Ο λογαριασμός διαγράφηκε.");
+        navigate("/");
+      }
+      else {
+        alert("Σφάλμα κατά τη διαγραφή.");
+      }
+    }
+    catch (err) {
+      alert("Σφάλμα σύνδεσης.");
+    }
+    finally {
+      setOpenDialog(false);
+    }
+  };
 
   useEffect(() => {
     if (!userId) {
@@ -117,9 +156,65 @@ export default function OwnerProfile() {
         </Card>
       </Stack>
       <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 4, mb: 4 }}>
-        <Button variant="contained" color="error">
+        <Button 
+          variant="contained" 
+          color="error"
+          onClick={handleClickDelete}
+        >
           Διαγραφή λογαριασμού
         </Button>
+        <Dialog
+        open={openDialog}
+        onClose={handleCloseDialog}
+        // blur background effect
+        slotProps={{
+            backdrop: {
+              sx: {
+                backgroundColor: 'rgba(0, 0, 0, 0.4)',
+                backdropFilter: 'blur(4px)',
+              },
+            },
+          }}
+        PaperProps={{
+            sx: {
+                borderRadius: 3,
+                padding: 1,
+                boxShadow: '0 8px 32px rgba(0,0,0,0.2)'
+            }
+        }}
+      >
+        <DialogTitle sx={{ fontWeight: 'bold', color: 'error.main', textAlign: 'center' }}>
+          Διαγραφή Λογαριασμού
+        </DialogTitle>
+        
+        <DialogContent>
+          <DialogContentText sx={{ color: 'text.primary' }}>
+            Είστε σίγουρος ότι θέλετε να διαγράψετε οριστικά τον λογαριασμό σας; 
+            <br /><br />
+            <strong>Προσοχή:</strong> Αυτή η ενέργεια δεν μπορεί να αναιρεθεί και θα χαθούν όλα τα δεδομένα σας.
+          </DialogContentText>
+        </DialogContent>
+        
+        <DialogActions sx={{ p: 2, gap: 1 }}>
+          <Button 
+            onClick={handleCloseDialog} 
+            variant="outlined" 
+            color="primary"
+            sx={{ borderRadius: 2 }}
+          >
+            Ακύρωση
+          </Button>
+          <Button 
+            onClick={handleConfirmDelete} 
+            variant="contained" 
+            color="error" 
+            autoFocus
+            sx={{ borderRadius: 2 }}
+          >
+            Ναι, Διαγραφή
+          </Button>
+        </DialogActions>
+      </Dialog>
       </Box>
     </Box>
   );

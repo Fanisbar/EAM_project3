@@ -9,9 +9,20 @@ function StepSuccess() {
 
   const handleLogin = () => {
     dispatch({ type: "RESET_REGISTER" });
-    navigate("/login");
+    const storedUser = localStorage.getItem("user");
+    const user = storedUser ? JSON.parse(storedUser) : null;
+    if (user.role === "owner"){
+      navigate("/owner");
+    }
+    else if (user.role === "vet"){
+      navigate("/vet");
+    }
+    else {
+      navigate("/login");
+    }
   };
-
+  const storedUser = localStorage.getItem("user");
+  const user = storedUser ? JSON.parse(storedUser) : null;
   return (
     <div className="step-success">
       <div className="success-icon">✓</div>
@@ -22,7 +33,7 @@ function StepSuccess() {
 
       <p className="success-text">
         Ο λογαριασμός σας δημιουργήθηκε με επιτυχία.
-        Μπορείτε πλέον να συνδεθείτε ως Ιδιοκτήτης.
+        Μπορείτε πλέον να συνδεθείτε ως {user.role === "owner" ? "ιδιοκτήτης" : "κτηνίατρος"}.
       </p>
 
       <button className="login-btn" onClick={handleLogin}>
