@@ -210,7 +210,7 @@ export default function VetProfile() {
             }
         }}
       >
-        <DialogTitle sx={{ fontWeight: 'bold', color: 'error.main' }}>
+        <DialogTitle sx={{ fontWeight: 'bold', color: 'error.main', textAlign: 'center' }}>
           Διαγραφή Λογαριασμού
         </DialogTitle>
         

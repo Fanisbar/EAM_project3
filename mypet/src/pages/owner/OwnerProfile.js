@@ -87,6 +87,30 @@ export default function OwnerProfile() {
       });
   }, [userId]);
 
+  const handleDeleteAccount = async () => {
+    const confirmDelete = window.confirm(
+      "Είστε σίγουρος ότι θέλετε να διαγράψετε οριστικά τον λογαριασμό σας;"
+    );
+
+    if (confirmDelete) {
+      try {
+        const res = await fetch(`${API_BASE}/${userId}`, {
+          method: "DELETE",
+        });
+
+        if (res.ok) {
+          localStorage.clear();
+          alert("Ο λογαριασμός σας διαγράφηκε.");
+          navigate("/");
+        } else {
+          alert("Σφάλμα κατά τη διαγραφή.");
+        }
+      } catch (err) {
+        alert("Σφάλμα σύνδεσης.");
+      }
+    }
+  };
+
   if (loading) {
     return (
       <Box sx={{ display: "flex", justifyContent: "center", mt: 6 }}>
