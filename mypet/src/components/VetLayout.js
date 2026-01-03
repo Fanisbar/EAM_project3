@@ -13,7 +13,7 @@ const drawerWidth = 260;
 const navItems = [
   { label: "Αρχική", to: "/vet", end: true },
   { label: "Καταχώριση νέου ζώου", to: "/vet/register-pet" },
-  { label: "Ιατρικό ιστορικό", to: "/vet/medical-records" },
+  { label: "Ιατρικά ζώων", to: "/vet/medical-records" },
   { label: "Ιατρικές πράξεις", to: "/vet/procedures" },
   { label: "Αναφορές συμβάντων", to: "/vet/reports" },
   { label: "Διαθεσιμότητα", to: "/vet/availability" },

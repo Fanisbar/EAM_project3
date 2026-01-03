@@ -161,9 +161,9 @@ function Home() {
                     title="Κτηνίατρος" 
                     navigate={navigate}
                     items={[
-                        { text: 'Καταχώριση νέου κατοικιδίου', path: '/vet/register' },
+                        { text: 'Καταχώριση νέου κατοικιδίου', path: '/vet/register-pet' },
                         { text: 'Διαχείριση ραντεβού', path: '/vet/appointments' },
-                        { text: 'Καταγραφή ιατρικών πράξεων', path: '/vet/records' }
+                        { text: 'Καταγραφή ιατρικών πράξεων', path: '/vet/procedures' }
                     ]}
                 />
 
@@ -173,9 +173,9 @@ function Home() {
                     title="Ιδιοκτήτης" 
                     navigate={navigate}
                     items={[
-                        { text: 'Πρόσβαση στο βιβλιάριο υγείας', path: '/owner/health-book' },
-                        { text: 'Δήλωση απώλειας/εύρεσης', path: '/owner/lost-found' },
-                        { text: 'Αναζήτηση & αξιολόγηση κτηνιάτρου', path: '/owner/search-vet' }
+                        { text: 'Πρόσβαση στο βιβλιάριο υγείας', path: '/owner/my_pets' },
+                        { text: 'Δήλωση απώλειας/εύρεσης', path: '/owner/reports/new' },
+                        { text: 'Αναζήτηση & αξιολόγηση κτηνιάτρου', path: '/owner/vets' }
                     ]}
                 />
 

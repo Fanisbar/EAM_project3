@@ -18,6 +18,7 @@ import {
   TableBody,
 } from "@mui/material";
 import { Link as RouterLink } from "react-router-dom";
+import Navigation from "../../components/Navigation";
 
 export default function VetHistory() {
   const [pet, setPet] = useState("rex");
@@ -37,26 +38,16 @@ export default function VetHistory() {
   const rows = tab === 0 ? visits : procedures;
 
   return (
-    <Box sx={{ maxWidth: 1100 }}>
-      {/* TOP */}
-      <Stack direction="row" spacing={2} sx={{ mb: 2 }}>
-        <Button
-          variant="outlined"
-          size="small"
-          component={RouterLink}
-          to="/vet"
-        >
-          ← Επιστροφή
-        </Button>
-
-        <Breadcrumbs sx={{ fontSize: "0.85rem" }}>
-          <Link component={RouterLink} to="/" underline="hover">
-            Αρχική
-          </Link>
-          <Typography color="text.secondary">Κτηνίατρος</Typography>
-          <Typography fontWeight={600}>Ιστορικό</Typography>
-        </Breadcrumbs>
-      </Stack>
+    <Box>
+      <Navigation
+        backLabel="Επιστροφή"
+        backPath="/vet"
+        crumbs={[
+          { label: "Αρχική", path: "/" },
+          { label: "Κτηνίατρος", path: "/vet" },
+          { label: "Ιστορικά ζώων" },
+        ]}
+      />
 
       <Typography variant="h2" sx={{ mb: 3 }}>
         Ιστορικά

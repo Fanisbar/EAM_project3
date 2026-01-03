@@ -99,12 +99,12 @@ const VetAppointments = () => {
 
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="el">
+      <Navigation
+        backLabel="Επιστροφή"
+        backPath="/vet"
+        crumbs={breadcrumbs}
+      />
       <Container maxWidth="lg" sx={{ mt: 4, mb: 8 }}>
-        <Navigation
-          backLabel="Επιστροφή"
-          backPath="/vet"
-          crumbs={breadcrumbs}
-        />
 
         <Box
           sx={{

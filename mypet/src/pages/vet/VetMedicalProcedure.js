@@ -11,6 +11,7 @@ import {
   Paper,
 } from "@mui/material";
 import { Link as RouterLink } from "react-router-dom";
+import Navigation from "../../components/Navigation";
 
 export default function VetMedicalProcedure() {
   const [form, setForm] = useState({
@@ -34,33 +35,23 @@ export default function VetMedicalProcedure() {
   };
 
   return (
-    <Box sx={{ maxWidth: 1100 }}>
-      {/* TOP */}
-      <Stack direction="row" spacing={2} sx={{ mb: 2 }}>
-        <Button
-          variant="outlined"
-          size="small"
-          component={RouterLink}
-          to="/vet"
-        >
-          ← Επιστροφή
-        </Button>
-
-        <Breadcrumbs sx={{ fontSize: "0.85rem" }}>
-          <Link component={RouterLink} to="/" underline="hover">
-            Αρχική
-          </Link>
-          <Typography color="text.secondary">Κτηνίατρος</Typography>
-          <Typography fontWeight={600}>Ιατρικές πράξεις</Typography>
-        </Breadcrumbs>
-      </Stack>
+    <Box>
+      <Navigation
+        backLabel="Επιστροφή"
+        backPath="/vet"
+        crumbs={[
+          { label: "Αρχική", path: "/" },
+          { label: "Κτηνίατρος", path: "/vet" },
+          { label: "Ιατρικές πράξεις" },
+        ]}
+      />
 
       {/* TITLE */}
       <Typography variant="h2" sx={{ mb: 3 }}>
         Νέα ιατρική πράξη σε κατοικίδιο
       </Typography>
 
-      {/* FORM */}
+      {/* FORM */} 
       <Paper sx={{ p: 3 }}>
         <Stack spacing={3}>
           {/* ΙΑΤΡΙΚΗ ΠΡΑΞΗ */}

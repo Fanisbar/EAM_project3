@@ -13,6 +13,7 @@ import {
   Divider,
 } from "@mui/material";
 import StarIcon from "@mui/icons-material/Star";
+import Navigation from "../../components/Navigation";
 
 // --- MOCK DATA ---
 const reviewsList = [
@@ -64,15 +65,21 @@ const RatingBar = ({ label, value }) => (
 
 const VetReviews = () => {
   return (
-    <Container maxWidth="lg" sx={{ mt: 4, mb: 8 }}>
-      <Typography
-        variant="h3"
-        sx={{ fontWeight: 800, color: "#1e2b5d", mb: 4 }}
-      >
+    <div>
+      <Navigation
+        backLabel="Επιστροφή"
+        backPath="/vet"
+        crumbs={[
+          { label: "Αρχική", path: "/" },
+          { label: "Κτηνίατρος", path: "/vet" },
+          { label: "Αξιολογήσεις" },
+        ]}
+      />
+      <Typography variant="h2" sx={{ mb: 3 }}>
         Αξιολογήσεις από Ιδιοκτήτες
       </Typography>
 
-      <Grid container spacing={4}>
+      <Grid container spacing={4} sx={{paddingLeft: "5px"}}>
         <Grid item xs={12} md={4}>
           <Card elevation={3} sx={{ p: 3, borderRadius: 3, bgcolor: "#fff" }}>
             <Typography variant="h6" fontWeight="bold" gutterBottom>
@@ -160,7 +167,7 @@ const VetReviews = () => {
           </Stack>
         </Grid>
       </Grid>
-    </Container>
+    </div>
   );
 };
 

@@ -11,6 +11,7 @@ import {
   Paper,
 } from "@mui/material";
 import { Link as RouterLink } from "react-router-dom";
+import Navigation from "../../components/Navigation";
 
 export default function VetRegisterPet() {
   const [form, setForm] = useState({
@@ -42,26 +43,16 @@ export default function VetRegisterPet() {
   };
 
   return (
-    <Box sx={{ maxWidth: 1100 }}>
-      {/* TOP */}
-      <Stack direction="row" spacing={2} sx={{ mb: 2 }}>
-        <Button
-          variant="outlined"
-          size="small"
-          component={RouterLink}
-          to="/vet"
-        >
-          ← Επιστροφή
-        </Button>
-
-        <Breadcrumbs sx={{ fontSize: "0.85rem" }}>
-          <Link component={RouterLink} to="/" underline="hover">
-            Αρχική
-          </Link>
-          <Typography color="text.secondary">Κτηνίατρος</Typography>
-          <Typography fontWeight={600}>Καταχώρηση νέου ζώου</Typography>
-        </Breadcrumbs>
-      </Stack>
+    <Box>
+      <Navigation
+        backLabel="Επιστροφή"
+        backPath="/vet"
+        crumbs={[
+          { label: "Αρχική", path: "/" },
+          { label: "Κτηνίατρος", path: "/vet" },
+          { label: "Καταχώριση νέου ζώου" },
+        ]}
+      />
 
       {/* TITLE */}
       <Typography variant="h2" sx={{ mb: 3 }}>

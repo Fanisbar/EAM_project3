@@ -12,10 +12,7 @@ const items = [
 export default function OwnerHome() {
   return (
     <Box sx={{ maxWidth: 1000, mx: "auto" }}>
-      <Typography
-        variant="h2"
-        sx={{ mb: 6, lineHeight: 1.3 }}
-      >
+      <Typography variant="h2" sx={{ mb: 6, mt: 4 }}>
         Μία πλατφόρμα για όλες τις πληροφορίες για το κατοικίδιό σας
       </Typography>
 
@@ -49,15 +46,15 @@ export default function OwnerHome() {
                   sx={{
                     position: "absolute",
                     left: -2,
-                    top: 6,
-                    width: 18,
-                    height: 18,
+                    top: 12,
+                    width: 14,
+                    height: 14,
                     bgcolor: "primary.main",
                     borderRadius: "50%",
                   }}
                 />
 
-                <Typography sx={{ lineHeight: 1.6 }}>
+                <Typography sx={{ lineHeight: 1.6, fontSize: 24 }}>
                   {text}
                 </Typography>
               </Box>
