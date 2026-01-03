@@ -57,6 +57,7 @@ import VetMedicalProcedure from "./pages/vet/VetMedicalProcedure";
 import VetHistory from "./pages/vet/VetHistory";
 import VetReviews from "./pages/vet/VetReviews";
 import VetAppointments from "./pages/vet/VetAppointments";
+import VetAvailability from "./pages/vet/VetAvailability";
 
 function App() {
   return (
@@ -120,6 +121,7 @@ function App() {
             <Route path="medical-records" element={<VetHistory />} />
             <Route path="reviews" element={<VetReviews />} />
             <Route path="appointments" element={<VetAppointments />} />
+            <Route path="availability" element={<VetAvailability />} />
           </Route>
 
           {/* ---------------- FALLBACK ---------------- */}
