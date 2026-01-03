@@ -94,7 +94,7 @@ const VetAvailability = () => {
     dayjs().set("hour", 17).set("minute", 0)
   );
 
-  // New State for Dates
+  // Dates State
   const [validFrom, setValidFrom] = useState(dayjs());
   const [validTo, setValidTo] = useState(dayjs().add(1, "month"));
 
@@ -103,6 +103,7 @@ const VetAvailability = () => {
   const [snackbarOpen, setSnackbarOpen] = useState(false);
   const [errorOpen, setErrorOpen] = useState(false);
 
+  // --- DELETE DIALOG STATE ---
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [itemToDelete, setItemToDelete] = useState(null);
 
@@ -146,20 +147,16 @@ const VetAvailability = () => {
     };
 
     setAvailabilityList([newEntry, ...availabilityList]);
-
-    // Reset inputs
     setSelectedProcedure("");
     setSelectedDays([]);
     setSnackbarOpen(true);
   };
 
-  // 1. Άνοιγμα Dialog όταν πατηθεί ο κάδος
   const handleDeleteClick = (id) => {
     setItemToDelete(id);
     setDeleteConfirmOpen(true);
   };
 
-  // 2. Εκτέλεση διαγραφής όταν πατηθεί "Διαγραφή" στο Dialog
   const handleConfirmDelete = () => {
     setAvailabilityList((prev) =>
       prev.filter((item) => item.id !== itemToDelete)
@@ -192,7 +189,8 @@ const VetAvailability = () => {
 
           <Grid container spacing={4}>
             {/* LEFT COLUMN: FORM */}
-            <Grid item xs={12} lg={4}>
+            {/* Χρησιμοποιώ md={4} αντί για lg={4} για να μένει περισσότερο χρόνο αριστερά */}
+            <Grid item xs={12} md={4}>
               <Paper
                 sx={{
                   p: 4,
@@ -335,7 +333,8 @@ const VetAvailability = () => {
             </Grid>
 
             {/* RIGHT COLUMN: LIST */}
-            <Grid item xs={12} lg={8}>
+            {/* Χρησιμοποιώ md={8} αντί για lg={8} */}
+            <Grid item xs={12} md={8}>
               <Paper
                 sx={{
                   p: 4,
@@ -409,14 +408,26 @@ const VetAvailability = () => {
                             <TableCell sx={{ whiteSpace: "nowrap" }}>
                               {row.dateStart} <br /> έως {row.dateEnd}
                             </TableCell>
-                            <TableCell>{row.days.join(", ")}</TableCell>
-                            <TableCell>
+
+                            {/* --- ΒΕΛΤΙΩΣΗ ΕΔΩ --- */}
+                            {/* Περιορίζουμε το πλάτος και αφήνουμε το κείμενο να αναδιπλώνεται (wrap) */}
+                            <TableCell
+                              sx={{
+                                maxWidth: 200, // Μέγιστο πλάτος
+                                whiteSpace: "normal", // Επιτρέπει την αναδίπλωση
+                                wordBreak: "break-word", // Κόβει τις λέξεις αν χρειαστεί
+                              }}
+                            >
+                              {row.days.join(", ")}
+                            </TableCell>
+
+                            <TableCell sx={{ whiteSpace: "nowrap" }}>
                               {row.timeStart} - {row.timeEnd}
                             </TableCell>
                             <TableCell align="right">
                               <IconButton
                                 color="error"
-                                onClick={() => handleDeleteClick(row.id)} // Αλλαγή σε handleDeleteClick
+                                onClick={() => handleDeleteClick(row.id)}
                                 size="small"
                               >
                                 <DeleteIcon />
@@ -432,6 +443,7 @@ const VetAvailability = () => {
             </Grid>
           </Grid>
 
+          {/* DELETE DIALOG */}
           <Dialog
             open={deleteConfirmOpen}
             onClose={() => setDeleteConfirmOpen(false)}
@@ -458,7 +470,6 @@ const VetAvailability = () => {
             </DialogActions>
           </Dialog>
 
-          {/* NOTIFICATIONS */}
           <Snackbar
             open={snackbarOpen}
             autoHideDuration={3000}
