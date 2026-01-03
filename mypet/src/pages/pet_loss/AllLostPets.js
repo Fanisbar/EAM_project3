@@ -1,3 +1,4 @@
+import React, { useState } from 'react';
 import Header from '../../components/Header.js';
 import Navigation from '../../components/Navigation.js';
 import {
@@ -13,12 +14,16 @@ import {
   TableHead,
   TableRow,
   InputAdornment,
-  Link
+  Link,
+  Menu, 
+  MenuItem,
+  Divider
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import SearchIcon from '@mui/icons-material/Search';
 import FilterListIcon from '@mui/icons-material/FilterList';
 import SwapVertIcon from '@mui/icons-material/SwapVert';
+import theme from "../../theme.js";
 
 const rows = [
     { name: 'Ρεξ', microchip: '111520220900', type: 'Σκύλος', date: '11/11/2024', location: 'Ζωγράφου, Αθήνα' },
@@ -52,145 +57,222 @@ const headerCellStyle = {
 function AllLostPets() {
     const navigate = useNavigate();
 
+    // state for dropdowns
+    const [filterAnchorEl, setFilterAnchorEl] = useState(null);
+    const [sortAnchorEl, setSortAnchorEl] = useState(null);
+
+    const openFilter = Boolean(filterAnchorEl);
+    const openSort = Boolean(sortAnchorEl);
+
+    // open/close handlers
+    const handleFilterClick = (event) => {
+        setFilterAnchorEl(event.currentTarget);
+    };
+    const handleFilterClose = () => {
+        setFilterAnchorEl(null);
+    };
+
+    const handleSortClick = (event) => {
+        setSortAnchorEl(event.currentTarget);
+    };
+    const handleSortClose = () => {
+        setSortAnchorEl(null);
+    };
+
     return (
         <div className='all_lost_pets'>
             <Header />
-
-            <Container maxWidth="lg" sx={{ mb: 8, pt: 7.6 }}>
+            <div style={{ paddingTop: '76px' }}>
                 <Navigation
                     backLabel="Επιστροφή στην Αρχική"
                     backPath="/"
                     crumbs={[{ label: "Αρχική", path: "/" }, { label: "Απολεσθέντα κατοικίδια" }]}
                 />
-                <Typography
-                    variant="h1"
-                    sx={{
-                        fontSize: "35px",
-                        fontWeight: 550,
-                        marginBottom: "40px",
-                        textAlign: "center",
-                        lineHeight: 1.3,
-                        color: 'black'
-                    }}
-                >
-                    Απολεσθέντα κατοικίδια
-                </Typography>
-
-                <Box sx={{ 
-                    bgcolor: 'primary.main', 
-                    borderRadius: 2, 
-                    p: 2, 
-                    boxShadow: 3 
-                }}>
-
-                    <Box sx={{ display: 'flex', gap: 2, mb: 2, flexWrap: 'wrap' }}>
-                        <TextField
-                            placeholder="Αναζήτηση... (όνομα ή κωδικό μικροτσίπ)"
-                            variant="outlined"
-                            size="small"
-                            fullWidth
-                            sx={{
-                                flex: 2,
-                                '& .MuiOutlinedInput-root': {
-                                    color: 'white',
-                                    '& fieldset': { borderColor: 'white' },
-                                    '&:hover fieldset': { borderColor: 'white' },
-                                    '&.Mui-focused fieldset': { borderColor: 'white' },
-                                },
-                                '& .MuiSvgIcon-root': { color: 'white' }
-                            }}
-                            InputProps={{
-                                endAdornment: (
-                                    <InputAdornment position="end">
-                                        <SearchIcon />
-                                    </InputAdornment>
-                                ),
-                            }}
-                        />
-                        <Button 
-                            variant="outlined" 
-                            startIcon={<SwapVertIcon />}
-                            sx={{ color: 'white', borderColor: 'white', flex: 1, '&:hover': { borderColor: 'white', bgcolor: 'rgba(255,255,255,0.1)' } }}
-                        >
-                            Ταξινόμηση
-                        </Button>
-                        <Button 
-                            variant="outlined" 
-                            endIcon={<FilterListIcon />}
-                            sx={{ color: 'white', borderColor: 'white', flex: 1, '&:hover': { borderColor: 'white', bgcolor: 'rgba(255,255,255,0.1)' } }}
-                        >
-                            Φίλτρα
-                        </Button>
-                    </Box>
-
-                    <TableContainer>
-                        <Table sx={{ minWidth: 650, borderCollapse: 'collapse' }}>
-                            <TableHead>
-                                <TableRow>
-                                    <TableCell sx={headerCellStyle}>Όνομα</TableCell>
-                                    <TableCell sx={headerCellStyle}>Κωδικός μικροτσίπ</TableCell>
-                                    <TableCell sx={headerCellStyle}>Τύπος</TableCell>
-                                    <TableCell sx={headerCellStyle}>Ημερομηνία εξαφάνισης</TableCell>
-                                    <TableCell sx={headerCellStyle}>Τοποθεσία</TableCell>
-                                    <TableCell sx={{...headerCellStyle, border: 'none'}}></TableCell>
-                                </TableRow>
-                            </TableHead>
-                            <TableBody>
-                                {rows.map((row, index) => (
-                                    <TableRow key={index}>
-                                        <TableCell sx={cellStyle}>{row.name}</TableCell>
-                                        <TableCell sx={cellStyle}>{row.microchip}</TableCell>
-                                        <TableCell sx={cellStyle}>{row.type}</TableCell>
-                                        <TableCell sx={cellStyle}>{row.date}</TableCell>
-                                        <TableCell sx={cellStyle}>{row.location}</TableCell>
-                                        <TableCell sx={{ ...cellStyle }}>
-                                            <Link 
-                                                component="button" 
-                                                variant="body2" 
-                                                underline="always"
-                                                sx={{ color: 'white', fontWeight: 'bold', fontSize: '0.9rem' }}
-                                                onClick={() => console.log('Details clicked')}
-                                            >
-                                                Λεπτομέρειες
-                                            </Link>
-                                        </TableCell>
-                                    </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
-                    </TableContainer>
-
-                    <Box sx={{ textAlign: 'center', mt: 2 }}>
-                         <Link 
-                            component="button" 
-                            sx={{ color: 'white', textDecoration: 'none', fontSize: '1rem', '&:hover': { textDecoration: 'underline' } }}
-                        >
-                            Δείτε περισσότερα...
-                        </Link>
-                    </Box>
-                </Box>
-
-                <Box sx={{ textAlign: 'center', mt: 6 }}>
-                    <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 2 }}>
-                        Βρήκες κάποιο κατοικίδιο με κωδικό μικροτσίπ;
-                    </Typography>
-                    <Button
-                        variant="contained"
-                        color="secondary"
-                        size="large"
-                        sx={{ 
-                            color: 'white', 
-                            fontSize: '1.1rem', 
-                            px: 4, 
-                            py: 1 
+                <Container maxWidth="lg" sx={{ mb: 8 }}>
+                    <Typography
+                        variant="h1"
+                        sx={{
+                            fontSize: "35px",
+                            fontWeight: 550,
+                            marginBottom: "40px",
+                            textAlign: "center",
+                            lineHeight: 1.3,
+                            color: 'black'
                         }}
-                        onClick={() => navigate('/register-found-pet')}
                     >
-                        Καταχώρισέ το
-                    </Button>
-                </Box>
+                        Απολεσθέντα κατοικίδια
+                    </Typography>
 
-            </Container>
+                    <Box sx={{ 
+                        bgcolor: 'primary.main', 
+                        borderRadius: 2, 
+                        p: 2, 
+                        boxShadow: 3 
+                    }}>
+
+                        <Box sx={{ display: 'flex', gap: 2, mb: 2, flexWrap: 'wrap' }}>
+                            <TextField
+                                placeholder="Αναζήτηση... (όνομα ή κωδικό μικροτσίπ)"
+                                variant="outlined"
+                                size="small"
+                                fullWidth
+                                sx={{
+                                    flex: 2,
+                                    '& .MuiOutlinedInput-root': {
+                                        color: 'white',
+                                        '& fieldset': { borderColor: 'white' },
+                                        '&:hover fieldset': { borderColor: 'white' },
+                                        '&.Mui-focused fieldset': { borderColor: 'white' },
+                                    },
+                                    '& .MuiSvgIcon-root': { color: 'white' }
+                                }}
+                                InputProps={{
+                                    endAdornment: (
+                                        <InputAdornment position="end">
+                                            <SearchIcon />
+                                        </InputAdornment>
+                                    ),
+                                }}
+                            />
+
+                            <Button
+                                variant="contained"
+                                startIcon={<FilterListIcon />}
+                                onClick={handleFilterClick}
+                                sx={{
+                                    bgcolor: '#4A6F85',
+                                    '&:hover': { bgcolor: '#3b5a6b' },
+                                    textTransform: 'none',
+                                    px: 3
+                                }}
+                            >
+                                Φίλτρα
+                            </Button>
+
+                            <Menu
+                                anchorEl={filterAnchorEl}
+                                open={openFilter}
+                                onClose={handleFilterClose}
+                                MenuListProps={{ 'aria-labelledby': 'filter-button' }}
+                                PaperProps={{
+                                    sx: {
+                                        bgcolor: '#4A6F85',
+                                        color: 'white',
+                                    }
+                                }}
+                            >
+                                <MenuItem onClick={handleFilterClose}>Τύπος</MenuItem>
+                                <MenuItem onClick={handleFilterClose}>Ημερομηνία</MenuItem>
+                                <MenuItem onClick={handleFilterClose}>Τοποθεσία</MenuItem>
+                            </Menu>
+
+                            <Button
+                                variant="contained"
+                                startIcon={<SwapVertIcon />}
+                                onClick={handleSortClick}
+                                sx={{
+                                    bgcolor: '#4A6F85',
+                                    '&:hover': { bgcolor: '#3b5a6b' },
+                                    textTransform: 'none',
+                                    px: 3
+                                }}
+                            >
+                                Ταξινόμηση
+                            </Button>
+
+                            <Menu
+                                anchorEl={sortAnchorEl}
+                                open={openSort}
+                                onClose={handleSortClose}
+                                MenuListProps={{ 'aria-labelledby': 'sort-button' }}
+                                PaperProps={{
+                                    sx: {
+                                        bgcolor: '#4A6F85',
+                                        color: 'white',
+                                    }
+                                }}
+                            >
+                                <MenuItem onClick={handleSortClose}>Όνομα (αύξουσα)</MenuItem>
+                                <MenuItem onClick={handleSortClose}>Όνομα (φθίνουσα)</MenuItem>
+                                <Divider sx={{ my: 0.5 }} />
+                                <MenuItem onClick={handleSortClose}>Ημερομηνία (νεότερα)</MenuItem>
+                                <MenuItem onClick={handleSortClose}>Ημερομηνία (παλαιότερα)</MenuItem>
+                                <Divider sx={{ my: 0.5 }} />
+                                <MenuItem onClick={handleSortClose}>Κωδικός μικροτσίπ (αύξουσα)</MenuItem>
+                                <MenuItem onClick={handleSortClose}>Κωδικός μικροτσίπ (φθίνουσα)</MenuItem>
+                            </Menu>
+
+                        </Box>
+
+                        <TableContainer>
+                            <Table sx={{ minWidth: 650, borderCollapse: 'collapse' }}>
+                                <TableHead>
+                                    <TableRow>
+                                        <TableCell sx={headerCellStyle}>Όνομα</TableCell>
+                                        <TableCell sx={headerCellStyle}>Κωδικός μικροτσίπ</TableCell>
+                                        <TableCell sx={headerCellStyle}>Τύπος</TableCell>
+                                        <TableCell sx={headerCellStyle}>Ημερομηνία εξαφάνισης</TableCell>
+                                        <TableCell sx={headerCellStyle}>Τοποθεσία</TableCell>
+                                        <TableCell sx={{...headerCellStyle, border: 'none'}}></TableCell>
+                                    </TableRow>
+                                </TableHead>
+                                <TableBody>
+                                    {rows.map((row, index) => (
+                                        <TableRow key={index}>
+                                            <TableCell sx={cellStyle}>{row.name}</TableCell>
+                                            <TableCell sx={cellStyle}>{row.microchip}</TableCell>
+                                            <TableCell sx={cellStyle}>{row.type}</TableCell>
+                                            <TableCell sx={cellStyle}>{row.date}</TableCell>
+                                            <TableCell sx={cellStyle}>{row.location}</TableCell>
+                                            <TableCell sx={{ ...cellStyle }}>
+                                                <Link 
+                                                    component="button" 
+                                                    variant="body2" 
+                                                    underline="always"
+                                                    sx={{ color: 'white', fontWeight: 'bold', fontSize: '0.9rem' }}
+                                                    onClick={() => console.log('Details clicked')}
+                                                >
+                                                    Λεπτομέρειες
+                                                </Link>
+                                            </TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </TableContainer>
+
+                        <Box sx={{ textAlign: 'center', mt: 2 }}>
+                            <Link 
+                                component="button" 
+                                sx={{ color: 'white', textDecoration: 'none', fontSize: '1rem', '&:hover': { textDecoration: 'underline' } }}
+                            >
+                                Δείτε περισσότερα...
+                            </Link>
+                        </Box>
+                    </Box>
+
+                    <Box sx={{ textAlign: 'center', mt: 6 }}>
+                        <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 2 }}>
+                            Βρήκες κάποιο κατοικίδιο με κωδικό μικροτσίπ;
+                        </Typography>
+                        <Button
+                            variant="contained"
+                            color="secondary"
+                            size="large"
+                            sx={{ 
+                                color: 'white', 
+                                fontSize: '1.1rem', 
+                                px: 4, 
+                                py: 1 
+                            }}
+                            onClick={() => navigate('/register-found-pet')}
+                        >
+                            Καταχώρισέ το
+                        </Button>
+                    </Box>
+
+                </Container>
+            </div>
         </div>
     );
 }
