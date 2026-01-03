@@ -12,12 +12,18 @@ import {
   Divider,
   Paper,
   Collapse,
+  Card,
+  Chip,
+  IconButton,
 } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import PrintIcon from "@mui/icons-material/Print";
 import VisibilityIcon from "@mui/icons-material/Visibility";
+import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
-import CloseIcon from "@mui/icons-material/Close";
+import PetsIcon from "@mui/icons-material/Pets";
+import MedicalInformationIcon from "@mui/icons-material/MedicalInformation";
+import CakeIcon from "@mui/icons-material/Cake";
 import Navigation from "../../components/Navigation";
 
 const dummyPets = [
@@ -29,7 +35,7 @@ const dummyPets = [
     birthDate: "2020-05-15",
     chipNumber: "900123456789012",
     gender: "Αρσενικό",
-    image: "",
+    image: "", // Κενό για να φανεί το Avatar με γράμμα
     ownershipStart: "2020-08-01",
     ownerName: "Μαρία Γεωργίου",
     ownerAfm: "123456789",
@@ -76,7 +82,7 @@ const OwnerPets = () => {
   );
 
   return (
-    <div className="page">
+    <Box>
       <Navigation
         backLabel="Επιστροφή"
         backPath="/"
@@ -86,156 +92,212 @@ const OwnerPets = () => {
           { label: "Τα κατοικίδιά σας" },
         ]}
       />
-      <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
-        <Typography
-          variant="h2"
-          gutterBottom
-          sx={{ color: "primary.main", fontWeight: "bold" }}
-        >
+
+      {/* FULL WIDTH CONTAINER */}
+      <Container maxWidth={false} sx={{ mt: 4, mb: 8, px: 4 }}>
+        {/* TITLE */}
+        <Typography variant="h2" sx={{ mb: 1 }}>
           Τα κατοικίδιά σας
         </Typography>
-
-        {/* Search Bar */}
-        <Paper
-          sx={{
-            p: "2px 4px",
-            display: "flex",
-            alignItems: "center",
-            mb: 4,
-            borderRadius: "30px",
-            border: "1px solid #ccc",
-            boxShadow: "none",
-          }}
-        >
-          <TextField
-            fullWidth
-            placeholder="Αναζήτηση κατοικιδίου με όνομα ή κωδικό microchip..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <SearchIcon color="action" />
-                </InputAdornment>
-              ),
-              disableUnderline: true,
-              sx: { ml: 1, flex: 1 },
-            }}
-            variant="standard"
-          />
-        </Paper>
-
-        <Typography variant="h6" gutterBottom sx={{ fontWeight: "bold", mb: 2 }}>
-          {filteredPets.length} Κατοικίδια
+        <Typography color="text.secondary" sx={{ mb: 3 }}>
+          Διαχειριστείτε το προφίλ και το ψηφιακό βιβλιάριο υγείας των ζώων σας.
         </Typography>
 
-        <Stack spacing={3}>
-          {filteredPets.map((pet) => (
-            <Paper
-              key={pet.id}
-              elevation={3}
-              sx={{ overflow: "hidden", border: "1px solid #e0e0e0" }}
-            >
-              {/* --- ΚΥΡΙΑ ΠΕΡΙΟΧΗ ΚΑΡΤΑΣ --- */}
-              <Box sx={{ p: 3, backgroundColor: "#f5f5f5" }}>
-                <Grid container spacing={3}>
-                  {" "}
-                  {/* Αριστερά: Εικόνα & Κουμπί */}
-                  <Grid
-                    item
-                    xs={12}
-                    md={3}
+        {/* MAIN PAPER */}
+        <Paper sx={{ p: 3, width: "100%", boxSizing: "border-box" }}>
+          {/* TOOLBAR */}
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            justifyContent="space-between"
+            alignItems="center"
+            spacing={2}
+            sx={{ mb: 4 }}
+          >
+            {/* Search */}
+            <TextField
+              placeholder="Αναζήτηση με όνομα ή Microchip..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <SearchIcon color="action" />
+                  </InputAdornment>
+                ),
+              }}
+              sx={{ minWidth: 300 }}
+            />
+
+            {/* Stats */}
+            <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+              <Typography variant="h6" color="text.secondary">
+                Σύνολο: {filteredPets.length}
+              </Typography>
+            </Box>
+          </Stack>
+
+          {/* PETS LIST */}
+          <Stack spacing={3}>
+            {filteredPets.length === 0 ? (
+              <Box
+                sx={{
+                  py: 6,
+                  textAlign: "center",
+                  bgcolor: "#fafafa",
+                  borderRadius: 2,
+                }}
+              >
+                <Typography variant="h6" color="text.secondary">
+                  Δεν βρέθηκαν κατοικίδια.
+                </Typography>
+              </Box>
+            ) : (
+              filteredPets.map((pet) => (
+                <Card
+                  key={pet.id}
+                  variant="outlined"
+                  sx={{
+                    p: 3,
+                    width: "100%",
+                    boxSizing: "border-box",
+                    borderLeft: "6px solid #1e2b5d", // Accent color
+                  }}
+                >
+                  {/* TOP SECTION: Main Info */}
+                  <Box
                     sx={{
                       display: "flex",
-                      flexDirection: "column",
-                      alignItems: "center", // Κεντράρισμα οριζόντια
-                      justifyContent: "flex-start",
-                    }}
-                  >
-                    <Typography variant="h5" sx={{ fontWeight: "bold", mb: 2 }}>
-                      {pet.name}
-                    </Typography>
-
-                    <Avatar
-                      src={pet.image}
-                      alt={pet.name}
-                      sx={{
-                        width: 140,
-                        height: 140,
-                        mb: 2,
-                        bgcolor: "white",
-                        border: "1px solid #ccc",
-                        color: "#ccc",
-                        fontSize: "3rem", // Μεγαλύτερο γράμμα αν λείπει η εικόνα
-                      }}
-                    >
-                      {!pet.image && pet.name[0]}
-                    </Avatar>
-
-                    <Button
-                      variant="contained"
-                      size="small"
-                      startIcon={<CameraAltIcon />}
-                      sx={{
-                        backgroundColor: "#1e2b5d",
-                        fontSize: "0.75rem",
-                        textTransform: "none",
-                        width: "100%",
-                        maxWidth: "200px", // Περιορισμός πλάτους για να μην απλώνει άσχημα
-                        cursor: "default",
-                      }}
-                    >
-                      {pet.image ? "Επεξεργασία" : "Προσθήκη φωτογραφίας"}
-                    </Button>
-                  </Grid>
-                  {/* Δεξιά: Στοιχεία & Actions */}
-                  <Grid
-                    item
-                    xs={12}
-                    md={9}
-                    sx={{
-                      display: "flex",
-                      flexDirection: "column",
+                      flexDirection: { xs: "column", md: "row" },
                       justifyContent: "space-between",
+                      gap: 3,
                     }}
                   >
-                    {/* Πληροφορίες */}
-                    <Grid container spacing={2}>
-                      <Grid item xs={12} sm={6}>
-                        <Stack spacing={1.5}>
-                          {" "}
-                          <Typography variant="body1">
-                            <strong>Τύπος:</strong> {pet.species}
-                          </Typography>
-                          <Typography variant="body1">
-                            <strong>Είδος:</strong> {pet.breed}
+                    {/* LEFT: Avatar & Basic Details */}
+                    <Box sx={{ display: "flex", gap: 3, alignItems: "center" }}>
+                      <Avatar
+                        src={pet.image}
+                        alt={pet.name}
+                        sx={{
+                          width: 100,
+                          height: 100,
+                          bgcolor: "#f0f0f0",
+                          border: "1px solid #ccc",
+                          color: "#888",
+                          fontSize: "2.5rem",
+                          fontWeight: "bold",
+                        }}
+                      >
+                        {!pet.image && pet.name[0]}
+                      </Avatar>
+
+                      <Box>
+                        <Typography
+                          variant="h4"
+                          fontWeight="bold"
+                          sx={{ mb: 0.5 }}
+                        >
+                          {pet.name}
+                        </Typography>
+
+                        <Stack
+                          direction="row"
+                          spacing={1}
+                          sx={{ alignItems: "center", mb: 1 }}
+                        >
+                          <Chip
+                            icon={<PetsIcon fontSize="small" />}
+                            label={pet.species}
+                            color="primary"
+                            size="small"
+                            variant="outlined"
+                          />
+                          <Typography variant="h6" color="text.secondary">
+                            {pet.breed}
                           </Typography>
                         </Stack>
-                      </Grid>
-                      <Grid item xs={12} sm={6}>
-                        <Stack spacing={1.5}>
-                          <Typography variant="body1">
-                            <strong>Κωδικός μικροτσίπ:</strong> {pet.chipNumber}
-                          </Typography>
-                          <Typography variant="body1">
-                            <strong>Ημ/νία γέννησης:</strong>{" "}
-                            {formatDate(pet.birthDate)}
-                          </Typography>
-                          <Typography variant="body1">
-                            <strong>Φύλο:</strong> {pet.gender}
-                          </Typography>
-                        </Stack>
-                      </Grid>
-                    </Grid>
 
-                    <Divider sx={{ my: 3, borderColor: "#c0c0c0" }} />
+                        {/* Edit Photo Button */}
+                        <Button
+                          startIcon={<CameraAltIcon />}
+                          sx={{
+                            textTransform: "none",
+                            color: "text.secondary",
+                            p: 0,
+                            minWidth: 0,
+                            fontSize: "0.9rem",
+                            "&:hover": {
+                              bgcolor: "transparent",
+                              textDecoration: "underline",
+                            },
+                          }}
+                          disableRipple
+                        >
+                          {pet.image
+                            ? "Αλλαγή φωτογραφίας"
+                            : "Προσθήκη φωτογραφίας"}
+                        </Button>
+                      </Box>
+                    </Box>
 
+                    {/* MIDDLE: Key Stats */}
                     <Box
                       sx={{
                         display: "flex",
-                        justifyContent: "flex-end",
+                        flexDirection: "column",
+                        justifyContent: "center",
+                        gap: 1,
+                      }}
+                    >
+                      <Box
+                        sx={{ display: "flex", alignItems: "center", gap: 1 }}
+                      >
+                        <Typography
+                          variant="body2"
+                          color="text.secondary"
+                          sx={{ width: 100 }}
+                        >
+                          Microchip:
+                        </Typography>
+                        <Typography variant="body1" fontWeight="bold">
+                          {pet.chipNumber}
+                        </Typography>
+                      </Box>
+                      <Box
+                        sx={{ display: "flex", alignItems: "center", gap: 1 }}
+                      >
+                        <Typography
+                          variant="body2"
+                          color="text.secondary"
+                          sx={{ width: 100 }}
+                        >
+                          Φύλο:
+                        </Typography>
+                        <Typography variant="body1">{pet.gender}</Typography>
+                      </Box>
+                      <Box
+                        sx={{ display: "flex", alignItems: "center", gap: 1 }}
+                      >
+                        <Typography
+                          variant="body2"
+                          color="text.secondary"
+                          sx={{ width: 100 }}
+                        >
+                          Ημ. Γέννησης:
+                        </Typography>
+                        <Typography variant="body1">
+                          {formatDate(pet.birthDate)}
+                        </Typography>
+                      </Box>
+                    </Box>
+
+                    {/* RIGHT: Actions (BIG BUTTONS) */}
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: { xs: "flex-start", md: "flex-end" },
+                        justifyContent: "center",
                         gap: 2,
-                        flexWrap: "wrap",
                       }}
                     >
                       <Button
@@ -245,163 +307,207 @@ const OwnerPets = () => {
                         color="primary"
                         startIcon={
                           expandedPetId === pet.id ? (
-                            <CloseIcon />
+                            <VisibilityOffIcon />
                           ) : (
                             <VisibilityIcon />
                           )
                         }
                         onClick={() => handleToggleBooklet(pet.id)}
-                        sx={{ px: 3 }}
+                        sx={{ px: 3, py: 1 }} // Big padding
                       >
                         {expandedPetId === pet.id
-                          ? "Απόκρυψη"
-                          : "Προβολή βιβλιαρίου υγείας"}
+                          ? "Απόκρυψη Βιβλιαρίου"
+                          : "Προβολή Βιβλιαρίου"}
                       </Button>
 
                       <Button
-                        variant="contained"
+                        variant="outlined"
                         color="secondary"
                         startIcon={<PrintIcon />}
-                        sx={{ cursor: "default", px: 3, color: "white" }}
+                        sx={{ px: 3, py: 1 }} // Big padding
                       >
-                        Εκτύπωση βιβλιαρίου υγείας
+                        Εκτύπωση
                       </Button>
                     </Box>
-                  </Grid>
-                </Grid>
-              </Box>
+                  </Box>
 
-              {/* --- ΠΤΥΣΣΟΜΕΝΗ ΠΕΡΙΟΧΗ (ΒΙΒΛΙΑΡΙΟ) --- */}
-              <Collapse
-                in={expandedPetId === pet.id}
-                timeout="auto"
-                unmountOnExit
-              >
-                <Box
-                  sx={{
-                    borderTop: "4px solid #1e2b5d",
-                    backgroundColor: "#fff",
-                    p: 3,
-                  }}
-                >
-                  <Typography
-                    variant="h5"
-                    sx={{
-                      color: "#1e2b5d",
-                      fontWeight: "bold",
-                      mb: 3,
-                      textAlign: "center",
-                    }}
+                  {/* COLLAPSIBLE: HEALTH BOOKLET */}
+                  <Collapse
+                    in={expandedPetId === pet.id}
+                    timeout="auto"
+                    unmountOnExit
                   >
-                    Ατομικό Βιβλιάριο Υγείας: {pet.name}
-                  </Typography>
-
-                  <Paper elevation={0} sx={{ p: 2, bgcolor: "#f0f0f0", mb: 3 }}>
-                    <Typography
-                      variant="h6"
-                      align="center"
-                      sx={{ fontWeight: "bold", mb: 2, fontSize: "1rem" }}
-                    >
-                      Στοιχεία Ιδιοκτήτη
-                    </Typography>
-                    <Grid
-                      container
-                      spacing={2}
-                      justifyContent="center"
-                      sx={{ textAlign: "center" }}
-                    >
-                      <Grid item xs={12} sm={4}>
-                        <Typography variant="body2">
-                          <strong>Έναρξη ιδιοκτησίας:</strong>{" "}
-                          {formatDate(pet.ownershipStart)}
-                        </Typography>
-                      </Grid>
-                      <Grid item xs={12} sm={4}>
-                        <Typography variant="body2">
-                          <strong>Ονοματεπώνυμο:</strong> {pet.ownerName}
-                        </Typography>
-                      </Grid>
-                      <Grid item xs={12} sm={4}>
-                        <Typography variant="body2">
-                          <strong>ΑΦΜ:</strong> {pet.ownerAfm}
-                        </Typography>
-                      </Grid>
-                    </Grid>
-                  </Paper>
-
-                  <Grid container sx={{ border: "1px solid #ccc" }}>
-                    <Grid
-                      item
-                      xs={12}
-                      md={6}
+                    <Box
                       sx={{
-                        p: 2,
-                        borderRight: { md: "1px solid #ccc" },
-                        borderBottom: { xs: "1px solid #ccc", md: "none" },
+                        mt: 3,
+                        pt: 3,
+                        borderTop: "1px dashed #e0e0e0",
+                        bgcolor: "#fafafa",
+                        mx: -3, // Extend to edge of card
+                        mb: -3, // Extend to bottom
+                        px: 3,
+                        pb: 3,
                       }}
                     >
-                      <Typography
-                        variant="h6"
-                        align="center"
-                        sx={{ fontWeight: "bold", mb: 2, color: "#3bb54a" }}
-                      >
-                        Εμβολιασμοί
-                      </Typography>
-
-                      <Box sx={{ textAlign: "center", p: 1 }}>
-                        <Typography
-                          variant="subtitle1"
-                          sx={{ fontWeight: "bold" }}
-                        >
-                          {pet.vaccineName}
-                        </Typography>
-                        <Typography variant="body2">
-                          Ημ/νία: {formatDate(pet.lastVaccination)}
-                        </Typography>
-                        <Typography
-                          variant="body2"
-                          color="error"
-                          sx={{ mt: 0.5 }}
-                        >
-                          Επόμενος εμβολιασμός: {formatDate(pet.nextVaccination)}
-                        </Typography>
-                      </Box>
-                    </Grid>
-
-                    <Grid item xs={12} md={6} sx={{ p: 2 }}>
-                      <Typography
-                        variant="h6"
-                        align="center"
-                        sx={{ fontWeight: "bold", mb: 2, color: "#3bb54a" }}
-                      >
-                        Χειρουργεία / Άλλες Επεμβάσεις
-                      </Typography>
-                      <Typography
-                        variant="body1"
-                        align="center"
+                      <Box
                         sx={{
-                          mt: 2,
-                          fontStyle: "italic",
-                          color: "text.secondary",
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 1,
+                          mb: 3,
                         }}
                       >
-                        Κανένα καταγεγραμμένο συμβάν.
-                      </Typography>
-                    </Grid>
-                  </Grid>
-                </Box>
-              </Collapse>
-            </Paper>
-          ))}
+                        <MedicalInformationIcon color="primary" />
+                        <Typography
+                          variant="h5"
+                          fontWeight="bold"
+                          color="#1e2b5d"
+                        >
+                          Ατομικό Βιβλιάριο Υγείας
+                        </Typography>
+                      </Box>
 
-          {filteredPets.length === 0 && (
-            <Typography variant="body1" sx={{ mt: 2, fontStyle: "italic" }}>
-              Δεν βρέθηκαν κατοικίδια με αυτά τα κριτήρια.
-            </Typography>
-          )}
-        </Stack>
+                      {/* Owner Info Section */}
+                      <Paper
+                        elevation={0}
+                        sx={{
+                          p: 2,
+                          bgcolor: "#e3f2fd",
+                          mb: 3,
+                          border: "1px solid #bbdefb",
+                        }}
+                      >
+                        <Grid container spacing={2}>
+                          <Grid item xs={12} sm={4}>
+                            <Typography
+                              variant="caption"
+                              color="text.secondary"
+                              display="block"
+                            >
+                              Ιδιοκτήτης
+                            </Typography>
+                            <Typography variant="body1" fontWeight="bold">
+                              {pet.ownerName}
+                            </Typography>
+                          </Grid>
+                          <Grid item xs={12} sm={4}>
+                            <Typography
+                              variant="caption"
+                              color="text.secondary"
+                              display="block"
+                            >
+                              ΑΦΜ
+                            </Typography>
+                            <Typography variant="body1" fontWeight="bold">
+                              {pet.ownerAfm}
+                            </Typography>
+                          </Grid>
+                          <Grid item xs={12} sm={4}>
+                            <Typography
+                              variant="caption"
+                              color="text.secondary"
+                              display="block"
+                            >
+                              Έναρξη Ιδιοκτησίας
+                            </Typography>
+                            <Typography variant="body1" fontWeight="bold">
+                              {formatDate(pet.ownershipStart)}
+                            </Typography>
+                          </Grid>
+                        </Grid>
+                      </Paper>
+
+                      <Grid container spacing={4}>
+                        {/* Left: Vaccinations */}
+                        <Grid item xs={12} md={6}>
+                          <Typography
+                            variant="h6"
+                            fontWeight="bold"
+                            gutterBottom
+                            sx={{
+                              borderBottom: "2px solid #3bb54a",
+                              display: "inline-block",
+                              mb: 2,
+                            }}
+                          >
+                            Εμβολιασμοί
+                          </Typography>
+                          <Paper variant="outlined" sx={{ p: 2 }}>
+                            <Stack spacing={1}>
+                              <Box
+                                sx={{
+                                  display: "flex",
+                                  justifyContent: "space-between",
+                                }}
+                              >
+                                <Typography fontWeight="bold">
+                                  {pet.vaccineName}
+                                </Typography>
+                                <Typography color="text.secondary">
+                                  {formatDate(pet.lastVaccination)}
+                                </Typography>
+                              </Box>
+                              <Divider />
+                              <Box
+                                sx={{
+                                  display: "flex",
+                                  justifyContent: "space-between",
+                                  color: "#d32f2f",
+                                }}
+                              >
+                                <Typography variant="body2" fontWeight="bold">
+                                  Επόμενος:
+                                </Typography>
+                                <Typography variant="body2" fontWeight="bold">
+                                  {formatDate(pet.nextVaccination)}
+                                </Typography>
+                              </Box>
+                            </Stack>
+                          </Paper>
+                        </Grid>
+
+                        {/* Right: Medical History */}
+                        <Grid item xs={12} md={6}>
+                          <Typography
+                            variant="h6"
+                            fontWeight="bold"
+                            gutterBottom
+                            sx={{
+                              borderBottom: "2px solid #1976d2",
+                              display: "inline-block",
+                              mb: 2,
+                            }}
+                          >
+                            Ιατρικό Ιστορικό
+                          </Typography>
+                          <Paper
+                            variant="outlined"
+                            sx={{
+                              p: 3,
+                              textAlign: "center",
+                              bgcolor: "#f5f5f5",
+                            }}
+                          >
+                            <Typography
+                              variant="body2"
+                              color="text.secondary"
+                              fontStyle="italic"
+                            >
+                              Δεν υπάρχουν καταγεγραμμένα χειρουργεία ή σοβαρά
+                              περιστατικά.
+                            </Typography>
+                          </Paper>
+                        </Grid>
+                      </Grid>
+                    </Box>
+                  </Collapse>
+                </Card>
+              ))
+            )}
+          </Stack>
+        </Paper>
       </Container>
-    </div>
+    </Box>
   );
 };
 
