@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import {
   Container,
-  Grid,
   Typography,
   Box,
   Button,
@@ -12,20 +11,24 @@ import {
   DialogContent,
   DialogContentText,
   DialogActions,
-  Divider,
+  Card,
+  Chip,
+  IconButton,
+  Snackbar,
+  Alert,
 } from "@mui/material";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs from "dayjs";
 import "dayjs/locale/el";
 
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import CancelIcon from "@mui/icons-material/Cancel";
-import EventIcon from "@mui/icons-material/Event";
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import PetsIcon from "@mui/icons-material/Pets";
 
 import Navigation from "../../components/Navigation";
-import AppointmentCard from "../../components/common/AppointmentCard";
 
 dayjs.locale("el");
 
@@ -71,11 +74,8 @@ const VetAppointments = () => {
   const [appointments, setAppointments] = useState(initialAppointments);
   const [openCancelDialog, setOpenCancelDialog] = useState(false);
   const [selectedAppId, setSelectedAppId] = useState(null);
-
-  const breadcrumbs = [
-    { label: "Αρχική", path: "/vet" },
-    { label: "Ραντεβού", path: null },
-  ];
+  const [snackbarOpen, setSnackbarOpen] = useState(false);
+  const [snackbarMessage, setSnackbarMessage] = useState("");
 
   const dailyAppointments = appointments.filter((app) =>
     app.dateObj.isSame(selectedDate, "day")
@@ -87,6 +87,8 @@ const VetAppointments = () => {
     setAppointments((prev) =>
       prev.map((app) => (app.id === id ? { ...app, status: "confirmed" } : app))
     );
+    setSnackbarMessage("Το ραντεβού επιβεβαιώθηκε.");
+    setSnackbarOpen(true);
   };
 
   const handleCancelClick = (id) => {
@@ -102,167 +104,261 @@ const VetAppointments = () => {
     );
     setOpenCancelDialog(false);
     setSelectedAppId(null);
+    setSnackbarMessage("Το ραντεβού ακυρώθηκε.");
+    setSnackbarOpen(true);
   };
-
-  /* ================= RENDER ================= */
 
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="el">
-      <Navigation
-        backLabel="Επιστροφή"
-        backPath="/vet"
-        crumbs={breadcrumbs}
-      />
-      <Container maxWidth="lg" sx={{ mt: 4, mb: 8 }}>
+      <Box>
+        <Navigation
+          backLabel="Επιστροφή"
+          backPath="/vet"
+          crumbs={[
+            { label: "Αρχική", path: "/" },
+            { label: "Κτηνίατρος", path: "/vet" },
+            { label: "Προγραμματισμένα Ραντεβού" },
+          ]}
+        />
 
-        <Box sx={{ mb: 3 }}>
-          <Typography variant="h4" fontWeight="bold">
+        <Container maxWidth={false} sx={{ mt: 4, mb: 8, px: 4 }}>
+          {/* TITLE */}
+          <Typography variant="h2" sx={{ mb: 1 }}>
             Προγραμματισμένα Ραντεβού
           </Typography>
-          <Typography variant="subtitle1" color="text.secondary">
-            {selectedDate.format("dddd, D MMMM YYYY")}
+          <Typography color="text.secondary" sx={{ mb: 3 }}>
+            Διαχείριση του ημερήσιου προγράμματος
           </Typography>
-        </Box>
 
-        <Grid container spacing={4} alignItems="flex-start">
-          {/* ===== LEFT: Appointments ===== */}
-          <Grid item xs={12} md={8}>
-            {dailyAppointments.length > 0 ? (
-              dailyAppointments.map((app) => (
-                <AppointmentCard
-                  key={app.id}
-                  time={app.time}
-                  status={app.status}
-                  title={app.ownerName}
-                  subtitle={
-                    <Typography variant="body1">
-                      Κατοικίδιο: <strong>{app.petName}</strong> ({app.petType})
-                    </Typography>
-                  }
-                  details={`Αιτία επίσκεψης: ${app.reason}`}
-                  actions={
-                    <>
-                      {app.status === "pending" && (
-                        <>
-                          <Button
-                            variant="contained"
-                            color="success"
-                            startIcon={<CheckCircleIcon />}
-                            onClick={() => handleAccept(app.id)}
-                          >
-                            Αποδοχή
-                          </Button>
-                          <Button
-                            variant="outlined"
-                            color="error"
-                            startIcon={<CancelIcon />}
-                            onClick={() => handleCancelClick(app.id)}
-                          >
-                            Απόρριψη
-                          </Button>
-                        </>
-                      )}
-
-                      {app.status === "confirmed" && (
-                        <Button
-                          variant="outlined"
-                          color="error"
-                          startIcon={<CancelIcon />}
-                          onClick={() => handleCancelClick(app.id)}
-                        >
-                          Ακύρωση
-                        </Button>
-                      )}
-
-                      {app.status === "cancelled" && (
-                        <Typography
-                          color="error"
-                          fontWeight="bold"
-                          sx={{ mt: 1 }}
-                        >
-                          Ακυρωμένο
-                        </Typography>
-                      )}
-                    </>
-                  }
-                />
-              ))
-            ) : (
-              <Paper
+          {/* MAIN CONTENT (Paper) */}
+          <Paper sx={{ p: 3, width: "100%", boxSizing: "border-box" }}>
+            {/* TOOLBAR */}
+            <Stack
+              direction={{ xs: "column", sm: "row" }}
+              justifyContent="space-between"
+              alignItems="center"
+              spacing={2}
+              sx={{ mb: 4, width: "100%" }}
+            >
+              {/* Left: Summary Stats */}
+              <Box
                 sx={{
-                  p: 5,
-                  textAlign: "center",
-                  bgcolor: "#f9f9f9",
-                  borderRadius: 3,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 2,
+                  width: "100%",
                 }}
               >
                 <Typography variant="h6" color="text.secondary">
-                  Δεν υπάρχουν ραντεβού για αυτή την ημερομηνία
+                  Σύνολο: {dailyAppointments.length}
                 </Typography>
-              </Paper>
-            )}
-          </Grid>
-
-          {/* ===== RIGHT: Calendar & Summary ===== */}
-          <Grid
-            item
-            xs={12}
-            md={4}
-            sx={{ position: { md: "sticky" }, top: 24 }}
-          >
-            <Paper sx={{ borderRadius: 3, mb: 3 }}>
-              <Box sx={{ p: 2 }}>
-                <Typography variant="h6" fontWeight="bold" sx={{ mb: 1 }}>
-                  Ημερολόγιο
-                </Typography>
-                <Divider sx={{ mb: 2 }} />
-                <DateCalendar
-                  value={selectedDate}
-                  onChange={(newDate) => setSelectedDate(newDate)}
-                />
+                {dailyAppointments.length > 0 && (
+                  <Box
+                    sx={{ bgcolor: "#e3f2fd", px: 2, py: 0.5, borderRadius: 2 }}
+                  >
+                    <Typography
+                      fontWeight="bold"
+                      variant="body2"
+                      color="primary"
+                    >
+                      {selectedDate.format("dddd, D MMMM")}
+                    </Typography>
+                  </Box>
+                )}
               </Box>
-            </Paper>
 
-            <Paper
-              sx={{
-                p: 3,
-                bgcolor: "#f1f8f4",
-                borderRadius: 3,
-              }}
-            >
-              <Stack direction="row" alignItems="center" spacing={1}>
-                <EventIcon color="success" />
-                <Typography variant="h6" fontWeight="bold">
-                  Σύνοψη Ημέρας
-                </Typography>
-              </Stack>
+              {/* Right: Date Picker */}
+              <DatePicker
+                label="Επιλογή Ημερομηνίας"
+                value={selectedDate}
+                onChange={(newValue) => setSelectedDate(newValue)}
+                slotProps={{
+                  textField: { size: "small", sx: { minWidth: 220 } },
+                }}
+              />
+            </Stack>
 
-              <Typography sx={{ mt: 2 }}>
-                Σύνολο ραντεβού: <strong>{dailyAppointments.length}</strong>
-              </Typography>
-            </Paper>
-          </Grid>
-        </Grid>
+            {/* LIST */}
+            <Stack spacing={3} sx={{ width: "100%" }}>
+              {dailyAppointments.length === 0 ? (
+                <Box sx={{ py: 5, textAlign: "center", width: "100%" }}>
+                  <Typography variant="h6" color="text.secondary">
+                    Κανένα ραντεβού για {selectedDate.format("DD/MM/YYYY")}
+                  </Typography>
+                  <Typography variant="body2" color="text.disabled">
+                    Επιλέξτε άλλη ημερομηνία από το ημερολόγιο.
+                  </Typography>
+                </Box>
+              ) : (
+                dailyAppointments.map((app) => (
+                  <Card
+                    key={app.id}
+                    variant="outlined"
+                    sx={{
+                      p: 3,
+                      width: "100%", // FORCE FULL WIDTH
+                      boxSizing: "border-box",
+                      display: "flex",
+                      flexDirection: { xs: "column", md: "row" },
+                      justifyContent: "space-between",
+                      alignItems: { xs: "flex-start", md: "center" },
+                      gap: 2,
+                      borderLeft:
+                        app.status === "confirmed"
+                          ? "6px solid #2e7d32"
+                          : app.status === "cancelled"
+                          ? "6px solid #d32f2f"
+                          : "6px solid #ed6c02",
+                    }}
+                  >
+                    {/* LEFT SECTION: Time & Info */}
+                    <Box sx={{ display: "flex", gap: 3, alignItems: "center" }}>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: "column",
+                          alignItems: "center",
+                          minWidth: 80,
+                          p: 1,
+                          bgcolor: "#f5f5f5",
+                          borderRadius: 2,
+                        }}
+                      >
+                        <AccessTimeIcon color="action" />
+                        <Typography variant="h5" fontWeight="bold">
+                          {app.time}
+                        </Typography>
+                      </Box>
 
-        {/* ===== Cancel Dialog ===== */}
-        <Dialog
-          open={openCancelDialog}
-          onClose={() => setOpenCancelDialog(false)}
-        >
-          <DialogTitle color="error">Ακύρωση Ραντεβού</DialogTitle>
-          <DialogContent>
-            <DialogContentText>
-              Είστε σίγουροι ότι θέλετε να ακυρώσετε το ραντεβού;
-            </DialogContentText>
-          </DialogContent>
-          <DialogActions>
-            <Button onClick={() => setOpenCancelDialog(false)}>Πίσω</Button>
-            <Button color="error" variant="contained" onClick={confirmCancel}>
-              Επιβεβαίωση
-            </Button>
-          </DialogActions>
-        </Dialog>
-      </Container>
+                      <Box>
+                        <Typography variant="h6" fontWeight="bold">
+                          {app.ownerName}
+                        </Typography>
+                        <Stack
+                          direction="row"
+                          spacing={2}
+                          sx={{ mt: 0.5, mb: 1 }}
+                        >
+                          <Box
+                            sx={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: 0.5,
+                            }}
+                          >
+                            <PetsIcon fontSize="small" color="action" />
+                            <Typography variant="body2">
+                              {app.petName} ({app.petType})
+                            </Typography>
+                          </Box>
+                        </Stack>
+                        <Typography
+                          variant="body2"
+                          color="text.secondary"
+                          sx={{ fontStyle: "italic" }}
+                        >
+                          Αιτία: {app.reason}
+                        </Typography>
+                      </Box>
+                    </Box>
+
+                    {/* RIGHT SECTION: Status & Actions */}
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: { xs: "flex-start", md: "flex-end" },
+                        gap: 2,
+                      }}
+                    >
+                      {app.status === "pending" && (
+                        <Chip label="Εκκρεμεί" color="warning" size="small" />
+                      )}
+                      {app.status === "confirmed" && (
+                        <Chip
+                          label="Επιβεβαιωμένο"
+                          color="success"
+                          size="small"
+                        />
+                      )}
+                      {app.status === "cancelled" && (
+                        <Chip label="Ακυρωμένο" color="error" size="small" />
+                      )}
+
+                      <Stack direction="row" spacing={2}>
+                        {app.status === "pending" && (
+                          <>
+                            <Button
+                              variant="contained"
+                              color="success"
+                              size="small"
+                              startIcon={<CheckCircleIcon />}
+                              onClick={() => handleAccept(app.id)}
+                            >
+                              Αποδοχή
+                            </Button>
+                            <Button
+                              variant="outlined"
+                              color="error"
+                              size="small"
+                              onClick={() => handleCancelClick(app.id)}
+                            >
+                              Απόρριψη
+                            </Button>
+                          </>
+                        )}
+
+                        {app.status === "confirmed" && (
+                          <Button
+                            variant="outlined"
+                            color="error"
+                            size="small"
+                            startIcon={<CancelIcon />}
+                            onClick={() => handleCancelClick(app.id)}
+                          >
+                            Ακύρωση
+                          </Button>
+                        )}
+                      </Stack>
+                    </Box>
+                  </Card>
+                ))
+              )}
+            </Stack>
+          </Paper>
+
+          {/* DIALOGS */}
+          <Dialog
+            open={openCancelDialog}
+            onClose={() => setOpenCancelDialog(false)}
+          >
+            <DialogTitle color="error">Ακύρωση Ραντεβού</DialogTitle>
+            <DialogContent>
+              <DialogContentText>
+                Είστε σίγουροι ότι θέλετε να ακυρώσετε αυτό το ραντεβού;
+              </DialogContentText>
+            </DialogContent>
+            <DialogActions>
+              <Button onClick={() => setOpenCancelDialog(false)}>Πίσω</Button>
+              <Button color="error" variant="contained" onClick={confirmCancel}>
+                Επιβεβαίωση
+              </Button>
+            </DialogActions>
+          </Dialog>
+
+          <Snackbar
+            open={snackbarOpen}
+            autoHideDuration={3000}
+            onClose={() => setSnackbarOpen(false)}
+            message={snackbarMessage}
+            anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+          >
+            <Alert severity="success" variant="filled">
+              {snackbarMessage}
+            </Alert>
+          </Snackbar>
+        </Container>
+      </Box>
     </LocalizationProvider>
   );
 };

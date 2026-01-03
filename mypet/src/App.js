@@ -1,7 +1,7 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
-import { ThemeProvider, CssBaseline } from "@mui/material";
+import { ThemeProvider, CssBaseline, TableRow } from "@mui/material";
 import theme from "./theme";
 
 /*SCROLL UP*/
@@ -37,6 +37,7 @@ import StepSuccess from "./pages/register/StepSuccess";
 
 /* Owner */
 import OwnerLayout from "./components/OwnerLayout";
+import OwnerReviews from "./pages/owner/OwnerReviews";
 import OwnerHome from "./pages/owner/OwnerHome";
 import OwnerHelp from "./pages/owner/OwnerHelp";
 import OwnerProfile from "./pages/owner/OwnerProfile";
@@ -104,6 +105,7 @@ function App() {
             <Route path="history" element={<OwnerHistory />} />
             <Route path="my_pets" element={<OwnerPets />} />
             <Route path="appointments" element={<OwnerAppointments />} />
+            <Route path="reviews" element={<OwnerReviews />} />
             <Route path="help" element={<OwnerHelp />} />
           </Route>
 
