@@ -189,7 +189,6 @@ const VetAvailability = () => {
 
           <Grid container spacing={4}>
             {/* LEFT COLUMN: FORM */}
-            {/* Χρησιμοποιώ md={4} αντί για lg={4} για να μένει περισσότερο χρόνο αριστερά */}
             <Grid item xs={12} md={4}>
               <Paper
                 sx={{
@@ -409,8 +408,6 @@ const VetAvailability = () => {
                               {row.dateStart} <br /> έως {row.dateEnd}
                             </TableCell>
 
-                            {/* --- ΒΕΛΤΙΩΣΗ ΕΔΩ --- */}
-                            {/* Περιορίζουμε το πλάτος και αφήνουμε το κείμενο να αναδιπλώνεται (wrap) */}
                             <TableCell
                               sx={{
                                 maxWidth: 200, // Μέγιστο πλάτος

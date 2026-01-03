@@ -13,7 +13,6 @@ import {
   DialogActions,
   Card,
   Chip,
-  IconButton,
   Snackbar,
   Alert,
 } from "@mui/material";
@@ -104,7 +103,7 @@ const VetAppointments = () => {
     );
     setOpenCancelDialog(false);
     setSelectedAppId(null);
-    setSnackbarMessage("Το ραντεβού ακυρώθηκε.");
+    setSnackbarMessage("Το ραντεβού ακυρώθηκε/απορρίφθηκε.");
     setSnackbarOpen(true);
   };
 
@@ -121,6 +120,7 @@ const VetAppointments = () => {
           ]}
         />
 
+        {/* FULL WIDTH CONTAINER */}
         <Container maxWidth={false} sx={{ mt: 4, mb: 8, px: 4 }}>
           {/* TITLE */}
           <Typography variant="h2" sx={{ mb: 1 }}>
@@ -158,7 +158,7 @@ const VetAppointments = () => {
                   >
                     <Typography
                       fontWeight="bold"
-                      variant="body2"
+                      variant="body1"
                       color="primary"
                     >
                       {selectedDate.format("dddd, D MMMM")}
@@ -172,16 +172,22 @@ const VetAppointments = () => {
                 label="Επιλογή Ημερομηνίας"
                 value={selectedDate}
                 onChange={(newValue) => setSelectedDate(newValue)}
-                slotProps={{
-                  textField: { size: "small", sx: { minWidth: 220 } },
-                }}
+                slotProps={{ textField: { sx: { minWidth: 220 } } }}
               />
             </Stack>
 
             {/* LIST */}
             <Stack spacing={3} sx={{ width: "100%" }}>
               {dailyAppointments.length === 0 ? (
-                <Box sx={{ py: 5, textAlign: "center", width: "100%" }}>
+                <Box
+                  sx={{
+                    py: 6,
+                    textAlign: "center",
+                    width: "100%",
+                    bgcolor: "#fafafa",
+                    borderRadius: 2,
+                  }}
+                >
                   <Typography variant="h6" color="text.secondary">
                     Κανένα ραντεβού για {selectedDate.format("DD/MM/YYYY")}
                   </Typography>
@@ -196,13 +202,8 @@ const VetAppointments = () => {
                     variant="outlined"
                     sx={{
                       p: 3,
-                      width: "100%", // FORCE FULL WIDTH
+                      width: "100%",
                       boxSizing: "border-box",
-                      display: "flex",
-                      flexDirection: { xs: "column", md: "row" },
-                      justifyContent: "space-between",
-                      alignItems: { xs: "flex-start", md: "center" },
-                      gap: 2,
                       borderLeft:
                         app.status === "confirmed"
                           ? "6px solid #2e7d32"
@@ -211,115 +212,146 @@ const VetAppointments = () => {
                           : "6px solid #ed6c02",
                     }}
                   >
-                    {/* LEFT SECTION: Time & Info */}
-                    <Box sx={{ display: "flex", gap: 3, alignItems: "center" }}>
+                    {/* FLEX CONTAINER */}
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: { xs: "column", md: "row" },
+                        justifyContent: "space-between",
+                        alignItems: { xs: "flex-start", md: "center" },
+                        gap: 2,
+                      }}
+                    >
+                      {/* LEFT: Time & Info */}
+                      <Box
+                        sx={{ display: "flex", gap: 3, alignItems: "center" }}
+                      >
+                        {/* Time Box - BIGGER & BOLDER */}
+                        <Box
+                          sx={{
+                            display: "flex",
+                            flexDirection: "column",
+                            alignItems: "center",
+                            minWidth: 110, // Μεγαλύτερο πλάτος
+                            p: 2, // Μεγαλύτερο padding
+                            bgcolor: "#f0f4f8",
+                            borderRadius: 2,
+                          }}
+                        >
+                          <AccessTimeIcon color="action" />
+                          <Typography
+                            variant="h5"
+                            fontWeight="900"
+                            sx={{ my: 0.5 }}
+                          >
+                            {app.time}
+                          </Typography>
+                          {/* Show Date under time if looking at full list, but here distinct date helps too */}
+                          <Typography
+                            variant="body1"
+                            fontWeight="bold"
+                            color="primary"
+                          >
+                            {app.dateObj.format("DD/MM")}
+                          </Typography>
+                        </Box>
+
+                        {/* Info Details - BIGGER TEXT */}
+                        <Box>
+                          <Typography variant="h5" fontWeight="bold">
+                            {app.ownerName}
+                          </Typography>
+
+                          <Stack
+                            direction="row"
+                            spacing={2}
+                            sx={{ mt: 1, mb: 1 }}
+                          >
+                            <Box
+                              sx={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: 0.5,
+                              }}
+                            >
+                              <PetsIcon color="action" />
+                              <Typography
+                                variant="body1"
+                                sx={{ fontSize: "1.1rem" }}
+                              >
+                                {app.petName} ({app.petType})
+                              </Typography>
+                            </Box>
+                          </Stack>
+
+                          <Typography
+                            variant="body1"
+                            color="text.secondary"
+                            sx={{ fontStyle: "italic" }}
+                          >
+                            Αιτία: {app.reason}
+                          </Typography>
+                        </Box>
+                      </Box>
+
+                      {/* RIGHT: Status & Actions */}
                       <Box
                         sx={{
                           display: "flex",
                           flexDirection: "column",
-                          alignItems: "center",
-                          minWidth: 80,
-                          p: 1,
-                          bgcolor: "#f5f5f5",
-                          borderRadius: 2,
+                          alignItems: { xs: "flex-start", md: "flex-end" },
+                          gap: 2,
                         }}
                       >
-                        <AccessTimeIcon color="action" />
-                        <Typography variant="h5" fontWeight="bold">
-                          {app.time}
-                        </Typography>
-                      </Box>
-
-                      <Box>
-                        <Typography variant="h6" fontWeight="bold">
-                          {app.ownerName}
-                        </Typography>
-                        <Stack
-                          direction="row"
-                          spacing={2}
-                          sx={{ mt: 0.5, mb: 1 }}
-                        >
-                          <Box
-                            sx={{
-                              display: "flex",
-                              alignItems: "center",
-                              gap: 0.5,
-                            }}
-                          >
-                            <PetsIcon fontSize="small" color="action" />
-                            <Typography variant="body2">
-                              {app.petName} ({app.petType})
-                            </Typography>
-                          </Box>
-                        </Stack>
-                        <Typography
-                          variant="body2"
-                          color="text.secondary"
-                          sx={{ fontStyle: "italic" }}
-                        >
-                          Αιτία: {app.reason}
-                        </Typography>
-                      </Box>
-                    </Box>
-
-                    {/* RIGHT SECTION: Status & Actions */}
-                    <Box
-                      sx={{
-                        display: "flex",
-                        flexDirection: "column",
-                        alignItems: { xs: "flex-start", md: "flex-end" },
-                        gap: 2,
-                      }}
-                    >
-                      {app.status === "pending" && (
-                        <Chip label="Εκκρεμεί" color="warning" size="small" />
-                      )}
-                      {app.status === "confirmed" && (
-                        <Chip
-                          label="Επιβεβαιωμένο"
-                          color="success"
-                          size="small"
-                        />
-                      )}
-                      {app.status === "cancelled" && (
-                        <Chip label="Ακυρωμένο" color="error" size="small" />
-                      )}
-
-                      <Stack direction="row" spacing={2}>
+                        {/* Status Chip */}
                         {app.status === "pending" && (
-                          <>
-                            <Button
-                              variant="contained"
-                              color="success"
-                              size="small"
-                              startIcon={<CheckCircleIcon />}
-                              onClick={() => handleAccept(app.id)}
-                            >
-                              Αποδοχή
-                            </Button>
+                          <Chip label="Εκκρεμεί Έγκριση" color="warning" />
+                        )}
+                        {app.status === "confirmed" && (
+                          <Chip label="Επιβεβαιωμένο" color="success" />
+                        )}
+                        {app.status === "cancelled" && (
+                          <Chip label="Ακυρωμένο" color="error" />
+                        )}
+
+                        {/* Action Buttons - BIGGER */}
+                        <Stack direction="row" spacing={2}>
+                          {app.status === "pending" && (
+                            <>
+                              <Button
+                                variant="contained"
+                                color="success"
+                                // Αφαίρεση size="small", αύξηση padding
+                                sx={{ px: 3, py: 1 }}
+                                startIcon={<CheckCircleIcon />}
+                                onClick={() => handleAccept(app.id)}
+                              >
+                                Αποδοχή
+                              </Button>
+                              <Button
+                                variant="outlined"
+                                color="error"
+                                sx={{ px: 3, py: 1 }}
+                                onClick={() => handleCancelClick(app.id)}
+                              >
+                                Απόρριψη
+                              </Button>
+                            </>
+                          )}
+
+                          {app.status === "confirmed" && (
                             <Button
                               variant="outlined"
                               color="error"
-                              size="small"
+                              startIcon={<CancelIcon />}
+                              sx={{ px: 3, py: 1 }}
                               onClick={() => handleCancelClick(app.id)}
                             >
-                              Απόρριψη
+                              Ακύρωση
                             </Button>
-                          </>
-                        )}
-
-                        {app.status === "confirmed" && (
-                          <Button
-                            variant="outlined"
-                            color="error"
-                            size="small"
-                            startIcon={<CancelIcon />}
-                            onClick={() => handleCancelClick(app.id)}
-                          >
-                            Ακύρωση
-                          </Button>
-                        )}
-                      </Stack>
+                          )}
+                        </Stack>
+                      </Box>
                     </Box>
                   </Card>
                 ))
@@ -335,12 +367,20 @@ const VetAppointments = () => {
             <DialogTitle color="error">Ακύρωση Ραντεβού</DialogTitle>
             <DialogContent>
               <DialogContentText>
-                Είστε σίγουροι ότι θέλετε να ακυρώσετε αυτό το ραντεβού;
+                Είστε σίγουροι ότι θέλετε να ακυρώσετε/απορρίψετε αυτό το
+                ραντεβού;
               </DialogContentText>
             </DialogContent>
-            <DialogActions>
-              <Button onClick={() => setOpenCancelDialog(false)}>Πίσω</Button>
-              <Button color="error" variant="contained" onClick={confirmCancel}>
+            <DialogActions sx={{ p: 2 }}>
+              <Button onClick={() => setOpenCancelDialog(false)} sx={{ px: 2 }}>
+                Πίσω
+              </Button>
+              <Button
+                color="error"
+                variant="contained"
+                onClick={confirmCancel}
+                sx={{ px: 2 }}
+              >
                 Επιβεβαίωση
               </Button>
             </DialogActions>
