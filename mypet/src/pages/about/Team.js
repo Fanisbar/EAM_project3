@@ -28,19 +28,16 @@ export default function Team() {
   ];
 
   return (
-    <Box sx={{ backgroundColor: "background.default", minHeight: "100vh" }}>
+    <Box sx={{ backgroundColor: "background.default", paddingTop: "76px" }}>
       <Header />
-      <Container maxWidth="lg" sx={{ pt: "70px", pb: 8 }}>
-        <Navigation
-          backLabel="Επιστροφή"
-          backPath="/"
-          crumbs={[{ label: "Αρχική", path: "/" }, { label: "Η ομάδα μας" }]}
-        />
+      <Navigation
+        backLabel="Επιστροφή"
+        backPath="/"
+        crumbs={[{ label: "Αρχική", path: "/" }, { label: "Η ομάδα μας" }]}
+      />
+      <Container maxWidth="lg" sx={{ pb: 8 }}>
         <Box sx={{ textAlign: "center", mb: 6 }}>
-          <Typography
-            variant="h3"
-            sx={{ color: "primary.main", fontWeight: 800, mb: 1 }}
-          >
+          <Typography variant="h2" sx={{ mb: 3, fontSize: "35px"}}>
             Η ομάδα μας
           </Typography>
           <Typography variant="h6" color="text.secondary">

@@ -5,23 +5,20 @@ import { Box, Typography, Container, Paper } from "@mui/material";
 
 export default function Mission() {
   return (
-    <Box sx={{ backgroundColor: "background.default", minHeight: "100vh" }}>
+    <Box sx={{ backgroundColor: "background.default", paddingTop: "76px" }}>
       <Header />
-      <Container maxWidth="md" sx={{ pt: "120px", pb: 8 }}>
-        <Navigation
-          backLabel="Επιστροφή"
-          backPath="/"
-          crumbs={[
-            { label: "Αρχική", path: "/" },
-            { label: "Αποστολή & Όραμα" },
-          ]}
-        />
+      <Navigation
+        backLabel="Επιστροφή"
+        backPath="/"
+        crumbs={[
+          { label: "Αρχική", path: "/" },
+          { label: "Αποστολή & Όραμα" },
+        ]}
+      />
+      <Container maxWidth="md" sx={{ pb: 8 }}>
 
         <Box sx={{ textAlign: "center", mt: 4, mb: 5 }}>
-          <Typography
-            variant="h3"
-            sx={{ color: "primary.main", fontWeight: 800 }}
-          >
+          <Typography variant="h2" sx={{ mb: 3, fontSize: "35px"}}>
             Αποστολή & Όραμα
           </Typography>
         </Box>

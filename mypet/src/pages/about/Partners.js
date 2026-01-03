@@ -20,19 +20,16 @@ export default function Partners() {
   ];
 
   return (
-    <Box sx={{ backgroundColor: "background.default", minHeight: "100vh" }}>
+    <Box sx={{ backgroundColor: "background.default", paddingTop: "76px" }}>
       <Header />
-      <Container maxWidth="md" sx={{ pt: "70px", pb: 8 }}>
-        <Navigation
-          backLabel="Επιστροφή"
-          backPath="/"
-          crumbs={[{ label: "Αρχική", path: "/" }, { label: "Συνεργασίες" }]}
-        />
+      <Navigation
+        backLabel="Επιστροφή"
+        backPath="/"
+        crumbs={[{ label: "Αρχική", path: "/" }, { label: "Συνεργασίες" }]}
+      />
+      <Container maxWidth="md" sx={{ pb: 8 }}>
         <Box sx={{ textAlign: "center", mb: 5 }}>
-          <Typography
-            variant="h3"
-            sx={{ color: "primary.main", fontWeight: 800, mb: 1 }}
-          >
+          <Typography variant="h2" sx={{ mb: 3, fontSize: "35px"}}>
             Συνεργασίες
           </Typography>
         </Box>

@@ -5,21 +5,16 @@ import { Box, Typography, Container, Paper } from "@mui/material";
 
 export default function WhoWeAre() {
   return (
-    <Box sx={{ backgroundColor: "background.default", minHeight: "100vh" }}>
+    <Box sx={{ backgroundColor: "background.default", paddingTop: "76px" }}>
       <Header />
-      <Container maxWidth="md" sx={{ pt: "70px", pb: 8 }}>
-        {/* Το Navigation είναι έξω από το Paper για να μην επηρεάζεται από το στυλ του */}
-        <Navigation
-          backLabel="Επιστροφή"
-          backPath="/"
-          crumbs={[{ label: "Αρχική", path: "/" }, { label: "Ποιοι Είμαστε" }]}
-        />
-
+      <Navigation
+        backLabel="Επιστροφή"
+        backPath="/"
+        crumbs={[{ label: "Αρχική", path: "/" }, { label: "Ποιοι Είμαστε" }]}
+      />
+      <Container maxWidth="md" sx={{ pb: 8 }}>
         <Box sx={{ textAlign: "center", mt: 4, mb: 5 }}>
-          <Typography
-            variant="h3"
-            sx={{ color: "primary.main", fontWeight: 800, mb: 1 }}
-          >
+          <Typography variant="h2" sx={{ mb: 3, fontSize: "35px"}}>
             Ποιοι Είμαστε
           </Typography>
           <Typography variant="h6" color="text.secondary">
