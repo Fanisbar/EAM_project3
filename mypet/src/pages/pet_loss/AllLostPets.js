@@ -61,6 +61,8 @@ function AllLostPets() {
     const [filterAnchorEl, setFilterAnchorEl] = useState(null);
     const [sortAnchorEl, setSortAnchorEl] = useState(null);
 
+    const [tableData, setTableData] = useState(rows);
+
     const openFilter = Boolean(filterAnchorEl);
     const openSort = Boolean(sortAnchorEl);
 
@@ -77,6 +79,34 @@ function AllLostPets() {
     };
     const handleSortClose = () => {
         setSortAnchorEl(null);
+    };
+
+    const parseDate = (dateStr) => {
+        const [day, month, year] = dateStr.split('/');
+        return new Date(`${year}-${month}-${day}`).getTime();
+    };
+
+    const handleSortOption = (option) => {
+        const sortedData = [...tableData].sort((a, b) => {
+            switch (option) {
+                case 'nameAsc':
+                    return a.name.localeCompare(b.name);
+                case 'nameDesc':
+                    return b.name.localeCompare(a.name);
+                case 'dateNewest':
+                    return parseDate(b.date) - parseDate(a.date);
+                case 'dateOldest':
+                    return parseDate(a.date) - parseDate(b.date);
+                case 'microchipAsc':
+                    return a.microchip.localeCompare(b.microchip);
+                case 'microchipDesc':
+                    return b.microchip.localeCompare(a.microchip);
+                default:
+                    return 0;
+            }
+        });
+        setTableData(sortedData); // table update
+        handleSortClose();        // menu close
     };
 
     return (
@@ -192,14 +222,14 @@ function AllLostPets() {
                                     }
                                 }}
                             >
-                                <MenuItem onClick={handleSortClose}>Όνομα (αύξουσα)</MenuItem>
-                                <MenuItem onClick={handleSortClose}>Όνομα (φθίνουσα)</MenuItem>
+                                <MenuItem onClick={() => handleSortOption('nameAsc')}>Όνομα (αύξουσα)</MenuItem>
+                                <MenuItem onClick={() => handleSortOption('nameDesc')}>Όνομα (φθίνουσα)</MenuItem>
                                 <Divider sx={{ my: 0.5 }} />
-                                <MenuItem onClick={handleSortClose}>Ημερομηνία (νεότερα)</MenuItem>
-                                <MenuItem onClick={handleSortClose}>Ημερομηνία (παλαιότερα)</MenuItem>
+                                <MenuItem onClick={() => handleSortOption('dateNewest')}>Ημερομηνία (νεότερα)</MenuItem>
+                                <MenuItem onClick={() => handleSortOption('dateOldest')}>Ημερομηνία (παλαιότερα)</MenuItem>
                                 <Divider sx={{ my: 0.5 }} />
-                                <MenuItem onClick={handleSortClose}>Κωδικός μικροτσίπ (αύξουσα)</MenuItem>
-                                <MenuItem onClick={handleSortClose}>Κωδικός μικροτσίπ (φθίνουσα)</MenuItem>
+                                <MenuItem onClick={() => handleSortOption('microchipAsc')}>Κωδικός μικροτσίπ (αύξουσα)</MenuItem>
+                                <MenuItem onClick={() => handleSortOption('microchipDesc')}>Κωδικός μικροτσίπ (φθίνουσα)</MenuItem>
                             </Menu>
 
                         </Box>
@@ -217,7 +247,7 @@ function AllLostPets() {
                                     </TableRow>
                                 </TableHead>
                                 <TableBody>
-                                    {rows.map((row, index) => (
+                                    {tableData.map((row, index) => (
                                         <TableRow key={index}>
                                             <TableCell sx={cellStyle}>{row.name}</TableCell>
                                             <TableCell sx={cellStyle}>{row.microchip}</TableCell>
