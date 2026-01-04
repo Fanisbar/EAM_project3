@@ -124,7 +124,7 @@ function Home() {
                 </Button>
 
                 <Button 
-                    onClick={() => navigate("/found_pet")}
+                    onClick={() => navigate("/report_found")}
                     sx={{
                         bgcolor: theme.palette.secondary.main,
                         color: '#ffffff',
