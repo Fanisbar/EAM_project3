@@ -79,7 +79,7 @@ function LostPet() {
                         color: '#000'
                     }}
                 >
-                    Βρήκες αυτό το κατοικίδιο;
+                    Βρήκατε αυτό το κατοικίδιο;
                 </Typography>
 
                 {/* Report Button */}

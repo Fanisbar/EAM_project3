@@ -21,7 +21,12 @@ const theme = createTheme({
     text: {
       primary: '#000000ff', // Οι τίτλοι και τα βασικά κείμενα θα είναι μαύρα
       secondary: '#666666', // Δευτερεύοντα κείμενα γκρι
+      third: '#d3d3d3ff'
     },
+    other_buttons: {
+      main: '#4A6F85',
+      secondary: '#3b5a6b'
+    }
   },
 
   // 2. ΤΥΠΟΓΡΑΦΙΑ (Για να έχουν όλοι οι τίτλοι το ίδιο style)

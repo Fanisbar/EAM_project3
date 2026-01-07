@@ -80,7 +80,7 @@ function Home() {
       sx={{
         minHeight: "100vh",
         width: "100%",
-        bgcolor: "#f4f6f8",
+        bgcolor: theme.palette.background.paper,
         pt: "120px",
         px: isMobile ? "20px" : isTablet ? "40px" : "80px",
         pb: "120px",
@@ -217,15 +217,9 @@ function Home() {
           navigate={navigate}
           accentColor={theme.palette.primary.main}
           items={[
-            { text: "Δημιουργία Επαγγελματικού Προφίλ", path: "/register" },
-            {
-              text: "Καταγραφή Ασθενών (Microchip)",
-              path: "/vet/register-pet",
-            },
-            { text: "Διαχείριση Ραντεβού Online", path: "/vet/appointments" },
-            { text: "Ιστορικό Ιατρικών Πράξεων", path: "/vet/medical-records" },
-            { text: "Δήλωση Διαθεσιμότητας", path: "/vet/availability" },
-            { text: "Διαχείριση Συμβάντων", path: "/vet/reports" },
+            { text: 'Καταχώριση νέου κατοικιδίου', path: '/vet/register-pet' },
+            { text: 'Διαχείριση ραντεβού', path: '/vet/appointments' },
+            { text: 'Καταγραφή ιατρικών πράξεων', path: '/vet/procedures' }
           ]}
         />
 
@@ -235,20 +229,16 @@ function Home() {
           navigate={navigate}
           accentColor="#FF9800"
           items={[
-            { text: "Ψηφιακό Βιβλιάριο Υγείας", path: "/owner/my_pets" },
-            { text: "Online Κλείσιμο Ραντεβού", path: "/owner/appointments" },
-            { text: "Ιστορικό Επισκέψεων", path: "/owner/history" },
-            { text: "Δήλωση Απώλειας Κατοικιδίου", path: "/owner/reports/new" },
-            { text: "Αναζήτηση Κτηνιάτρου", path: "/owner/find_vets" },
-            { text: "Αξιολόγηση Υπηρεσιών", path: "/owner/reviews" },
+            { text: 'Πρόσβαση στο βιβλιάριο υγείας', path: '/owner/my_pets' },
+            { text: 'Δήλωση απώλειας/εύρεσης', path: '/owner/reports/new' },
+            { text: 'Αναζήτηση & αξιολόγηση κτηνιάτρου', path: '/owner/vets' }
           ]}
         />
       </Box>
 
       <Box sx={{ mt: "60px", textAlign: "center", width: "100%" }}>
         <Typography sx={{ fontSize: "18px", color: "#555", fontWeight: 500 }}>
-          ...όλα τα εργαλεία για τη φροντίδα των ζώων, συγκεντρωμένα σε μία
-          πλατφόρμα.
+          ...και άλλες διαθέσιμες υπηρεσίες για τη διαχείριση και την φροντίδα κατοικιδίων
         </Typography>
       </Box>
 
@@ -268,7 +258,7 @@ function Home() {
               color: "#333",
             }}
           >
-            Απολεσθέντα Κατοικίδια <span style={{ color: "red" }}>• Live</span>
+            Χαμένα Κατοικίδια
           </Typography>
 
           <Button
@@ -308,14 +298,14 @@ function Home() {
                 maxWidth: "280px",
                 flex: "0 0 auto",
                 borderRadius: "20px",
-                boxShadow: "0 10px 30px rgba(0,0,0,0.08)",
+                boxShadow: "12px 12px 10px rgba(0,0,0,0.1)",
                 cursor: "pointer",
                 transition: "transform 0.3s ease, box-shadow 0.3s ease",
                 position: "relative",
                 overflow: "visible",
                 "&:hover": {
-                  transform: "translateY(-8px)",
-                  boxShadow: "0 15px 35px rgba(0,0,0,0.15)",
+                  transform: "translateY(-16px)",
+                  boxShadow: "10px 10px 10px rgba(0,0,0,0.15)",
                 },
               }}
             >
@@ -445,14 +435,29 @@ function Home() {
           >
             <Box
               sx={{
-                p: 2,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                width: 80,
+                height: 80,
                 borderRadius: "50%",
-                bgcolor: "rgba(59, 181, 74, 0.1)",
+                bgcolor: theme.palette.other_buttons.main,
+                color: "white",
+                cursor: "pointer",
+                flex: "0 0 auto",
+                boxShadow: 3,
+                transition: "transform 0.3s ease, box-shadow 0.3s ease",
+                "&:hover": {
+                  transform: "scale(1.05)",
+                  boxShadow: 6,
+                  bgcolor: theme.palette.other_buttons.secondary,
+                },
               }}
             >
               <ArrowForwardIcon />
             </Box>
-            <Typography sx={{ fontWeight: 600 }}>Δείτε όλα</Typography>
+            <Typography sx={{ fontWeight: 600 }}>Προβολή όλων</Typography>
           </Box>
         </Box>
 

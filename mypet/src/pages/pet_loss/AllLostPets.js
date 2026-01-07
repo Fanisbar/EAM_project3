@@ -7,12 +7,6 @@ import {
   Typography,
   TextField,
   Button,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
   InputAdornment,
   Link,
   Menu, 
@@ -24,53 +18,47 @@ import {
   DialogActions,
   FormControl,
   InputLabel,
-  Select
+  Select,
+  Card,
+  CardMedia,
+  CardContent,
+  Paper,
+  Stack,
+  Chip,
+  Grid
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import SearchIcon from '@mui/icons-material/Search';
 import FilterListIcon from '@mui/icons-material/FilterList';
 import SwapVertIcon from '@mui/icons-material/SwapVert';
+import theme from '../../theme.js';
 
 const rows = [
-    { name: 'Ρεξ', microchip: '111520220900', type: 'Σκύλος', date: '11/11/2024', location: 'Ζωγράφου, Αθήνα' },
-    { name: 'Μπιάνκα', microchip: '111520220901', type: 'Γάτα', date: '03/06/2024', location: 'Αγ. Σοφία, Πάτρα' },
-    { name: 'Μαξ', microchip: '111520220902', type: 'Σκύλος', date: '26/03/2025', location: 'Εξαπλάτανος, Πέλλα' },
-    { name: 'Μόκα', microchip: '111520220903', type: 'Κουνέλι', date: '30/10/2025', location: 'Δαύλεια, Λιβαδειά' },
-    { name: 'Λούνα', microchip: '111520220904', type: 'Γάτα', date: '14/02/2021', location: 'Κέντρο, Θεσσαλονίκη' },
-    { name: 'Άρης', microchip: '111520220905', type: 'Σκύλος', date: '12/01/2024', location: 'Ηράκλειο, Κρήτη' },
-    { name: 'Λίλα', microchip: '111520220906', type: 'Χελώνα', date: '22/01/2023', location: 'Καρδίτσα' },
-    { name: 'Μάρκος', microchip: '111520220907', type: 'Φίδι', date: '29/08/2022', location: 'Καλαμαριά, Θεσσαλονίκη' },
-    { name: 'Μήτσος', microchip: '111520220908', type: 'Ιγκουάνα', date: '14/10/2023', location: 'Κηφισιά, Αθήνα' },
-    { name: 'Ντόλυ', microchip: '111520220909', type: 'Άλογο', date: '26/02/2020', location: 'Άγρια Δύση' },
-    { name: 'Μπρούνο', microchip: '111520220910', type: 'Σκύλος', date: '19/09/2024', location: 'Αρεόπολη, Λακωνία' },
-    { name: 'Ρία', microchip: '111520220911', type: 'Κουνάβι', date: '11/03/2020', location: 'Ιλίσια, Αθήνα' },
-    { name: 'Φοίβος', microchip: '111520220912', type: 'Σκύλος', date: '05/01/2025', location: 'Περιστέρι, Αθήνα' },
-    { name: 'Μιλού', microchip: '111520220913', type: 'Γάτα', date: '18/12/2024', location: 'Βόλος, Μαγνησία' },
-    { name: 'Ρόκυ', microchip: '111520220914', type: 'Σκύλος', date: '22/11/2025', location: 'Γλυφάδα, Αθήνα' },
-    { name: 'Πέπε', microchip: '111520220915', type: 'Παπαγάλος', date: '10/09/2024', location: 'Νέα Σμύρνη, Αθήνα' },
-    { name: 'Σίμπα', microchip: '111520220916', type: 'Γάτα', date: '14/03/2023', location: 'Χανιά, Κρήτη' },
-    { name: 'Ήρα', microchip: '111520220917', type: 'Σκύλος', date: '02/07/2024', location: 'Λάρισα' },
-    { name: 'Θανάσης', microchip: '111520220918', type: 'Χάμστερ', date: '28/05/2025', location: 'Ξάνθη' },
-    { name: 'Κανέλα', microchip: '111520220919', type: 'Γάτα', date: '09/02/2022', location: 'Ναύπλιο' },
-    { name: 'Δίας', microchip: '111520220920', type: 'Σκύλος', date: '17/08/2024', location: 'Καλαμάτα, Μεσσηνία' },
-    { name: 'Τίγρης', microchip: '111520220921', type: 'Γάτα', date: '30/01/2025', location: 'Ιωάννινα' },
-    { name: 'Μπουμπού', microchip: '111520220922', type: 'Σκύλος', date: '12/04/2023', location: 'Χαλάνδρι, Αθήνα' },
-    { name: 'Ζιζή', microchip: '111520220923', type: 'Σκαντζόχοιρος', date: '19/10/2024', location: 'Πήλιο' },
+    { image: 'https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=150&q=80', name: 'Ρεξ', microchip: '111520220900', type: 'Σκύλος', gender: 'Αρσενικό', breed: 'Golden Retriever', color: 'Ξανθό', date: '11/11/2024', location: 'Ζωγράφου, Αθήνα' },
+    { image: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=150&q=80', name: 'Μπιάνκα', microchip: '111520220901', type: 'Γάτα', gender: 'Θηλυκό', breed: 'Ευρωπαϊκή', color: 'Άσπρο', date: '03/06/2024', location: 'Αγ. Σοφία, Πάτρα' },
+    { image: 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=150&q=80', name: 'Μαξ', microchip: '111520220902', type: 'Σκύλος', gender: 'Αρσενικό', breed: 'Labrador', color: 'Μαύρο', date: '26/03/2025', location: 'Εξαπλάτανος, Πέλλα' },
+    { image: 'https://images.unsplash.com/photo-1585110396065-883013c988be?auto=format&fit=crop&w=150&q=80', name: 'Μόκα', microchip: '111520220903', type: 'Κουνέλι', gender: 'Θηλυκό', breed: 'Νάνος', color: 'Καφέ', date: '30/10/2025', location: 'Δαύλεια, Λιβαδειά' },
+    { image: 'https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=150&q=80', name: 'Λούνα', microchip: '111520220904', type: 'Γάτα', gender: 'Θηλυκό', breed: 'Σιάμ', color: 'Γκρι', date: '14/02/2021', location: 'Κέντρο, Θεσσαλονίκη' },
+    { image: 'https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=150&q=80', name: 'Άρης', microchip: '111520220905', type: 'Σκύλος', gender: 'Αρσενικό', breed: 'Μπόξερ', color: 'Καφέ', date: '12/01/2024', location: 'Ηράκλειο, Κρήτη' },
+    { image: 'https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?auto=format&fit=crop&w=150&q=80', name: 'Λίλα', microchip: '111520220906', type: 'Χελώνα', gender: 'Θηλυκό', breed: 'Ξηράς', color: 'Πράσινο', date: '22/01/2023', location: 'Καρδίτσα' },
+    { image: 'https://images.unsplash.com/photo-1596727147705-54a9d0820948?auto=format&fit=crop&w=150&q=80', name: 'Μάρκος', microchip: '111520220907', type: 'Φίδι', gender: 'Αρσενικό', breed: 'Πύθωνας', color: 'Κίτρινο', date: '29/08/2022', location: 'Καλαμαριά, Θεσσαλονίκη' },
+    { image: 'https://images.unsplash.com/photo-1555542220-42289c8a983b?auto=format&fit=crop&w=150&q=80', name: 'Μήτσος', microchip: '111520220908', type: 'Ιγκουάνα', gender: 'Αρσενικό', breed: 'Πράσινο', color: 'Πράσινο', date: '14/10/2023', location: 'Κηφισιά, Αθήνα' },
+    { image: 'https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=150&q=80', name: 'Ντόλυ', microchip: '111520220909', type: 'Άλογο', gender: 'Θηλυκό', breed: 'Αραβικό', color: 'Καφέ', date: '26/02/2020', location: 'Άγρια Δύση' },
+    { image: 'https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?auto=format&fit=crop&w=150&q=80', name: 'Μπρούνο', microchip: '111520220910', type: 'Σκύλος', gender: 'Αρσενικό', breed: 'Pug', color: 'Μπεζ', date: '19/09/2024', location: 'Αρεόπολη, Λακωνία' },
+    { image: 'https://images.unsplash.com/photo-1520427651030-97598687707e?auto=format&fit=crop&w=150&q=80', name: 'Ρία', microchip: '111520220911', type: 'Κουνάβι', gender: 'Θηλυκό', breed: '-', color: 'Γκρι', date: '11/03/2020', location: 'Ιλίσια, Αθήνα' },
+    { image: 'https://images.unsplash.com/photo-1598133894008-61f7fdb8cc3a?auto=format&fit=crop&w=150&q=80', name: 'Φοίβος', microchip: '111520220912', type: 'Σκύλος', gender: 'Αρσενικό', breed: 'Husky', color: 'Ασπρόμαυρο', date: '05/01/2025', location: 'Περιστέρι, Αθήνα' },
+    { image: 'https://images.unsplash.com/photo-1519052537078-e6302a4968ef?auto=format&fit=crop&w=150&q=80', name: 'Μιλού', microchip: '111520220913', type: 'Γάτα', gender: 'Θηλυκό', breed: 'Περσίας', color: 'Άσπρο', date: '18/12/2024', location: 'Βόλος, Μαγνησία' },
+    { image: 'https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=150&q=80', name: 'Ρόκυ', microchip: '111520220914', type: 'Σκύλος', gender: 'Αρσενικό', breed: 'Pitbull', color: 'Καφέ', date: '22/11/2025', location: 'Γλυφάδα, Αθήνα' },
+    { image: 'https://images.unsplash.com/photo-1552728089-57bdde30ebd1?auto=format&fit=crop&w=150&q=80', name: 'Πέπε', microchip: '111520220915', type: 'Παπαγάλος', gender: 'Άγνωστο', breed: 'Macaw', color: 'Πολύχρωμο', date: '10/09/2024', location: 'Νέα Σμύρνη, Αθήνα' },
+    { image: 'https://images.unsplash.com/photo-1495360019602-e001922271aa?auto=format&fit=crop&w=150&q=80', name: 'Σίμπα', microchip: '111520220916', type: 'Γάτα', gender: 'Αρσενικό', breed: 'Ginger', color: 'Πορτοκαλί', date: '14/03/2023', location: 'Χανιά, Κρήτη' },
+    { image: 'https://images.unsplash.com/photo-1507146426996-ef05306b995a?auto=format&fit=crop&w=150&q=80', name: 'Ήρα', microchip: '111520220917', type: 'Σκύλος', gender: 'Θηλυκό', breed: 'Doberman', color: 'Μαύρο', date: '02/07/2024', location: 'Λάρισα' },
+    { image: 'https://images.unsplash.com/photo-1425082661705-1834bfd09dca?auto=format&fit=crop&w=150&q=80', name: 'Θανάσης', microchip: '111520220918', type: 'Χάμστερ', gender: 'Αρσενικό', breed: '-', color: 'Καφέ', date: '28/05/2025', location: 'Ξάνθη' },
+    { image: 'https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?auto=format&fit=crop&w=150&q=80', name: 'Κανέλα', microchip: '111520220919', type: 'Γάτα', gender: 'Θηλυκό', breed: 'Tabby', color: 'Καφέ', date: '09/02/2022', location: 'Ναύπλιο' },
+    { image: 'https://images.unsplash.com/photo-1561037404-61cd46aa615b?auto=format&fit=crop&w=150&q=80', name: 'Δίας', microchip: '111520220920', type: 'Σκύλος', gender: 'Αρσενικό', breed: 'Rottweiler', color: 'Μαύρο', date: '17/08/2024', location: 'Καλαμάτα, Μεσσηνία' },
+    { image: 'https://images.unsplash.com/photo-1513245543132-31f507417b26?auto=format&fit=crop&w=150&q=80', name: 'Τίγρης', microchip: '111520220921', type: 'Γάτα', gender: 'Αρσενικό', breed: 'Bengal', color: 'Παρδαλό', date: '30/01/2025', location: 'Ιωάννινα' },
+    { image: 'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=150&q=80', name: 'Μπουμπού', microchip: '111520220922', type: 'Σκύλος', gender: 'Θηλυκό', breed: 'Terrier', color: 'Άσπρο', date: '12/04/2023', location: 'Χαλάνδρι, Αθήνα' },
+    { image: 'https://images.unsplash.com/photo-1505628346881-b72b27e84530?auto=format&fit=crop&w=150&q=80', name: 'Ζιζή', microchip: '111520220923', type: 'Σκαντζόχοιρος', gender: 'Θηλυκό', breed: '-', color: 'Καφέ', date: '19/10/2024', location: 'Πήλιο' },
 ];
-
-const cellStyle = {
-    color: 'primary.contrastText',
-    border: '1px solid #ffffff',
-    textAlign: 'center',
-    padding: '8px',
-    fontSize: '0.95rem'
-};
-
-const headerCellStyle = {
-    ...cellStyle,
-    fontWeight: 'bold',
-    fontSize: '1.1rem',
-};
 
 function AllLostPets() {
     const navigate = useNavigate();
@@ -95,6 +83,7 @@ function AllLostPets() {
         const [day, month, year] = dateStr.split('/');
         return new Date(`${year}-${month}-${day}`).getTime();
     };
+    
     const parseInputDate = (dateStr) => {
         return new Date(dateStr).getTime();
     };
@@ -113,6 +102,61 @@ function AllLostPets() {
         handleFilterClose();
         setTempLocation('');
         setFilterDialog({ open: true, type: 'location_input' });
+    };
+
+    const activeFilters = {};
+    if (tempType) activeFilters['type'] = tempType;
+    if (tempLocation) activeFilters['location'] = tempLocation;
+    if (dateRange.from || dateRange.to) activeFilters['date'] = `${dateRange.from || '...'} - ${dateRange.to || '...'}`;
+
+    // Μετάφραση κλειδιών σε Ελληνικά
+    const getKeyLabel = (key) => {
+        const labels = { type: 'Τύπος', location: 'Τοποθεσία', date: 'Ημερομηνία' };
+        return labels[key] || key;
+    };
+
+    const handleResetFilters = () => {
+        handleFilterClose();
+        setTableData(rows);
+        setSearchQuery("");
+        // reset variables
+        setTempType('');
+        setTempLocation('');
+        setDateRange({ from: '', to: '' });
+    };
+
+    // function for "clear all"
+    const clearAllFilters = () => {
+        handleResetFilters();
+    };
+
+    const clearFilter = (key) => {
+        let newType = tempType;
+        let newLocation = tempLocation;
+        let newDate = dateRange;
+
+        if (key === 'type') { setTempType(''); newType = ''; }
+        if (key === 'location') { setTempLocation(''); newLocation = ''; }
+        if (key === 'date') { setDateRange({ from: '', to: '' }); newDate = { from: '', to: '' }; }
+
+        let filtered = rows;
+
+        if (newType) {
+            filtered = filtered.filter(row => row.type === newType);
+        }
+        if (newLocation) {
+            filtered = filtered.filter(row => row.location.toLowerCase().includes(newLocation.toLowerCase()));
+        }
+        if (newDate.from || newDate.to) {
+             const fromTime = newDate.from ? parseInputDate(newDate.from) : -Infinity;
+             const toTime = newDate.to ? parseInputDate(newDate.to) : Infinity;
+             filtered = filtered.filter(row => {
+                const rowTime = parseRowDate(row.date);
+                return rowTime >= fromTime && rowTime <= toTime;
+            });
+        }
+        
+        setTableData(filtered);
     };
 
     // filter apply
@@ -143,24 +187,12 @@ function AllLostPets() {
     const openFilter = Boolean(filterAnchorEl);
     const openSort = Boolean(sortAnchorEl);
 
-    // open/close handlers
-    const handleFilterClick = (event) => {
-        setFilterAnchorEl(event.currentTarget);
-    };
     const handleFilterClose = () => {
         setFilterAnchorEl(null);
     };
 
-    const handleSortClick = (event) => {
-        setSortAnchorEl(event.currentTarget);
-    };
     const handleSortClose = () => {
         setSortAnchorEl(null);
-    };
-
-    const parseDate = (dateStr) => {
-        const [day, month, year] = dateStr.split('/');
-        return new Date(`${year}-${month}-${day}`).getTime();
     };
 
     const handleSortOption = (option) => {
@@ -171,9 +203,9 @@ function AllLostPets() {
                 case 'nameDesc':
                     return b.name.localeCompare(a.name);
                 case 'dateNewest':
-                    return parseDate(b.date) - parseDate(a.date);
+                    return parseRowDate(b.date) - parseRowDate(a.date);
                 case 'dateOldest':
-                    return parseDate(a.date) - parseDate(b.date);
+                    return parseRowDate(a.date) - parseRowDate(b.date);
                 case 'microchipAsc':
                     return a.microchip.localeCompare(b.microchip);
                 case 'microchipDesc':
@@ -190,19 +222,12 @@ function AllLostPets() {
         const query = event.target.value.toLowerCase();
         setSearchQuery(query);
 
-        // filtering the initial table's rows
         const filtered = rows.filter((row) => 
             row.name.toLowerCase().includes(query) || 
             row.microchip.includes(query)
         );
 
         setTableData(filtered);
-    };
-
-    const handleResetFilters = () => {
-        handleFilterClose();
-        setTableData(rows);
-        setSearchQuery("");
     };
 
     return (
@@ -212,9 +237,9 @@ function AllLostPets() {
                 <Navigation
                     backLabel="Επιστροφή στην Αρχική"
                     backPath="/"
-                    crumbs={[{ label: "Αρχική", path: "/" }, { label: "Απολεσθέντα κατοικίδια" }]}
+                    crumbs={[{ label: "Αρχική", path: "/" }, { label: "Χαμένα κατοικίδια" }]}
                 />
-                <Container maxWidth="lg" sx={{ mb: 8 }}>
+                <Container maxWidth={false} sx={{ maxWidth: '90%', mx: 'auto', mb: 8 }}>
                     <Typography
                         variant="h1"
                         sx={{
@@ -226,161 +251,217 @@ function AllLostPets() {
                             color: 'black'
                         }}
                     >
-                        Απολεσθέντα κατοικίδια
+                        Χαμένα κατοικίδια
                     </Typography>
-
-                    <Box sx={{ 
-                        bgcolor: 'primary.main', 
-                        borderRadius: 2, 
-                        p: 2, 
-                        boxShadow: 3 
-                    }}>
-
-                        <Box sx={{ display: 'flex', gap: 2, mb: 2, flexWrap: 'wrap' }}>
-                            <TextField
-                                placeholder="Αναζήτηση... (όνομα ή κωδικό μικροτσίπ)"
-                                variant="outlined"
-                                size="small"
-                                fullWidth
-                                value={searchQuery}
-                                onChange={handleSearch}
-                                sx={{
-                                    flex: 2,
-                                    '& .MuiOutlinedInput-root': {
-                                        color: 'white',
-                                        '& fieldset': { borderColor: 'white' },
-                                        '&:hover fieldset': { borderColor: 'white' },
-                                        '&.Mui-focused fieldset': { borderColor: 'white' },
-                                    },
-                                    '& .MuiSvgIcon-root': { color: 'white' }
-                                }}
-                                InputProps={{
-                                    endAdornment: (
-                                        <InputAdornment position="end">
-                                            <SearchIcon />
-                                        </InputAdornment>
-                                    ),
-                                }}
-                            />
-
-                            <Button
-                                variant="contained"
-                                startIcon={<FilterListIcon />}
-                                onClick={handleFilterClick}
-                                sx={{
-                                    bgcolor: '#4A6F85',
-                                    '&:hover': { bgcolor: '#3b5a6b' },
-                                    textTransform: 'none',
-                                    px: 3
-                                }}
-                            >
-                                Φίλτρα
-                            </Button>
-
-                            <Menu
-                                anchorEl={filterAnchorEl}
-                                open={openFilter}
-                                onClose={handleFilterClose}
-                                MenuListProps={{ 'aria-labelledby': 'filter-button' }}
-                                PaperProps={{
-                                    sx: { bgcolor: '#4A6F85', color: 'white' }
-                                }}
-                            >
-                                <MenuItem onClick={handleOpenTypeFilter}>Τύπος</MenuItem>
-                                <MenuItem onClick={handleOpenDateFilter}>Ημερομηνία</MenuItem>
-                                <MenuItem onClick={handleLocationFilter}>Τοποθεσία</MenuItem>
+                    
+                    <Paper 
+                        elevation={3} 
+                        sx={{ 
+                            p: 3, 
+                            mb: 4, 
+                            borderRadius: 3, 
+                            bgcolor: 'white',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: 2
+                        }}
+                    >
+                        <Stack
+                            direction={{ xs: 'column', md: 'row' }}
+                            spacing={2} 
+                            alignItems="center"
+                            width="100%"
+                        >
+                            <Box sx={{ flexGrow: 1, width: { xs: '100%', md: 'auto' } }}>
+                                <TextField
+                                    fullWidth
+                                    placeholder="Αναζήτηση... (όνομα ή κωδικό μικροτσίπ)"
+                                    variant="outlined"
+                                    size="small"
+                                    value={searchQuery}
+                                    onChange={handleSearch}
+                                    InputProps={{
+                                        startAdornment: (
+                                            <InputAdornment position="start">
+                                                <SearchIcon color="action" />
+                                            </InputAdornment>
+                                        ),
+                                    }}
+                                    sx={{ bgcolor: '#f9f9f9', borderRadius: 1 }}
+                                />
+                            </Box>
+                            <Box sx={{ 
+                                display: 'flex',
+                                gap: 2,
+                                width: { xs: '100%', md: 'auto' },
+                                justifyContent: { xs: 'flex-start', md: 'flex-end' },
+                                flexShrink: 0
+                            }}>
+                                <Button
+                                    startIcon={<FilterListIcon />}
+                                    variant="outlined"
+                                    onClick={(e) => setFilterAnchorEl(e.currentTarget)}
+                                    sx={{ height: 42, borderColor: '#ddd', color: 'white', bgcolor: theme.palette.other_buttons.main }}
+                                >
+                                    Φίλτρα
+                                </Button>
                                 
-                                <Divider sx={{ my: 0.5, bgcolor: 'rgba(255,255,255,0.3)' }} />
-                                
-                                <MenuItem onClick={() => { setTableData(rows); handleFilterClose(); }} sx={{ fontWeight: 'bold', color: '#ffcccb' }}>
-                                    Καθαρισμός Φίλτρων
-                                </MenuItem>
-                            </Menu>
+                                <Button
+                                    startIcon={<SwapVertIcon />}
+                                    variant="outlined"
+                                    onClick={(e) => setSortAnchorEl(e.currentTarget)}
+                                    sx={{ height: 42, borderColor: '#ddd', color: 'white', bgcolor: theme.palette.other_buttons.main }}
+                                >
+                                    Ταξινόμηση
+                                </Button>
+                            </Box>
+                        </Stack>
+                        {Object.keys(activeFilters).length > 0 && (
+                            <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mt: 1 }}>
+                                {Object.entries(activeFilters).map(([key, value]) => (
+                                    <Chip
+                                        key={key}
+                                        label={`${getKeyLabel(key)}: ${value}`}
+                                        onDelete={() => clearFilter(key)}
+                                        color="primary"
+                                        variant="outlined"
+                                    />
+                                ))}
+                                <Button size="small" onClick={clearAllFilters} sx={{ color: 'text.secondary' }}>
+                                    Καθαρισμός όλων
+                                </Button>
+                            </Box>
+                        )}
 
-                            <Button
-                                variant="contained"
-                                startIcon={<SwapVertIcon />}
-                                onClick={handleSortClick}
-                                sx={{
+                        <Menu
+                            anchorEl={filterAnchorEl}
+                            open={openFilter}
+                            onClose={handleFilterClose}
+                            MenuListProps={{ 'aria-labelledby': 'filter-button' }}
+                            PaperProps={{
+                                sx: { bgcolor: '#4A6F85', color: 'white' }
+                            }}
+                        >
+                            <MenuItem onClick={handleOpenTypeFilter}>Τύπος</MenuItem>
+                            <MenuItem onClick={handleOpenDateFilter}>Ημερομηνία εξαφάνισης</MenuItem>
+                            <MenuItem onClick={handleLocationFilter}>Τοποθεσία εξαφάνισης</MenuItem>
+                        </Menu>
+
+                        <Menu
+                            anchorEl={sortAnchorEl}
+                            open={openSort}
+                            onClose={handleSortClose}
+                            MenuListProps={{ 'aria-labelledby': 'sort-button' }}
+                            PaperProps={{
+                                sx: {
                                     bgcolor: '#4A6F85',
-                                    '&:hover': { bgcolor: '#3b5a6b' },
-                                    textTransform: 'none',
-                                    px: 3
-                                }}
-                            >
-                                Ταξινόμηση
-                            </Button>
+                                    color: 'white',
+                                }
+                            }}
+                        >
+                            <MenuItem onClick={() => handleSortOption('nameAsc')}>Όνομα (αύξουσα)</MenuItem>
+                            <MenuItem onClick={() => handleSortOption('nameDesc')}>Όνομα (φθίνουσα)</MenuItem>
+                            <Divider sx={{ my: 0.5 }} />
+                            <MenuItem onClick={() => handleSortOption('dateNewest')}>Ημερομηνία εξαφάνισης (νεότερα)</MenuItem>
+                            <MenuItem onClick={() => handleSortOption('dateOldest')}>Ημερομηνία εξαφάνισης (παλαιότερα)</MenuItem>
+                            <Divider sx={{ my: 0.5 }} />
+                            <MenuItem onClick={() => handleSortOption('microchipAsc')}>Κωδικός μικροτσίπ (αύξουσα)</MenuItem>
+                            <MenuItem onClick={() => handleSortOption('microchipDesc')}>Κωδικός μικροτσίπ (φθίνουσα)</MenuItem>
+                        </Menu>
+                    </Paper>
 
-                            <Menu
-                                anchorEl={sortAnchorEl}
-                                open={openSort}
-                                onClose={handleSortClose}
-                                MenuListProps={{ 'aria-labelledby': 'sort-button' }}
-                                PaperProps={{
-                                    sx: {
-                                        bgcolor: '#4A6F85',
-                                        color: 'white',
+
+                    {/* --- ΛΙΣΤΑ ΑΠΟΤΕΛΕΣΜΑΤΩΝ ΜΕ ΚΑΡΤΕΣ --- */}
+                    <Stack spacing={3}>
+                        {tableData.map((row, index) => (
+                            <Card 
+                                key={index} 
+                                sx={{ 
+                                    display: 'flex', 
+                                    flexDirection: { xs: 'column', sm: 'row' },
+                                    bgcolor: theme.palette.primary.main,
+                                    borderRadius: 3,
+                                    overflow: 'hidden',
+                                    boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
+                                    transition: 'transform 0.2s',
+                                    '&:hover': {
+                                        transform: 'translateY(-4px)',
+                                        boxShadow: '0 8px 24px rgba(0,0,0,0.12)'
                                     }
                                 }}
                             >
-                                <MenuItem onClick={() => handleSortOption('nameAsc')}>Όνομα (αύξουσα)</MenuItem>
-                                <MenuItem onClick={() => handleSortOption('nameDesc')}>Όνομα (φθίνουσα)</MenuItem>
-                                <Divider sx={{ my: 0.5 }} />
-                                <MenuItem onClick={() => handleSortOption('dateNewest')}>Ημερομηνία (νεότερα)</MenuItem>
-                                <MenuItem onClick={() => handleSortOption('dateOldest')}>Ημερομηνία (παλαιότερα)</MenuItem>
-                                <Divider sx={{ my: 0.5 }} />
-                                <MenuItem onClick={() => handleSortOption('microchipAsc')}>Κωδικός μικροτσίπ (αύξουσα)</MenuItem>
-                                <MenuItem onClick={() => handleSortOption('microchipDesc')}>Κωδικός μικροτσίπ (φθίνουσα)</MenuItem>
-                            </Menu>
+                                {/* photo */}
+                                <CardMedia
+                                    component="img"
+                                    sx={{ 
+                                        width: { xs: '100%', sm: 200 },
+                                        height: { xs: '100%', sm: 200 },
+                                        objectFit: 'cover'
+                                    }}
+                                    image={row.image}
+                                    alt={row.name}
+                                />
 
-                        </Box>
+                                {/* details */}
+                                <CardContent sx={{ flex: 1, p: 3 }}>
+                                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 2 }}>
+                                        <Box>
+                                            <Typography variant="h2" component="div" fontWeight="bold" color='white' >
+                                                {row.name}
+                                            </Typography>
+                                            <Typography variant="body2" color='#d3d3d3ff' sx={{ display: 'flex', alignItems: 'center', gap: 0.5, mt: 0.5 }}>
+                                                {row.location}
+                                            </Typography>
+                                        </Box>
+                                        <Chip label={row.type} size="small" sx={{ bgcolor: '#aadafcff', color: theme.palette.primary.main, fontWeight: 'bold' }} />
+                                    </Box>
 
-                        <TableContainer>
-                            <Table sx={{ minWidth: 650, borderCollapse: 'collapse' }}>
-                                <TableHead>
-                                    <TableRow>
-                                        <TableCell sx={headerCellStyle}>Όνομα</TableCell>
-                                        <TableCell sx={headerCellStyle}>Κωδικός μικροτσίπ</TableCell>
-                                        <TableCell sx={headerCellStyle}>Τύπος</TableCell>
-                                        <TableCell sx={headerCellStyle}>Ημερομηνία εξαφάνισης</TableCell>
-                                        <TableCell sx={headerCellStyle}>Τοποθεσία</TableCell>
-                                        <TableCell sx={{...headerCellStyle, border: 'none'}}></TableCell>
-                                    </TableRow>
-                                </TableHead>
-                                <TableBody>
-                                    {tableData.map((row, index) => (
-                                        <TableRow key={index}>
-                                            <TableCell sx={cellStyle}>{row.name}</TableCell>
-                                            <TableCell sx={cellStyle}>{row.microchip}</TableCell>
-                                            <TableCell sx={cellStyle}>{row.type}</TableCell>
-                                            <TableCell sx={cellStyle}>{row.date}</TableCell>
-                                            <TableCell sx={cellStyle}>{row.location}</TableCell>
-                                            <TableCell sx={{ ...cellStyle }}>
-                                                <Link 
-                                                    component="button" 
-                                                    variant="body2" 
-                                                    underline="always"
-                                                    sx={{ color: 'white', fontWeight: 'bold', fontSize: '0.9rem' }}
-                                                    onClick={() => console.log('Details clicked')}
-                                                >
-                                                    Λεπτομέρειες
-                                                </Link>
-                                            </TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </TableContainer>
+                                    <Grid container spacing={4}>
+                                        <Grid item xs={6} sm={4}>
+                                            <Typography variant="caption" color='#d3d3d3ff'>Ράτσα</Typography>
+                                            <Typography fontSize="25px" color='white' fontWeight={500}>{row.breed}</Typography>
+                                        </Grid>
+                                        <Grid item xs={6} sm={4}>
+                                            <Typography variant="caption" color='#d3d3d3ff'>Χρώμα</Typography>
+                                            <Typography fontSize="25px" color='white' fontWeight={500}>{row.color}</Typography>
+                                        </Grid>
+                                        <Grid item xs={6} sm={4}>
+                                            <Typography variant="caption" color='#d3d3d3ff'>Φύλο</Typography>
+                                            <Typography fontSize="25px" color='white' fontWeight={500}>{row.gender}</Typography>
+                                        </Grid>
+                                        <Grid item xs={6} sm={4}>
+                                            <Typography variant="caption" color='#d3d3d3ff'>Ημερομηνία</Typography>
+                                            <Typography fontSize="25px" color='white' fontWeight={500}>{row.date}</Typography>
+                                        </Grid>
+                                        <Grid item xs={12} sm={4}>
+                                            <Typography variant="caption" color='#d3d3d3ff'>Microchip</Typography>
+                                            <Typography fontSize="25px" color='white' fontWeight={500}>{row.microchip}</Typography>
+                                        </Grid>
+                                    </Grid>
+                                </CardContent>
 
-                        <Box sx={{ textAlign: 'center', mt: 2 }}>
-                            <Link 
-                                component="button" 
-                                sx={{ color: 'white', textDecoration: 'none', fontSize: '1rem', '&:hover': { textDecoration: 'underline' } }}
-                            >
-                                Δείτε περισσότερα...
-                            </Link>
-                        </Box>
-                    </Box>
+                                {/* more details button */}
+                                <Box sx={{ 
+                                    display: 'flex', 
+                                    alignItems: 'center', 
+                                    justifyContent: 'center', 
+                                    p: 2, 
+                                    bgcolor: '#f8f9fa',
+                                    borderLeft: { sm: '1px solid #eee' },
+                                    minWidth: 150
+                                }}>
+                                    <Button 
+                                        variant="outlined" 
+                                        fullWidth={false}
+                                        onClick={() => console.log('Details for', row.name)}
+                                        sx={{ borderRadius: 20, textTransform: 'none', px: 3 }}
+                                    >
+                                        Λεπτομέρειες
+                                    </Button>
+                                </Box>
+                            </Card>
+                        ))}
+                    </Stack>
 
                     <Box sx={{ textAlign: 'center', mt: 6 }}>
                         <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 2 }}>
