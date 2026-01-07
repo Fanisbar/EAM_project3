@@ -4,27 +4,19 @@ import {
   Box,
   Typography,
   Button,
-  InputBase,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
   useTheme,
   useMediaQuery,
-  Paper, // <--- Προσθήκη Paper για το εφέ καρτέλας
+  Paper,
   Card,
   CardMedia,
   CardContent,
-  Chip, // Για το ταμπελάκι "Χάθηκε"
-  IconButton,
+  Chip,
 } from "@mui/material";
 
-// Βεβαιώσου ότι τα paths για τις εικόνες είναι σωστά
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
+
 import vetIcon from "../media/vet_icon.png";
 import ownerIcon from "../media/owner_icon.png";
 import heroImage from "../media/home_hero_image2.png";
@@ -40,8 +32,6 @@ function Home() {
   const isMobile = useMediaQuery("(max-width:768px)");
   const isSmallMobile = useMediaQuery("(max-width:480px)");
 
-  // Dummy data
-  // Dummy data με εικόνες
   const dummyPets = [
     {
       id: 1,
@@ -90,7 +80,7 @@ function Home() {
       sx={{
         minHeight: "100vh",
         width: "100%",
-        bgcolor: "#f4f6f8", // Ελαφρώς γκρι φόντο για να ξεχωρίζουν οι λευκές καρτέλες
+        bgcolor: "#f4f6f8",
         pt: "120px",
         px: isMobile ? "20px" : isTablet ? "40px" : "80px",
         pb: "120px",
@@ -108,7 +98,6 @@ function Home() {
     >
       <Header />
 
-      {/*========== Titles ==========*/}
       <Box sx={{ mt: "16px", mb: "16px", maxWidth: "600px" }}>
         <Typography
           variant="body1"
@@ -125,7 +114,7 @@ function Home() {
             lineHeight: 1.15,
           }}
         >
-          Τα πάντα για το κατοικίδιό σου
+          Τα πάντα για το κατοικίδιό σας
         </Typography>
       </Box>
 
@@ -142,7 +131,6 @@ function Home() {
         </Typography>
       </Box>
 
-      {/*================ Found Pet Card (Glassmorphism effect) ================*/}
       <Paper
         elevation={4}
         sx={{
@@ -168,7 +156,7 @@ function Home() {
             textAlign: "center",
           }}
         >
-          Βρήκες χαμένο κατοικίδιο;
+          Βρήκατε χαμένο κατοικίδιο;
         </Typography>
 
         <Button
@@ -211,25 +199,23 @@ function Home() {
         </Button>
       </Paper>
 
-      {/*================ INFO CARDS SECTION ================*/}
       <Box
         sx={{
           display: "flex",
           flexDirection: isMobileLarge ? "column" : "row",
-          justifyContent: "center", // Κεντράρισμα των καρτών
-          alignItems: "stretch", // Ίδιο ύψος καρτών
+          justifyContent: "center",
+          alignItems: "stretch",
           gap: "40px",
           width: "100%",
           mt: "100px",
           flexWrap: "wrap",
         }}
       >
-        {/* --- Left Card: Vet --- */}
         <InfoCard
           icon={vetIcon}
-          title="Είσαι Κτηνίατρος;"
+          title="Είστε Κτηνίατρος;"
           navigate={navigate}
-          accentColor={theme.palette.primary.main} // Χρώμα θέματος (Πράσινο)
+          accentColor={theme.palette.primary.main}
           items={[
             { text: "Δημιουργία Επαγγελματικού Προφίλ", path: "/register" },
             {
@@ -243,12 +229,11 @@ function Home() {
           ]}
         />
 
-        {/* --- Right Card: Owner --- */}
         <InfoCard
           icon={ownerIcon}
-          title="Είσαι Ιδιοκτήτης;"
+          title="Είστε Ιδιοκτήτης;"
           navigate={navigate}
-          accentColor="#FF9800" // Πορτοκαλί για αντίθεση (ή βάλε secondary.main)
+          accentColor="#FF9800"
           items={[
             { text: "Ψηφιακό Βιβλιάριο Υγείας", path: "/owner/my_pets" },
             { text: "Online Κλείσιμο Ραντεβού", path: "/owner/appointments" },
@@ -267,10 +252,7 @@ function Home() {
         </Typography>
       </Box>
 
-      {/*================ Lost Pets Table Section ================*/}
-      {/*================ Lost Pets Micro-Display (Carousel) ================*/}
       <Box sx={{ width: "100%", mt: "100px" }}>
-        {/* Header Section */}
         <Box
           sx={{
             display: "flex",
@@ -304,16 +286,14 @@ function Home() {
           </Button>
         </Box>
 
-        {/* Scrollable Container */}
         <Box
           sx={{
             display: "flex",
             gap: "24px",
             overflowX: "auto",
-            pb: "20px", // Padding bottom για να φαίνεται η σκιά
-            px: "4px", // Padding x για να μην κόβεται η σκιά στην αρχή
+            pb: "20px",
+            px: "4px",
             scrollBehavior: "smooth",
-            // Απόκρυψη scrollbar για πιο καθαρό look
             "&::-webkit-scrollbar": { display: "none" },
             "-ms-overflow-style": "none",
             "scrollbar-width": "none",
@@ -326,20 +306,19 @@ function Home() {
               sx={{
                 minWidth: "280px",
                 maxWidth: "280px",
-                flex: "0 0 auto", // Δεν συρρικνώνεται
+                flex: "0 0 auto",
                 borderRadius: "20px",
                 boxShadow: "0 10px 30px rgba(0,0,0,0.08)",
                 cursor: "pointer",
                 transition: "transform 0.3s ease, box-shadow 0.3s ease",
                 position: "relative",
-                overflow: "visible", // Για να φαίνονται τυχόν εφέ
+                overflow: "visible",
                 "&:hover": {
                   transform: "translateY(-8px)",
                   boxShadow: "0 15px 35px rgba(0,0,0,0.15)",
                 },
               }}
             >
-              {/* Badge "ΧΑΘΗΚΕ" */}
               <Chip
                 label="ΧΑΘΗΚΕ"
                 sx={{
@@ -354,7 +333,6 @@ function Home() {
                 }}
               />
 
-              {/* Εικόνα */}
               <Box
                 sx={{
                   position: "relative",
@@ -372,10 +350,9 @@ function Home() {
                   alt={pet.name}
                   sx={{
                     transition: "transform 0.5s ease",
-                    "&:hover": { transform: "scale(1.1)" }, // Zoom effect στην εικόνα
+                    "&:hover": { transform: "scale(1.1)" },
                   }}
                 />
-                {/* Gradient Overlay στο κάτω μέρος της εικόνας */}
                 <Box
                   sx={{
                     position: "absolute",
@@ -389,7 +366,6 @@ function Home() {
                 />
               </Box>
 
-              {/* Στοιχεία */}
               <CardContent sx={{ p: 2.5 }}>
                 <Box
                   sx={{
@@ -454,7 +430,6 @@ function Home() {
             </Card>
           ))}
 
-          {/* Κάρτα "Δείτε περισσότερα" στο τέλος του scroll */}
           <Box
             onClick={() => navigate("/all_lost_pets")}
             sx={{
@@ -481,7 +456,6 @@ function Home() {
           </Box>
         </Box>
 
-        {/* Mobile Button (αν κρύφτηκε το πάνω) */}
         {isMobile && (
           <Button
             onClick={() => navigate("/all_lost_pets")}
@@ -502,7 +476,6 @@ function Home() {
   );
 }
 
-// ============ ΝΕΟ COMPONENT ΚΑΡΤΕΛΑΣ ============
 const InfoCard = ({ icon, title, items, navigate, accentColor }) => {
   return (
     <Paper
@@ -512,9 +485,9 @@ const InfoCard = ({ icon, title, items, navigate, accentColor }) => {
         minWidth: "300px",
         maxWidth: "500px",
         borderRadius: "24px",
-        overflow: "hidden", // για να μην βγαίνει το hover έξω
+        overflow: "hidden",
         transition: "transform 0.3s ease, box-shadow 0.3s ease",
-        borderTop: `8px solid ${accentColor}`, // Χρωματιστή γραμμή πάνω
+        borderTop: `8px solid ${accentColor}`,
         "&:hover": {
           transform: "translateY(-10px)",
           boxShadow: "0 20px 40px rgba(0,0,0,0.15)",
@@ -529,7 +502,6 @@ const InfoCard = ({ icon, title, items, navigate, accentColor }) => {
           alignItems: "center",
         }}
       >
-        {/* Icon & Title */}
         <Box
           component="img"
           src={icon}
@@ -548,7 +520,6 @@ const InfoCard = ({ icon, title, items, navigate, accentColor }) => {
           {title}
         </Typography>
 
-        {/* Items List */}
         <Box
           sx={{
             width: "100%",
@@ -568,10 +539,10 @@ const InfoCard = ({ icon, title, items, navigate, accentColor }) => {
                 padding: "12px 16px",
                 borderRadius: "12px",
                 cursor: "pointer",
-                bgcolor: "#f9f9f9", // Απαλό γκρι για κάθε item
+                bgcolor: "#f9f9f9",
                 transition: "all 0.2s ease",
                 "&:hover": {
-                  bgcolor: `${accentColor}15`, // Χρώμα με διαφάνεια (hex + alpha)
+                  bgcolor: `${accentColor}15`,
                   transform: "translateX(5px)",
                 },
               }}
@@ -592,14 +563,6 @@ const InfoCard = ({ icon, title, items, navigate, accentColor }) => {
       </Box>
     </Paper>
   );
-};
-
-const tableCellStyle = {
-  borderBottom: "1px solid rgba(255,255,255,0.2)",
-  padding: "12px",
-  textAlign: "center",
-  fontSize: "15px",
-  color: "white",
 };
 
 export default Home;
