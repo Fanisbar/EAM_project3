@@ -42,6 +42,11 @@ const navigationMenu_general = [
     ],
   },
   {
+    label: "Χαμένα κατοικίδια",
+    path: "/all_lost_pets",
+    isButton: true,
+  },
+  {
     label: "Σχετικά με εμάς",
     items: [
       { text: "Ποιοι είμαστε", path: "/about/who" },
@@ -66,6 +71,11 @@ const navigationMenu_vet = [
     ],
   },
   {
+    label: "Χαμένα κατοικίδια",
+    path: "/all_lost_pets",
+    isButton: true,
+  },
+  {
     label: "Σχετικά με εμάς",
     items: [
       { text: "Ποιοι είμαστε", path: "/about/who" },
@@ -86,6 +96,11 @@ const navigationMenu_owner = [
       { text: "Ιστορικό Δηλώσεων", path: "/owner/history" },
       { text: "Αξιολογήσεις", path: "/owner/reviews" },
     ],
+  },
+  {
+    label: "Χαμένα κατοικίδια",
+    path: "/all_lost_pets",
+    isButton: true,
   },
   {
     label: "Σχετικά με εμάς",
@@ -156,6 +171,15 @@ export default function Header() {
     navigate(user.role === "vet" ? "/vet/profile" : "/owner/profile");
   };
 
+  const handleUserHome = () => {
+    if (user.role === "owner"){
+      navigate("/owner");
+    }
+    else if (user.role === "vet"){
+      navigate("/vet");
+    }
+  };
+
   const handleLogout = () => {
     localStorage.removeItem("user");
     handleCloseUserMenu();
@@ -171,46 +195,63 @@ export default function Header() {
             <img src={PetLogo} alt="MyPet Logo" className="header-logo" />
           </Link>
 
-          {navigationMenu.map((menu) => (
-            <Box key={menu.label}>
-              <Button
-                color="inherit"
-                className="header-nav-button"
-                endIcon={
-                  activeMenu === menu.label ? (
-                    <KeyboardArrowUpIcon />
-                  ) : (
-                    <KeyboardArrowDownIcon />
-                  )
-                }
-                onClick={(e) => handleOpenMenu(e, menu.label)}
-              >
-                {menu.label}
-              </Button>
+          {navigationMenu.map((menu) => {
+            // button
+            if (menu.isButton) {
+              return (
+                <Button
+                  key={menu.label}
+                  color="inherit"
+                  component={Link}
+                  to={menu.path}
+                  className="header-nav-button"
+                >
+                  {menu.label}
+                </Button>
+              );
+            }
+            // dropdown menu
+            return (
+              <Box key={menu.label}>
+                <Button
+                  color="inherit"
+                  className="header-nav-button"
+                  endIcon={
+                    activeMenu === menu.label ? (
+                      <KeyboardArrowUpIcon />
+                    ) : (
+                      <KeyboardArrowDownIcon />
+                    )
+                  }
+                  onClick={(e) => handleOpenMenu(e, menu.label)}
+                >
+                  {menu.label}
+                </Button>
 
-              <Menu
-                anchorEl={anchorEl}
-                open={activeMenu === menu.label}
-                onClose={handleCloseMenu}
-                disableScrollLock
-                slotProps={{
-                  paper: { className: "dropdown-menu-paper" },
-                }}
-              >
-                {menu.items.map((item) => (
-                  <MenuItem
-                    key={item.text}
-                    component={Link}
-                    to={item.path}
-                    onClick={handleCloseMenu}
-                    className="dropdown-item"
-                  >
-                    {item.text}
-                  </MenuItem>
-                ))}
-              </Menu>
-            </Box>
-          ))}
+                <Menu
+                  anchorEl={anchorEl}
+                  open={activeMenu === menu.label}
+                  onClose={handleCloseMenu}
+                  disableScrollLock
+                  slotProps={{
+                    paper: { className: "dropdown-menu-paper" },
+                  }}
+                >
+                  {menu.items && menu.items.map((item) => (
+                    <MenuItem
+                      key={item.text}
+                      component={Link}
+                      to={item.path}
+                      onClick={handleCloseMenu}
+                      className="dropdown-item"
+                    >
+                      {item.text}
+                    </MenuItem>
+                  ))}
+                </Menu>
+              </Box>
+            );
+          })}
 
           <Button
             color="inherit"
@@ -251,6 +292,7 @@ export default function Header() {
                   fontWeight: 750,
                   cursor:"pointer"
                 }}
+                onClick={handleUserHome}
               >
                 {displayName}
               </Typography>

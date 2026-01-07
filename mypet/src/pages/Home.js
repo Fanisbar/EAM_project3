@@ -20,6 +20,7 @@ import ownerIcon from '../media/owner_icon.png';
 import heroImage from '../media/home_hero_image2.png';
 import GreenTick from '../components/GreenTick.js';
 import HomeHeader from '../components/HomeHeader.js';
+import Header from '../components/Header.js';
 
 function Home() {
     const navigate = useNavigate();
@@ -61,7 +62,7 @@ function Home() {
             fontFamily: theme.typography.fontFamily,
         }}>
             
-            <HomeHeader />
+            <Header />
 
             {/*========== Titles ==========*/}
             <Box sx={{ mt: '16px', mb: '16px', maxWidth: '600px' }}>
