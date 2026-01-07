@@ -18,11 +18,12 @@ import {
   Checkbox,
   CircularProgress,
   Alert,
+  Snackbar,
 } from "@mui/material";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import EditIcon from "@mui/icons-material/Edit";
 import Navigation from "../../components/Navigation";
-import Header from "../../components/Header"; // Import Header
+import Header from "../../components/Header";
 
 const BookAppointment = () => {
   const location = useLocation();
@@ -30,61 +31,54 @@ const BookAppointment = () => {
   // --- 1. INITIALIZATION ---
   const initialState = location.state || {};
 
-  // Έλεγχος χρήστη & διαδρομής
   const storedUser = localStorage.getItem("user");
   const currentUser = storedUser ? JSON.parse(storedUser) : null;
   const isGuest = !currentUser;
 
-  // Αν το URL δεν ξεκινάει με /owner, είναι public
   const isPublic = !location.pathname.startsWith("/owner");
 
   const { vet, slot } = initialState.vet
     ? initialState
     : {
-        vet: { name: "Άγνωστος", address: "-", price: "-" },
+        vet: { id: "unknown", name: "Άγνωστος", address: "-", price: "-" },
         slot: { day: "-", time: "-" },
       };
 
   const [bookingSuccess, setBookingSuccess] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [loadingPets, setLoadingPets] = useState(false);
+  const [errorMsg, setErrorMsg] = useState(null);
 
   // --- 2. FORM STATE ---
-
-
-  // Στοιχεία Χρήστη (Κοινό state)
   const [contactDetails, setContactDetails] = useState({
     fullName: "",
     phone: "",
     email: "",
+    afm: "",
   });
 
-  // Mode επεξεργασίας για Owners
   const [isEditingContact, setIsEditingContact] = useState(false);
 
-  // Ζώα
+  // Pets
   const [myPets, setMyPets] = useState([]);
   const [selectedPetValue, setSelectedPetValue] = useState("other");
 
-  // Στοιχεία Νέου Ζώου
   const [newPetDetails, setNewPetDetails] = useState({
     type: "",
     gender: "",
     name: "",
   });
 
-  // Είδος Επίσκεψης
   const [visitType, setVisitType] = useState("Εξέταση");
-
-  // Errors
   const [errors, setErrors] = useState({});
 
-  // --- 3. EFFECTS ---
   useEffect(() => {
     if (!isGuest && currentUser) {
       setContactDetails({
         fullName: currentUser.firstName + " " + currentUser.lastName,
         phone: currentUser.phone || "",
         email: currentUser.email || "",
+        afm: currentUser.afm || "",
       });
 
       const fetchPets = async () => {
@@ -110,7 +104,7 @@ const BookAppointment = () => {
     }
   }, []);
 
-  // --- VALIDATION ---
+  // --- 4. VALIDATION ---
   const validateForm = () => {
     let tempErrors = {};
     let isValid = true;
@@ -125,6 +119,13 @@ const BookAppointment = () => {
     }
     if (!contactDetails.email?.trim()) {
       tempErrors.email = "Το email είναι υποχρεωτικό";
+      isValid = false;
+    }
+    if (!contactDetails.afm?.trim()) {
+      tempErrors.afm = "Το ΑΦΜ είναι υποχρεωτικό";
+      isValid = false;
+    } else if (contactDetails.afm.length < 9) {
+      tempErrors.afm = "Μη έγκυρο ΑΦΜ";
       isValid = false;
     }
 
@@ -143,24 +144,103 @@ const BookAppointment = () => {
     return isValid;
   };
 
-  const handleConfirm = () => {
-    if (validateForm()) {
-      console.log("Booking Confirmed:", {
-        user: contactDetails,
-        pet:
-          selectedPetValue === "other"
-            ? newPetDetails
-            : myPets.find((p) => p.id === selectedPetValue),
-        slot,
-        vet,
+  const getRealDate = (dayStr) => {
+    const today = new Date();
+    if (dayStr === "Σήμερα") {
+      return today.toISOString().split("T")[0];
+    } else if (dayStr === "Αύριο") {
+      const tomorrow = new Date(today);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      return tomorrow.toISOString().split("T")[0];
+    }
+    return dayStr;
+  };
+
+  // --- 5. SUBMISSION HANDLER ---
+  const handleConfirm = async () => {
+    if (!validateForm()) {
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    setIsSubmitting(true);
+    setErrorMsg(null);
+
+    try {
+      let finalPetId = selectedPetValue;
+      let finalPetDetails = null; // Χρήσιμο αν είναι guest
+
+      // Α. ΔΙΑΧΕΙΡΙΣΗ ΚΑΤΟΙΚΙΔΙΟΥ
+      if (isGuest) {
+        finalPetDetails = newPetDetails;
+        finalPetId = null;
+      } else {
+        if (selectedPetValue === "other") {
+          const newPetPayload = {
+            ownerId: currentUser.id,
+            name: newPetDetails.name,
+            type: newPetDetails.type,
+            gender: newPetDetails.gender || "unknown",
+            microchip: "",
+            image: "",
+          };
+
+          const petRes = await fetch("http://localhost:5000/pets", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(newPetPayload),
+          });
+
+          if (!petRes.ok) throw new Error("Αποτυχία δημιουργίας κατοικιδίου");
+          const createdPet = await petRes.json();
+          finalPetId = createdPet.id;
+        }
+      }
+
+      // Β. ΔΗΜΙΟΥΡΓΙΑ ΡΑΝΤΕΒΟΥ
+      const appointmentPayload = {
+        vetId: vet.id || "1",
+        ownerId: isGuest ? null : currentUser.id,
+
+        guestDetails: isGuest
+          ? {
+              fullName: contactDetails.fullName,
+              phone: contactDetails.phone,
+              email: contactDetails.email,
+              afm: contactDetails.afm,
+            }
+          : null,
+
+        petId: finalPetId,
+        guestPetDetails: finalPetDetails,
+
+        date: getRealDate(slot.day),
+        time: slot.time,
+        type: visitType,
+        status: "pending",
+        notes: "",
+        createdAt: new Date().toISOString(),
+      };
+
+      const appRes = await fetch("http://localhost:5000/appointments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(appointmentPayload),
       });
+
+      if (!appRes.ok) throw new Error("Αποτυχία κράτησης ραντεβού");
+
       setBookingSuccess(true);
       window.scrollTo(0, 0);
-    } else {
-      window.scrollTo(0, 0);
+    } catch (err) {
+      console.error(err);
+      setErrorMsg("Προέκυψε σφάλμα κατά την κράτηση. Παρακαλώ δοκιμάστε ξανά.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
+  // --- SUCCESS SCREEN ---
   if (bookingSuccess) {
     return (
       <Box sx={{ paddingTop: isPublic ? "76px" : 0 }}>
@@ -200,6 +280,7 @@ const BookAppointment = () => {
     );
   }
 
+  // --- FORM SCREEN ---
   return (
     <Box sx={{ paddingTop: isPublic ? "76px" : 0 }}>
       {isPublic && <Header />}
@@ -221,340 +302,370 @@ const BookAppointment = () => {
           {isGuest ? "Στοιχεία Κράτησης (Επισκέπτης)" : "Ολοκλήρωση Κράτησης"}
         </Typography>
 
-        <Grid container spacing={4}>
+        {errorMsg && (
+          <Alert severity="error" sx={{ mb: 3 }}>
+            {errorMsg}
+          </Alert>
+        )}
+
+        <Grid container spacing={4} alignItems="flex-start">
           <Grid item xs={12} md={8}>
-            <Paper sx={{ p: 4, borderRadius: 3 }}>
-              {/* --- 1. ΣΤΟΙΧΕΙΑ ΧΡΗΣΤΗ --- */}
-              <Box sx={{ mb: 5 }}>
-                <Typography
-                  variant="h6"
-                  fontWeight="bold"
-                  gutterBottom
-                  sx={{ display: "flex", alignItems: "center", gap: 1 }}
+            {/* --- ΚΟΥΤΙ 1: ΣΤΟΙΧΕΙΑ --- */}
+            <Paper
+              sx={{ p: 4, borderRadius: 3, border: "1px solid #e0e0e0", mb: 3 }}
+            >
+              <Typography
+                variant="h6"
+                fontWeight="bold"
+                gutterBottom
+                sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}
+              >
+                <Avatar
+                  sx={{
+                    width: 28,
+                    height: 28,
+                    fontSize: "0.9rem",
+                    bgcolor: "primary.main",
+                  }}
                 >
-                  <Avatar
-                    sx={{
-                      width: 28,
-                      height: 28,
-                      fontSize: "0.9rem",
-                      bgcolor: "primary.main",
-                    }}
-                  >
-                    1
-                  </Avatar>
-                  Στοιχεία Επικοινωνίας
-                </Typography>
+                  1
+                </Avatar>
+                Στοιχεία Επικοινωνίας & Ταυτοποίηση
+              </Typography>
 
-                {!isGuest && !isEditingContact ? (
-                  <Paper
-                    variant="outlined"
-                    sx={{
-                      p: 2,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      bgcolor: "#f9f9f9",
-                    }}
-                  >
-                    <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-                      <Avatar sx={{ bgcolor: "#1e2b5d" }}>
-                        {contactDetails.fullName.charAt(0)}
-                      </Avatar>
-                      <Box>
-                        <Typography fontWeight="bold">
-                          {contactDetails.fullName}
-                        </Typography>
-                        <Typography variant="body2" color="text.secondary">
-                          {contactDetails.email} | {contactDetails.phone}
-                        </Typography>
-                      </Box>
+              {!isGuest && !isEditingContact ? (
+                // VIEW MODE OWNER
+                <Paper
+                  variant="outlined"
+                  sx={{
+                    p: 2,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    bgcolor: "#f9f9f9",
+                  }}
+                >
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+                    <Avatar sx={{ bgcolor: "#1e2b5d" }}>
+                      {contactDetails.fullName.charAt(0)}
+                    </Avatar>
+                    <Box>
+                      <Typography fontWeight="bold">
+                        {contactDetails.fullName}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        ΑΦΜ: {contactDetails.afm || "-"} |{" "}
+                        {contactDetails.phone}
+                      </Typography>
                     </Box>
-                    <Button
-                      startIcon={<EditIcon />}
-                      size="small"
-                      onClick={() => setIsEditingContact(true)}
-                    >
-                      Επεξεργασία
-                    </Button>
-                  </Paper>
-                ) : (
-                  <Grid container spacing={2} sx={{ mt: 1 }}>
-                    <Grid item xs={12} sm={6}>
-                      <TextField
-                        fullWidth
-                        label="Ονοματεπώνυμο"
-                        required
-                        value={contactDetails.fullName}
-                        onChange={(e) =>
-                          setContactDetails({
-                            ...contactDetails,
-                            fullName: e.target.value,
-                          })
-                        }
-                        error={!!errors.fullName}
-                        helperText={errors.fullName}
-                      />
-                    </Grid>
-                    <Grid item xs={12} sm={6}>
-                      <TextField
-                        fullWidth
-                        label="Τηλέφωνο"
-                        required
-                        value={contactDetails.phone}
-                        onChange={(e) =>
-                          setContactDetails({
-                            ...contactDetails,
-                            phone: e.target.value,
-                          })
-                        }
-                        error={!!errors.phone}
-                        helperText={errors.phone}
-                      />
-                    </Grid>
-                    <Grid item xs={12}>
-                      <TextField
-                        fullWidth
-                        label="Email"
-                        type="email"
-                        required
-                        value={contactDetails.email}
-                        onChange={(e) =>
-                          setContactDetails({
-                            ...contactDetails,
-                            email: e.target.value,
-                          })
-                        }
-                        error={!!errors.email}
-                        helperText={errors.email}
-                      />
-                    </Grid>
-                    {!isGuest && (
-                      <Grid item xs={12}>
-                        <Button
-                          size="small"
-                          onClick={() => setIsEditingContact(false)}
-                        >
-                          Ακύρωση επεξεργασίας
-                        </Button>
-                      </Grid>
-                    )}
-                  </Grid>
-                )}
-              </Box>
-
-              {/* --- 2. ΕΠΙΛΟΓΗ ΚΑΤΟΙΚΙΔΙΟΥ --- */}
-              <Box sx={{ mb: 5 }}>
-                <Typography
-                  variant="h6"
-                  fontWeight="bold"
-                  gutterBottom
-                  sx={{ display: "flex", alignItems: "center", gap: 1 }}
-                >
-                  <Avatar
-                    sx={{
-                      width: 28,
-                      height: 28,
-                      fontSize: "0.9rem",
-                      bgcolor: "primary.main",
-                    }}
+                  </Box>
+                  <Button
+                    startIcon={<EditIcon />}
+                    size="small"
+                    onClick={() => setIsEditingContact(true)}
                   >
-                    2
-                  </Avatar>
-                  {isGuest ? "Στοιχεία Κατοικίδιου" : "Επιλέξτε Κατοικίδιο"}
-                </Typography>
+                    Επεξεργασία
+                  </Button>
+                </Paper>
+              ) : (
+                // EDIT MODE
+                <Grid container spacing={2} sx={{ mt: 1 }}>
+                  <Grid item xs={12} sm={6}>
+                    <TextField
+                      fullWidth
+                      label="Ονοματεπώνυμο"
+                      required
+                      value={contactDetails.fullName}
+                      onChange={(e) =>
+                        setContactDetails({
+                          ...contactDetails,
+                          fullName: e.target.value,
+                        })
+                      }
+                      error={!!errors.fullName}
+                      helperText={errors.fullName}
+                    />
+                  </Grid>
+                  <Grid item xs={12} sm={6}>
+                    <TextField
+                      fullWidth
+                      label="Τηλέφωνο"
+                      required
+                      value={contactDetails.phone}
+                      onChange={(e) =>
+                        setContactDetails({
+                          ...contactDetails,
+                          phone: e.target.value,
+                        })
+                      }
+                      error={!!errors.phone}
+                      helperText={errors.phone}
+                    />
+                  </Grid>
+                  <Grid item xs={12} sm={6}>
+                    <TextField
+                      fullWidth
+                      label="Email"
+                      type="email"
+                      required
+                      value={contactDetails.email}
+                      onChange={(e) =>
+                        setContactDetails({
+                          ...contactDetails,
+                          email: e.target.value,
+                        })
+                      }
+                      error={!!errors.email}
+                      helperText={errors.email}
+                    />
+                  </Grid>
+                  <Grid item xs={12} sm={6}>
+                    <TextField
+                      fullWidth
+                      label="ΑΦΜ (Μοναδικό Στοιχείο)"
+                      required
+                      placeholder="9 ψηφία"
+                      value={contactDetails.afm}
+                      onChange={(e) =>
+                        setContactDetails({
+                          ...contactDetails,
+                          afm: e.target.value,
+                        })
+                      }
+                      error={!!errors.afm}
+                      helperText={errors.afm}
+                    />
+                  </Grid>
+                  {!isGuest && (
+                    <Grid item xs={12}>
+                      <Button
+                        size="small"
+                        onClick={() => setIsEditingContact(false)}
+                      >
+                        Ακύρωση επεξεργασίας
+                      </Button>
+                    </Grid>
+                  )}
+                </Grid>
+              )}
+            </Paper>
 
-                {loadingPets ? (
-                  <CircularProgress size={24} />
-                ) : (
-                  <FormControl fullWidth>
-                    <RadioGroup
-                      value={selectedPetValue}
-                      onChange={(e) => setSelectedPetValue(e.target.value)}
-                    >
-                      {myPets.map((pet) => (
-                        <Paper
-                          key={pet.id}
-                          variant="outlined"
-                          sx={{
-                            mb: 2,
-                            p: 2,
-                            border:
-                              selectedPetValue === pet.id
-                                ? "2px solid #1976d2"
-                                : "1px solid #e0e0e0",
-                            bgcolor:
-                              selectedPetValue === pet.id ? "#f0f7ff" : "white",
-                            cursor: "pointer",
-                          }}
-                          onClick={() => setSelectedPetValue(pet.id)}
-                        >
-                          <FormControlLabel
-                            value={pet.id}
-                            control={<Radio />}
-                            label={
-                              <Box
-                                sx={{
-                                  display: "flex",
-                                  alignItems: "center",
-                                  gap: 2,
-                                }}
-                              >
-                                <Avatar
-                                  src={pet.image}
-                                  alt={pet.name}
-                                  variant="rounded"
-                                />
-                                <Box>
-                                  <Typography fontWeight="bold">
-                                    {pet.name}
-                                  </Typography>
-                                  <Typography
-                                    variant="body2"
-                                    color="text.secondary"
-                                  >
-                                    {pet.type} - {pet.breed || "Ημίαιμο"}
-                                  </Typography>
-                                </Box>
-                              </Box>
-                            }
-                            sx={{ width: "100%", m: 0 }}
-                          />
-                        </Paper>
-                      ))}
+            {/* --- ΚΟΥΤΙ 2: ΕΠΙΛΟΓΗ ΖΩΟΥ --- */}
+            <Paper
+              sx={{ p: 4, borderRadius: 3, border: "1px solid #e0e0e0", mb: 3 }}
+            >
+              <Typography
+                variant="h6"
+                fontWeight="bold"
+                gutterBottom
+                sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}
+              >
+                <Avatar
+                  sx={{
+                    width: 28,
+                    height: 28,
+                    fontSize: "0.9rem",
+                    bgcolor: "primary.main",
+                  }}
+                >
+                  2
+                </Avatar>
+                {isGuest ? "Στοιχεία Κατοικίδιου" : "Επιλέξτε Κατοικίδιο"}
+              </Typography>
 
+              {loadingPets ? (
+                <Box sx={{ display: "flex", justifyContent: "center", p: 2 }}>
+                  <CircularProgress />
+                </Box>
+              ) : (
+                <FormControl fullWidth>
+                  <RadioGroup
+                    value={selectedPetValue}
+                    onChange={(e) => setSelectedPetValue(e.target.value)}
+                  >
+                    {myPets.map((pet) => (
                       <Paper
+                        key={pet.id}
                         variant="outlined"
                         sx={{
+                          mb: 2,
                           p: 2,
                           border:
-                            selectedPetValue === "other"
+                            selectedPetValue === pet.id
                               ? "2px solid #1976d2"
                               : "1px solid #e0e0e0",
                           bgcolor:
-                            selectedPetValue === "other" ? "#f0f7ff" : "white",
+                            selectedPetValue === pet.id ? "#f0f7ff" : "white",
                           cursor: "pointer",
                         }}
+                        onClick={() => setSelectedPetValue(pet.id)}
                       >
                         <FormControlLabel
-                          value="other"
+                          value={pet.id}
                           control={<Radio />}
                           label={
-                            <Typography fontWeight="bold">
-                              {" "}
-                              {myPets.length > 0
-                                ? "Προσθήκη / Άλλο Ζώο"
-                                : "Συμπληρώστε τα στοιχεία του ζώου"}{" "}
-                            </Typography>
+                            <Box
+                              sx={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: 2,
+                              }}
+                            >
+                              <Avatar
+                                src={pet.image}
+                                alt={pet.name}
+                                variant="rounded"
+                              />
+                              <Box>
+                                <Typography fontWeight="bold">
+                                  {pet.name}
+                                </Typography>
+                                <Typography
+                                  variant="body2"
+                                  color="text.secondary"
+                                >
+                                  {pet.type} - {pet.breed || "Ημίαιμο"}
+                                </Typography>
+                              </Box>
+                            </Box>
                           }
                           sx={{ width: "100%", m: 0 }}
-                          onClick={() => setSelectedPetValue("other")}
                         />
-
-                        {selectedPetValue === "other" && (
-                          <Box
-                            sx={{
-                              mt: 3,
-                              p: 2,
-                              bgcolor: "white",
-                              borderRadius: 1,
-                              border: "1px solid #e0e0e0",
-                            }}
-                          >
-                            <Grid container spacing={2}>
-                              <Grid item xs={12} sm={6}>
-                                <TextField
-                                  select
-                                  label="Είδος Ζώου"
-                                  fullWidth
-                                  required
-                                  value={newPetDetails.type}
-                                  onChange={(e) =>
-                                    setNewPetDetails({
-                                      ...newPetDetails,
-                                      type: e.target.value,
-                                    })
-                                  }
-                                  error={!!errors.petType}
-                                  helperText={errors.petType}
-                                >
-                                  <MenuItem value="Σκύλος">Σκύλος</MenuItem>
-                                  <MenuItem value="Γάτα">Γάτα</MenuItem>
-                                  <MenuItem value="Άλλο">Άλλο</MenuItem>
-                                </TextField>
-                              </Grid>
-                              <Grid item xs={12} sm={6}>
-                                <TextField
-                                  label="Όνομα"
-                                  fullWidth
-                                  required
-                                  value={newPetDetails.name}
-                                  onChange={(e) =>
-                                    setNewPetDetails({
-                                      ...newPetDetails,
-                                      name: e.target.value,
-                                    })
-                                  }
-                                  error={!!errors.petName}
-                                  helperText={errors.petName}
-                                />
-                              </Grid>
-                            </Grid>
-                          </Box>
-                        )}
                       </Paper>
-                    </RadioGroup>
-                  </FormControl>
-                )}
-              </Box>
+                    ))}
 
-              {/* --- 3. ΛΕΠΤΟΜΕΡΕΙΕΣ --- */}
-              <Box>
-                <Typography
-                  variant="h6"
-                  fontWeight="bold"
-                  gutterBottom
-                  sx={{ display: "flex", alignItems: "center", gap: 1 }}
+                    <Paper
+                      variant="outlined"
+                      sx={{
+                        p: 2,
+                        border:
+                          selectedPetValue === "other"
+                            ? "2px solid #1976d2"
+                            : "1px solid #e0e0e0",
+                        bgcolor:
+                          selectedPetValue === "other" ? "#f0f7ff" : "white",
+                        cursor: "pointer",
+                      }}
+                    >
+                      <FormControlLabel
+                        value="other"
+                        control={<Radio />}
+                        label={
+                          <Typography fontWeight="bold">
+                            {" "}
+                            {myPets.length > 0
+                              ? "Προσθήκη / Άλλο Ζώο"
+                              : "Συμπληρώστε τα στοιχεία του ζώου"}{" "}
+                          </Typography>
+                        }
+                        sx={{ width: "100%", m: 0 }}
+                        onClick={() => setSelectedPetValue("other")}
+                      />
+
+                      {selectedPetValue === "other" && (
+                        <Box
+                          sx={{
+                            mt: 3,
+                            p: 2,
+                            bgcolor: "white",
+                            borderRadius: 1,
+                            border: "1px solid #e0e0e0",
+                          }}
+                        >
+                          <Grid container spacing={2} sx={{ width: "100%" }}>
+                            <Grid item xs={12} sm={6}>
+                              <TextField
+                                select
+                                label="Είδος"
+                                fullWidth
+                                required
+                                value={newPetDetails.type}
+                                onChange={(e) =>
+                                  setNewPetDetails({
+                                    ...newPetDetails,
+                                    type: e.target.value,
+                                  })
+                                }
+                                error={!!errors.petType}
+                                helperText={errors.petType}
+                                sx={{ minWidth: 150 }}
+                              >
+                                <MenuItem value="Σκύλος">Σκύλος</MenuItem>
+                                <MenuItem value="Γάτα">Γάτα</MenuItem>
+                                <MenuItem value="Άλλο">Άλλο</MenuItem>
+                              </TextField>
+                            </Grid>
+                            <Grid item xs={12} sm={6}>
+                              <TextField
+                                label="Όνομα"
+                                fullWidth
+                                required
+                                value={newPetDetails.name}
+                                onChange={(e) =>
+                                  setNewPetDetails({
+                                    ...newPetDetails,
+                                    name: e.target.value,
+                                  })
+                                }
+                                error={!!errors.petName}
+                                helperText={errors.petName}
+                              />
+                            </Grid>
+                          </Grid>
+                        </Box>
+                      )}
+                    </Paper>
+                  </RadioGroup>
+                </FormControl>
+              )}
+            </Paper>
+
+            {/* --- ΚΟΥΤΙ 3: ΛΕΠΤΟΜΕΡΕΙΕΣ --- */}
+            <Paper sx={{ p: 4, borderRadius: 3, border: "1px solid #e0e0e0" }}>
+              <Typography
+                variant="h6"
+                fontWeight="bold"
+                gutterBottom
+                sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}
+              >
+                <Avatar
+                  sx={{
+                    width: 28,
+                    height: 28,
+                    fontSize: "0.9rem",
+                    bgcolor: "primary.main",
+                  }}
                 >
-                  <Avatar
-                    sx={{
-                      width: 28,
-                      height: 28,
-                      fontSize: "0.9rem",
-                      bgcolor: "primary.main",
-                    }}
-                  >
-                    3
-                  </Avatar>
-                  Λεπτομέρειες Ραντεβού
-                </Typography>
-                <TextField
-                  select
-                  fullWidth
-                  label="Τύπος Επίσκεψης"
-                  value={visitType}
-                  onChange={(e) => setVisitType(e.target.value)}
-                  sx={{ mb: 3, mt: 1 }}
-                >
-                  <MenuItem value="Εξέταση">Εξέταση / Check-up</MenuItem>
-                  <MenuItem value="Εμβολιασμός">Εμβολιασμός</MenuItem>
-                  <MenuItem value="Ασθένεια / Έκτακτο">
-                    Ασθένεια / Έκτακτο
-                  </MenuItem>
-                  <MenuItem value="Χειρουργείο">Χειρουργείο</MenuItem>
-                </TextField>
-                <TextField
-                  fullWidth
-                  multiline
-                  rows={3}
-                  label="Σημειώσεις για τον γιατρό"
-                  placeholder="Γράψτε εδώ..."
-                  sx={{ mb: 2 }}
-                />
-              </Box>
+                  3
+                </Avatar>
+                Λεπτομέρειες Ραντεβού
+              </Typography>
+              <TextField
+                select
+                fullWidth
+                label="Τύπος Επίσκεψης"
+                value={visitType}
+                onChange={(e) => setVisitType(e.target.value)}
+                sx={{ mb: 3 }}
+              >
+                <MenuItem value="Εξέταση">Εξέταση / Check-up</MenuItem>
+                <MenuItem value="Εμβολιασμός">Εμβολιασμός</MenuItem>
+                <MenuItem value="Ασθένεια / Έκτακτο">
+                  Ασθένεια / Έκτακτο
+                </MenuItem>
+                <MenuItem value="Χειρουργείο">Χειρουργείο</MenuItem>
+              </TextField>
+              <TextField
+                fullWidth
+                multiline
+                rows={3}
+                label="Σημειώσεις για τον γιατρό"
+                placeholder="Γράψτε εδώ..."
+                sx={{ mb: 2 }}
+              />
             </Paper>
           </Grid>
 
-          {/* ΔΕΞΙΑ: ΣΥΝΟΨΗ */}
           <Grid item xs={12} md={4}>
             <Paper
               sx={{
@@ -562,8 +673,9 @@ const BookAppointment = () => {
                 bgcolor: "#1e2b5d",
                 color: "white",
                 position: "sticky",
-                top: 20,
+                top: 100,
                 borderRadius: 3,
+                boxShadow: 3,
               }}
             >
               <Typography
@@ -601,16 +713,50 @@ const BookAppointment = () => {
                 </Typography>
                 <Typography variant="h6">{slot.day}</Typography>
               </Box>
+
+              <Box sx={{ mt: 4 }}>
+                <Typography variant="caption" sx={{ opacity: 0.7 }}>
+                  ΑΙΤΙΑ
+                </Typography>
+                <Typography
+                  variant="h6"
+                  fontWeight="bold"
+                  sx={{ color: "#90caf9" }}
+                >
+                  {visitType}
+                </Typography>
+              </Box>
+
               <Divider sx={{ my: 4, borderColor: "rgba(255,255,255,0.2)" }} />
+
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  mb: 4,
+                }}
+              >
+                <Typography sx={{ fontSize: "1.1rem" }}>Κόστος από:</Typography>
+                <Typography variant="h4" fontWeight="bold">
+                  {vet.price}
+                </Typography>
+              </Box>
+
               <Button
                 fullWidth
                 variant="contained"
                 color="success"
                 size="large"
                 onClick={handleConfirm}
+                disabled={isSubmitting}
                 sx={{ fontWeight: "bold", py: 2 }}
               >
-                Επιβεβαίωση Ραντεβού
+                {isSubmitting ? (
+                  <CircularProgress size={24} color="inherit" />
+                ) : (
+                  "Επιβεβαίωση Ραντεβού"
+                )}
               </Button>
             </Paper>
           </Grid>
