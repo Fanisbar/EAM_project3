@@ -1,6 +1,57 @@
 {
   "users": [
     {
+      "id": "vet_sotiris",
+      "email": "sotiris@mypet.gr",
+      "password": "123",
+      "role": "vet",
+      "firstName": "Σωτήρης",
+      "lastName": "Χαϊδοχέρης",
+      "afm": "099887766",
+      "personalPhone": "6944556677",
+      "workPhone": "2105710000",
+      "clinicAddress": "Λεωφ. Πατησίων 128",
+      "clinicCity": "Περιστέρι",
+      "clinicZip": "12145",
+      "clinicCountry": "Ελλάδα",
+      "experienceYears": "12",
+      "specialty": "Παθολόγος - Χειρουργός"
+    },
+    {
+      "id": "vet_naya",
+      "email": "naya@mypet.gr",
+      "password": "123",
+      "role": "vet",
+      "firstName": "Νάγια",
+      "lastName": "Γαβγιανού",
+      "afm": "123456789",
+      "personalPhone": "6911223344",
+      "workPhone": "2103344556",
+      "clinicAddress": "Ερμού 55",
+      "clinicCity": "Κέντρο",
+      "clinicZip": "10563",
+      "clinicCountry": "Ελλάδα",
+      "experienceYears": "8",
+      "specialty": "Δερματολόγος"
+    },
+    {
+      "id": "vet_nikos",
+      "email": "nikos@mypet.gr",
+      "password": "123",
+      "role": "vet",
+      "firstName": "Νίκος",
+      "lastName": "Παπαδόπουλος",
+      "afm": "987654321",
+      "personalPhone": "6999887766",
+      "workPhone": "2310123456",
+      "clinicAddress": "Τσιμισκή 42",
+      "clinicCity": "Θεσσαλονίκη",
+      "clinicZip": "54623",
+      "clinicCountry": "Ελλάδα",
+      "experienceYears": "15",
+      "specialty": "Χειρουργός"
+    },
+    {
       "id": "vet1",
       "email": "vet@email.com",
       "password": "12345",
@@ -35,7 +86,7 @@
     {
       "id": "owner1",
       "email": "owner@email.com",
-      "password": "12345",
+      "password": "123",
       "role": "owner",
       "firstName": "Μαρία",
       "lastName": "Γεωργίου",
@@ -52,13 +103,27 @@
       "role": "owner",
       "firstName": "Γιάννης",
       "lastName": "Οικονόμου",
-      "phone": "6900000003",
-      "address": "Εγνατία 100",
+      "phone": "6988888888",
+      "address": "Εγνατία 10",
       "city": "Θεσσαλονίκη",
-      "zip": "54600",
-      "afm": "987654321"
+      "zip": "54630",
+      "afm": "556677889"
+    },
+    {
+      "id": "owner3",
+      "email": "eleni@email.com",
+      "password": "123",
+      "role": "owner",
+      "firstName": "Ελένη",
+      "lastName": "Δήμου",
+      "phone": "6977777777",
+      "address": "Μεταξά 20",
+      "city": "Γλυφάδα",
+      "zip": "16675",
+      "afm": "990011223"
     }
   ],
+
   "pets": [
     {
       "id": "p1",
@@ -114,7 +179,7 @@
       "birthDate": "2022-01-10",
       "color": "Καφέ",
       "weight": "1.5kg",
-      "image": "https://images.unsplash.com/photo-1585110396067-4fa9d83b53f7?auto=format&fit=crop&w=500&q=80"
+      "image": "https://images.unsplash.com/photo-1591382386627-349b692688ff"
     },
     {
       "id": "p5",
@@ -128,134 +193,62 @@
       "birthDate": "2023-06-01",
       "color": "Γκρι/Λευκό",
       "weight": "20kg",
-      "image": "https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=500&q=80"
+      "image": "https://images.unsplash.com/photo-1537151608828-ea2b11777ee8"
     }
   ],
+
   "medical_records": [
     {
-      "id": "mr1",
+      "id": "mr_1001",
       "petId": "p1",
       "vetId": "vet1",
-      "date": "2025-01-10",
+      "date": "2024-03-15",
       "type": "Εμβολιασμός",
-      "description": "Ετήσιο εμβόλιο σκύλου",
-      "notes": "Ο Ρεξ ήταν πολύ συνεργάσιμος."
+      "description": "Nobivac DHPPi",
+      "notes": "Ετήσιος εμβολιασμός. Καλή γενική κατάσταση."
     },
     {
-      "id": "mr2",
-      "petId": "p2",
-      "vetId": "vet2",
-      "date": "2024-12-05",
-      "type": "Στείρωση",
-      "description": "Επέμβαση στείρωσης",
-      "notes": "Χορηγήθηκε αντιβίωση για 5 μέρες."
-    }
-  ],
-  "appointments": [
-    {
-      "id": "app1",
-      "vetId": "vet1",
-      "ownerId": "owner1",
+      "id": "mr_1002",
       "petId": "p1",
-      "date": "2026-02-20",
-      "time": "10:00",
-      "status": "pending",
-      "reason": "Γενικός έλεγχος"
+      "vetId": "vet1",
+      "date": "2023-03-10",
+      "type": "Γενικός έλεγχος",
+      "description": "Προληπτικός έλεγχος",
+      "notes": "Χωρίς παθολογικά ευρήματα."
     },
     {
-      "id": "app2",
-      "vetId": "vet1",
-      "ownerId": "owner1",
+      "id": "mr_1003",
       "petId": "p3",
-      "date": "2026-01-15",
-      "time": "11:00",
-      "status": "confirmed",
-      "reason": "Εμβολιασμός"
+      "vetId": "vet1",
+      "date": "2024-06-12",
+      "type": "Εμβολιασμός",
+      "description": "Purevax RCP",
+      "notes": "Εμβόλιο σε καλή ανοσολογική κατάσταση."
     },
     {
-      "id": "app3",
-      "vetId": "vet2",
-      "ownerId": "owner2",
-      "petId": "p2",
-      "date": "2026-01-18",
-      "time": "17:00",
-      "status": "cancelled",
-      "reason": "Έλεγχος τραύματος"
-    }
-  ],
-  "loss_reports": [
-    {
-      "id": "lr1",
-      "ownerId": "owner1",
-      "petId": "p1",
-      "dateLost": "2026-01-05",
-      "location": "Ζωγράφου, Αθήνα",
-      "description": "Φορούσε κόκκινο περιλαίμιο. Ακούει στο όνομα Ρεξ.",
-      "status": "submitted"
+      "id": "mr_1004",
+      "petId": "p3",
+      "vetId": "vet1",
+      "date": "2023-06-05",
+      "type": "Γενικός έλεγχος",
+      "description": "Ετήσιος έλεγχος υγείας",
+      "notes": "Φυσιολογικά ζωτικά σημεία."
     },
     {
-      "id": "lr2",
-      "ownerId": "owner2",
-      "petId": "p2",
-      "dateLost": "2025-12-28",
-      "location": "Αγ. Σοφία, Θεσσαλονίκη",
-      "description": "Είναι πολύ φιλική αλλά φοβισμένη.",
-      "status": "submitted"
-    },
-    {
-      "id": "lr3",
-      "ownerId": "owner2",
-      "petId": "p5",
-      "dateLost": "2026-01-07",
-      "location": "Πάρκο Τρίτση, Αθήνα",
-      "description": "Το έσκασε από το λουρί.",
-      "status": "submitted"
-    },
-    {
-      "id": "lr4",
-      "ownerId": "owner1",
+      "id": "mr_1005",
       "petId": "p4",
-      "dateLost": "2026-01-08",
-      "location": "Σπίτι",
-      "description": "Δοκιμαστική εγγραφή",
-      "status": "draft"
+      "vetId": "vet1",
+      "date": "2024-01-20",
+      "type": "Εμβολιασμός",
+      "description": "Εμβόλιο μυξωμάτωσης",
+      "notes": "Συστάθηκε επανάληψη σε 12 μήνες."
     }
   ],
-  "found_reports": [
-    {
-      "id": "fr1",
-      "reporterName": "Κώστας (Περαστικός)",
-      "dateFound": "2026-01-06",
-      "location": "Ζωγράφου",
-      "photoUrl": "",
-      "contactInfo": "6911223344",
-      "relatedLostReportId": "lr1"
-    }
-  ],
-  "reviews": [
-    {
-      "id": "rev1",
-      "vetId": "vet1",
-      "ownerId": "owner1",
-      "rating": 5,
-      "comment": "Εξαιρετικός γιατρός, πολύ φιλικός!",
-      "date": "2025-12-20"
-    }
-  ],
-  "availabilities": [
-    {
-      "id": "av1",
-      "vetId": "vet1",
-      "dayOfWeek": "Monday",
-      "startTime": "09:00",
-      "endTime": "17:00"
-    },
-    {
-      "id": "av2",
-      "vetId": "vet1",
-      "dayOfWeek": "Wednesday",
-      "startTime": "09:00",
-      "endTime": "14:00"
-    }
-  ]
+
+  "owner_reports": [],
+  "appointments": [],
+  "reviews": [],
+  "availabilities": [],
+  "loss_reports": [],
+  "found_reports": []
 }

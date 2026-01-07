@@ -1,24 +1,27 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Box,
   Typography,
-  Breadcrumbs,
-  Link,
   Button,
   TextField,
-  MenuItem,
   Stack,
   Paper,
   Dialog,
   DialogTitle,
   DialogContent,
   DialogActions,
+  FormControl,
+  RadioGroup,
+  FormControlLabel,
+  Radio,
+  Avatar,
+  MenuItem,
 } from "@mui/material";
-import { Link as RouterLink } from "react-router-dom";
-import Navigation from "../../components/Navigation.js"
+import Navigation from "../../components/Navigation.js";
 
 export default function OwnerEventReport() {
-  // draft | submitted
+  const ownerId = localStorage.getItem("userId");
+
   const [status, setStatus] = useState("draft");
   const isReadOnly = status === "submitted";
 
@@ -32,6 +35,19 @@ export default function OwnerEventReport() {
     pet: "",
     description: "",
   });
+
+  const [pets, setPets] = useState([]);
+
+  useEffect(() => {
+    fetch(`http://localhost:5000/pets?ownerId=${ownerId}`)
+      .then((res) => res.json())
+      .then((data) => {
+        setPets(data);
+        if (data.length > 0) {
+          setForm((prev) => ({ ...prev, pet: data[0].id }));
+        }
+      });
+  }, [ownerId]);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -48,7 +64,29 @@ export default function OwnerEventReport() {
     });
   };
 
-  const handleFinalSubmit = () => {
+  const submitOwnerReport = async (finalStatus) => {
+    const payload = {
+      id: `or_${Date.now()}`,
+      ownerId,
+      type: form.type,
+      petId: form.pet,
+      date: form.date,
+      time: form.time,
+      location: form.location,
+      description: form.description,
+      status: finalStatus,
+      createdAt: new Date().toISOString(),
+    };
+
+    await fetch("http://localhost:5000/owner_reports", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+  };
+
+  const handleFinalSubmit = async () => {
+    await submitOwnerReport("submitted");
     setConfirmOpen(false);
     setStatus("submitted");
   };
@@ -58,7 +96,11 @@ export default function OwnerEventReport() {
       <Navigation
         backLabel="Επιστροφή"
         backPath="/"
-        crumbs={[{ label: "Αρχική", path: "/owner" }, { label: "Ιδιοκτήτης", path: "/owner" }, { label: "Νέα Δήλωση" }]}
+        crumbs={[
+          { label: "Αρχική", path: "/owner" },
+          { label: "Ιδιοκτήτης", path: "/owner" },
+          { label: "Νέα Δήλωση" },
+        ]}
       />
 
       <Typography variant="h2" sx={{ mb: 3 }}>
@@ -66,11 +108,10 @@ export default function OwnerEventReport() {
       </Typography>
 
       <Paper sx={{ p: 3 }}>
-        <Stack spacing={3}>
-          {/* ΤΥΠΟΣ ΔΗΛΩΣΗΣ */}
+        <Stack spacing={4}>
           <TextField
             select
-            required
+            fullWidth
             label="Τύπος δήλωσης"
             name="type"
             value={form.type}
@@ -81,10 +122,8 @@ export default function OwnerEventReport() {
             <MenuItem value="found">Εύρεση</MenuItem>
           </TextField>
 
-          {/* DATE / TIME / LOCATION */}
           <Stack direction={{ xs: "column", md: "row" }} spacing={3}>
             <TextField
-              fullWidth
               type="date"
               label="Ημερομηνία"
               name="date"
@@ -92,10 +131,9 @@ export default function OwnerEventReport() {
               value={form.date}
               onChange={handleChange}
               disabled={isReadOnly}
-            />
-
-            <TextField
               fullWidth
+            />
+            <TextField
               type="time"
               label="Ώρα"
               name="time"
@@ -103,104 +141,136 @@ export default function OwnerEventReport() {
               value={form.time}
               onChange={handleChange}
               disabled={isReadOnly}
-            />
-
-            <TextField
               fullWidth
-              label="Διεύθυνση / Τοποθεσία"
+            />
+            <TextField
+              label="Τοποθεσία"
               name="location"
               value={form.location}
               onChange={handleChange}
               disabled={isReadOnly}
+              fullWidth
             />
           </Stack>
 
-          {/* PET */}
-          <TextField
-            select
-            label="Επιλογή κατοικιδίου"
-            name="pet"
-            value={form.pet}
-            onChange={handleChange}
-            disabled={isReadOnly}
-            sx={{ maxWidth: 350 }}
-          >
-            {/* προσωρινά hardcoded */}
-            <MenuItem value="rex">
-              Ρεξ (111522029000)
-            </MenuItem>
-            <MenuItem value="luna">
-              Λούνα (9988776655)
-            </MenuItem>
-          </TextField>
+          <Box>
+            <Typography variant="h6" fontWeight="bold" sx={{ mb: 2 }}>
+              Επιλέξτε Κατοικίδιο
+            </Typography>
 
-          {/* DESCRIPTION */}
+            <FormControl fullWidth>
+              <RadioGroup
+                value={form.pet}
+                onChange={(e) =>
+                  setForm({ ...form, pet: e.target.value })
+                }
+              >
+                {pets.map((pet) => (
+                  <Paper
+                    key={pet.id}
+                    variant="outlined"
+                    sx={{
+                      mb: 2,
+                      p: 2,
+                      cursor: "pointer",
+                      border:
+                        form.pet === pet.id
+                          ? "2px solid #1976d2"
+                          : "1px solid #e0e0e0",
+                      bgcolor:
+                        form.pet === pet.id ? "#f0f7ff" : "white",
+                    }}
+                    onClick={() =>
+                      setForm({ ...form, pet: pet.id })
+                    }
+                  >
+                    <FormControlLabel
+                      value={pet.id}
+                      control={<Radio />}
+                      label={
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 2,
+                          }}
+                        >
+                          <Avatar src={pet.image} alt={pet.name} />
+                          <Box>
+                            <Typography fontWeight="bold">
+                              {pet.name}
+                            </Typography>
+                            <Typography
+                              variant="body2"
+                              color="text.secondary"
+                            >
+                              {pet.type} • {pet.breed}
+                            </Typography>
+                          </Box>
+                        </Box>
+                      }
+                      sx={{ width: "100%", m: 0 }}
+                    />
+                  </Paper>
+                ))}
+              </RadioGroup>
+            </FormControl>
+          </Box>
+
           <TextField
             multiline
             minRows={4}
-            label="Περιγραφή / Σημειώσεις"
+            fullWidth
+            label="Περιγραφή"
             name="description"
             value={form.description}
             onChange={handleChange}
             disabled={isReadOnly}
           />
 
-          {/* ACTIONS */}
           {status === "draft" ? (
-            <Stack
-              direction={{ xs: "column", sm: "row" }}
-              spacing={2}
-              justifyContent="space-between"
-              sx={{ mt: 2 }}
-            >
+            <Stack direction="row" spacing={2} justifyContent="space-between">
               <Button
-                variant="contained"
                 color="error"
+                variant="contained"
                 onClick={handleClear}
               >
-                Καθαρισμός όλων
+                Καθαρισμός
               </Button>
 
               <Stack direction="row" spacing={2}>
-                <Button variant="contained" color="primary">
+                <Button
+                  variant="contained"
+                  onClick={() => submitOwnerReport("draft")}
+                >
                   Προσωρινή αποθήκευση
                 </Button>
                 <Button
                   variant="contained"
                   color="secondary"
+                  disabled={!form.type || !form.pet}
                   onClick={() => setConfirmOpen(true)}
                 >
-                  Επιβεβαίωση & καταχώριση
+                  Υποβολή
                 </Button>
               </Stack>
             </Stack>
           ) : (
             <Typography color="text.secondary">
-              Η δήλωση έχει υποβληθεί οριστικά και δεν μπορεί να επεξεργαστεί.
+              Η δήλωση έχει υποβληθεί οριστικά.
             </Typography>
           )}
         </Stack>
       </Paper>
 
-      {/* CONFIRMATION DIALOG */}
-      <Dialog
-        open={confirmOpen}
-        onClose={() => setConfirmOpen(false)}
-      >
+      <Dialog open={confirmOpen} onClose={() => setConfirmOpen(false)}>
         <DialogTitle>Οριστική υποβολή</DialogTitle>
         <DialogContent>
-          Μετά την οριστική υποβολή δεν θα μπορείτε να
-          επεξεργαστείτε τη δήλωση. Είστε σίγουρος/η;
+          Δεν θα μπορείτε να επεξεργαστείτε τη δήλωση.
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setConfirmOpen(false)}>
-            Ακύρωση
-          </Button>
-          <Button
-            variant="contained"
-            color="secondary"
-            onClick={handleFinalSubmit}
-          >
+          <Button onClick={() => setConfirmOpen(false)}>Ακύρωση</Button>
+          <Button variant="contained" onClick={handleFinalSubmit}>
             Επιβεβαίωση
           </Button>
         </DialogActions>

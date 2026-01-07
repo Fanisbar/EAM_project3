@@ -1,11 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Box,
   Typography,
-  Breadcrumbs,
-  Link,
   Button,
-  MenuItem,
   TextField,
   Stack,
   Paper,
@@ -14,31 +11,41 @@ import {
   TableRow,
   TableCell,
   TableBody,
+  FormControl,
+  RadioGroup,
+  FormControlLabel,
+  Radio,
+  Avatar,
 } from "@mui/material";
-import { Link as RouterLink } from "react-router-dom";
 import Navigation from "../../components/Navigation.js";
 
 export default function OwnerReportsHistory() {
-  const [pet, setPet] = useState("rex");
+  const ownerId = localStorage.getItem("userId");
 
-  // προσωρινά δεδομένα (mock)
-  const reports = [
-    {
-      date: "15/03/2023",
-      type: "Εύρεσης",
-      location: "Ζωγράφου",
-    },
-    {
-      date: "15/03/2023",
-      type: "Απώλειας",
-      location: "Ζωγράφου",
-    },
-    {
-      date: "10/11/2022",
-      type: "Εύρεσης",
-      location: "Καισαριανή",
-    },
-  ];
+  const [pets, setPets] = useState([]);
+  const [selectedPet, setSelectedPet] = useState("");
+  const [reports, setReports] = useState([]);
+
+  useEffect(() => {
+    fetch(`http://localhost:5000/pets?ownerId=${ownerId}`)
+      .then((res) => res.json())
+      .then((data) => {
+        setPets(data);
+        if (data.length > 0) {
+          setSelectedPet(data[0].id);
+        }
+      });
+  }, [ownerId]);
+
+  useEffect(() => {
+    fetch(`http://localhost:5000/owner_reports?ownerId=${ownerId}`)
+      .then((res) => res.json())
+      .then((data) => setReports(data));
+  }, [ownerId]);
+
+  const filteredReports = reports.filter(
+    (r) => r.petId === selectedPet
+  );
 
   return (
     <Box>
@@ -52,53 +59,107 @@ export default function OwnerReportsHistory() {
         ]}
       />
 
-      {/* TITLE */}
       <Typography variant="h2" sx={{ mb: 3 }}>
         Ιστορικό Δηλώσεων
       </Typography>
 
       <Paper sx={{ p: 3 }}>
-        <Stack spacing={3}>
-          {/* PET SELECT */}
-          <TextField
-            select
-            label="Επιλογή κατοικιδίου"
-            value={pet}
-            onChange={(e) => setPet(e.target.value)}
-            sx={{ maxWidth: 300 }}
-          >
-            <MenuItem value="rex">
-              Ρεξ (111522029000)
-            </MenuItem>
-            <MenuItem value="luna">
-              Λούνα (9988776655)
-            </MenuItem>
-          </TextField>
+        <Stack spacing={4}>
+          <Box>
+            <Typography variant="h6" fontWeight="bold" sx={{ mb: 2 }}>
+              Επιλέξτε Κατοικίδιο
+            </Typography>
 
-          {/* TABLE */}
+            <FormControl fullWidth>
+              <RadioGroup
+                value={selectedPet}
+                onChange={(e) => setSelectedPet(e.target.value)}
+              >
+                {pets.map((pet) => (
+                  <Paper
+                    key={pet.id}
+                    variant="outlined"
+                    sx={{
+                      mb: 2,
+                      p: 2,
+                      cursor: "pointer",
+                      border:
+                        selectedPet === pet.id
+                          ? "2px solid #1976d2"
+                          : "1px solid #e0e0e0",
+                      bgcolor:
+                        selectedPet === pet.id ? "#f0f7ff" : "white",
+                    }}
+                    onClick={() => setSelectedPet(pet.id)}
+                  >
+                    <FormControlLabel
+                      value={pet.id}
+                      control={<Radio />}
+                      label={
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 2,
+                          }}
+                        >
+                          <Avatar src={pet.image} alt={pet.name} />
+                          <Box>
+                            <Typography fontWeight="bold">
+                              {pet.name}
+                            </Typography>
+                            <Typography
+                              variant="body2"
+                              color="text.secondary"
+                            >
+                              {pet.type} • {pet.breed}
+                            </Typography>
+                          </Box>
+                        </Box>
+                      }
+                      sx={{ width: "100%", m: 0 }}
+                    />
+                  </Paper>
+                ))}
+              </RadioGroup>
+            </FormControl>
+          </Box>
+
           <Table size="small">
             <TableHead>
               <TableRow>
                 <TableCell>Ημερομηνία</TableCell>
                 <TableCell>Τύπος Δήλωσης</TableCell>
-                <TableCell>Περιοχή</TableCell>
+                <TableCell>Τοποθεσία</TableCell>
                 <TableCell align="right" />
               </TableRow>
             </TableHead>
 
             <TableBody>
-              {reports.map((r, i) => (
-                <TableRow key={i}>
-                  <TableCell>{r.date}</TableCell>
-                  <TableCell>{r.type}</TableCell>
-                  <TableCell>{r.location}</TableCell>
-                  <TableCell align="right">
-                    <Button size="small" variant="outlined">
-                      Λεπτομέρειες
-                    </Button>
+              {filteredReports.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={4}>
+                    <Typography color="text.secondary">
+                      Δεν υπάρχουν δηλώσεις για αυτό το κατοικίδιο
+                    </Typography>
                   </TableCell>
                 </TableRow>
-              ))}
+              ) : (
+                filteredReports.map((r) => (
+                  <TableRow key={r.id}>
+                    <TableCell>{r.date}</TableCell>
+                    <TableCell>
+                      {r.type === "loss" ? "Απώλεια" : "Εύρεση"}
+                    </TableCell>
+                    <TableCell>{r.location}</TableCell>
+                    <TableCell align="right">
+                      <Button size="small" variant="outlined">
+                        Λεπτομέρειες
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                ))
+              )}
             </TableBody>
           </Table>
         </Stack>
