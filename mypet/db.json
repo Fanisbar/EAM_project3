@@ -1,69 +1,261 @@
 {
   "users": [
     {
-      "id": "3",
+      "id": "vet1",
       "email": "vet@email.com",
       "password": "12345",
       "role": "vet",
       "firstName": "Ανδρέας",
       "lastName": "Παπαδόπουλος",
-      "personalPhone": "6900000000",
-      "afm": "123456789",
-      "clinicAddress": "DEB",
-      "clinicCity": "ATH",
-      "clinicCountry": "GFR",
-      "clinicZip": "16121",
-      "workPhone": "2100000000",
-      "experienceYears": "50",
-      "licenseFile": null,
-      "signFile": null
+      "afm": "090000001",
+      "clinicAddress": "Λεωφ. Κηφισίας 10",
+      "clinicCity": "Αθήνα",
+      "clinicZip": "11526",
+      "personalPhone": "6900000001",
+      "workPhone": "2100000001",
+      "experienceYears": "15",
+      "specialty": "Χειρουργός"
     },
     {
-      "id": "4",
+      "id": "vet2",
+      "email": "vet2@email.com",
+      "password": "123",
+      "role": "vet",
+      "firstName": "Ελένη",
+      "lastName": "Δημητρίου",
+      "afm": "090000002",
+      "clinicAddress": "Τσιμισκή 45",
+      "clinicCity": "Θεσσαλονίκη",
+      "clinicZip": "54623",
+      "personalPhone": "6900000002",
+      "workPhone": "2310000002",
+      "experienceYears": "8",
+      "specialty": "Παθολόγος"
+    },
+    {
+      "id": "owner1",
       "email": "owner@email.com",
       "password": "12345",
       "role": "owner",
       "firstName": "Μαρία",
       "lastName": "Γεωργίου",
       "phone": "6906775412",
-      "afm": "123456789",
-      "address": "ADDRE",
-      "city": "ATH",
-      "country": "GR",
-      "zip": "16121"
+      "address": "Πανεπιστημίου 5",
+      "city": "Αθήνα",
+      "zip": "10564",
+      "afm": "123456789"
     },
     {
-      "id": "a826",
-      "role": "vet",
-      "email": "as@g.c",
-      "password": "102030",
-      "firstName": "avet",
-      "lastName": "LN",
-      "personalPhone": "6906",
-      "afm": "123456789",
-      "clinicAddress": "DEB",
-      "clinicCity": "ATH",
-      "clinicCountry": "GFR",
-      "clinicZip": "16121",
-      "workPhone": "1234",
-      "experienceYears": "50",
-      "licenseFile": null,
-      "signFile": null
-    },
-    {
-      "id": "8690",
+      "id": "owner2",
+      "email": "giannis@email.com",
+      "password": "123",
       "role": "owner",
-      "email": "123@gmai.com",
-      "password": "12345678",
-      "firstName": "1",
-      "lastName": "1",
-      "phone": "+301111111",
-      "afm": "123456789",
-      "address": "1",
-      "city": "1",
-      "country": "1",
-      "zip": "1"
+      "firstName": "Γιάννης",
+      "lastName": "Οικονόμου",
+      "phone": "6900000003",
+      "address": "Εγνατία 100",
+      "city": "Θεσσαλονίκη",
+      "zip": "54600",
+      "afm": "987654321"
+    }
+  ],
+  "pets": [
+    {
+      "id": "p1",
+      "ownerId": "owner1",
+      "vetId": "vet1",
+      "microchip": "111520220900",
+      "name": "Ρεξ",
+      "type": "Σκύλος",
+      "breed": "German Shepherd",
+      "gender": "male",
+      "birthDate": "2020-05-10",
+      "color": "Μαύρο/Καφέ",
+      "weight": "30kg",
+      "image": "https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?auto=format&fit=crop&w=500&q=80"
+    },
+    {
+      "id": "p2",
+      "ownerId": "owner2",
+      "vetId": "vet2",
+      "microchip": "111520220901",
+      "name": "Μπιάνκα",
+      "type": "Γάτα",
+      "breed": "Άγκυρας",
+      "gender": "female",
+      "birthDate": "2021-03-15",
+      "color": "Λευκό",
+      "weight": "4kg",
+      "image": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=500&q=80"
+    },
+    {
+      "id": "p3",
+      "ownerId": "owner1",
+      "vetId": "vet1",
+      "microchip": "111520220902",
+      "name": "Μαξ",
+      "type": "Σκύλος",
+      "breed": "Labrador",
+      "gender": "male",
+      "birthDate": "2019-08-20",
+      "color": "Μπεζ",
+      "weight": "32kg",
+      "image": "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=500&q=80"
+    },
+    {
+      "id": "p4",
+      "ownerId": "owner1",
+      "vetId": "vet1",
+      "microchip": "111520220903",
+      "name": "Μόκα",
+      "type": "Κουνέλι",
+      "breed": "Νάνος",
+      "gender": "female",
+      "birthDate": "2022-01-10",
+      "color": "Καφέ",
+      "weight": "1.5kg",
+      "image": "https://images.unsplash.com/photo-1585110396067-4fa9d83b53f7?auto=format&fit=crop&w=500&q=80"
+    },
+    {
+      "id": "p5",
+      "ownerId": "owner2",
+      "vetId": "vet2",
+      "microchip": "111520220904",
+      "name": "Λούνα",
+      "type": "Σκύλος",
+      "breed": "Husky",
+      "gender": "female",
+      "birthDate": "2023-06-01",
+      "color": "Γκρι/Λευκό",
+      "weight": "20kg",
+      "image": "https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=500&q=80"
+    }
+  ],
+  "medical_records": [
+    {
+      "id": "mr1",
+      "petId": "p1",
+      "vetId": "vet1",
+      "date": "2025-01-10",
+      "type": "Εμβολιασμός",
+      "description": "Ετήσιο εμβόλιο σκύλου",
+      "notes": "Ο Ρεξ ήταν πολύ συνεργάσιμος."
+    },
+    {
+      "id": "mr2",
+      "petId": "p2",
+      "vetId": "vet2",
+      "date": "2024-12-05",
+      "type": "Στείρωση",
+      "description": "Επέμβαση στείρωσης",
+      "notes": "Χορηγήθηκε αντιβίωση για 5 μέρες."
+    }
+  ],
+  "appointments": [
+    {
+      "id": "app1",
+      "vetId": "vet1",
+      "ownerId": "owner1",
+      "petId": "p1",
+      "date": "2026-02-20",
+      "time": "10:00",
+      "status": "pending",
+      "reason": "Γενικός έλεγχος"
+    },
+    {
+      "id": "app2",
+      "vetId": "vet1",
+      "ownerId": "owner1",
+      "petId": "p3",
+      "date": "2026-01-15",
+      "time": "11:00",
+      "status": "confirmed",
+      "reason": "Εμβολιασμός"
+    },
+    {
+      "id": "app3",
+      "vetId": "vet2",
+      "ownerId": "owner2",
+      "petId": "p2",
+      "date": "2026-01-18",
+      "time": "17:00",
+      "status": "cancelled",
+      "reason": "Έλεγχος τραύματος"
+    }
+  ],
+  "loss_reports": [
+    {
+      "id": "lr1",
+      "ownerId": "owner1",
+      "petId": "p1",
+      "dateLost": "2026-01-05",
+      "location": "Ζωγράφου, Αθήνα",
+      "description": "Φορούσε κόκκινο περιλαίμιο. Ακούει στο όνομα Ρεξ.",
+      "status": "submitted"
+    },
+    {
+      "id": "lr2",
+      "ownerId": "owner2",
+      "petId": "p2",
+      "dateLost": "2025-12-28",
+      "location": "Αγ. Σοφία, Θεσσαλονίκη",
+      "description": "Είναι πολύ φιλική αλλά φοβισμένη.",
+      "status": "submitted"
+    },
+    {
+      "id": "lr3",
+      "ownerId": "owner2",
+      "petId": "p5",
+      "dateLost": "2026-01-07",
+      "location": "Πάρκο Τρίτση, Αθήνα",
+      "description": "Το έσκασε από το λουρί.",
+      "status": "submitted"
+    },
+    {
+      "id": "lr4",
+      "ownerId": "owner1",
+      "petId": "p4",
+      "dateLost": "2026-01-08",
+      "location": "Σπίτι",
+      "description": "Δοκιμαστική εγγραφή",
+      "status": "draft"
+    }
+  ],
+  "found_reports": [
+    {
+      "id": "fr1",
+      "reporterName": "Κώστας (Περαστικός)",
+      "dateFound": "2026-01-06",
+      "location": "Ζωγράφου",
+      "photoUrl": "",
+      "contactInfo": "6911223344",
+      "relatedLostReportId": "lr1"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev1",
+      "vetId": "vet1",
+      "ownerId": "owner1",
+      "rating": 5,
+      "comment": "Εξαιρετικός γιατρός, πολύ φιλικός!",
+      "date": "2025-12-20"
+    }
+  ],
+  "availabilities": [
+    {
+      "id": "av1",
+      "vetId": "vet1",
+      "dayOfWeek": "Monday",
+      "startTime": "09:00",
+      "endTime": "17:00"
+    },
+    {
+      "id": "av2",
+      "vetId": "vet1",
+      "dayOfWeek": "Wednesday",
+      "startTime": "09:00",
+      "endTime": "14:00"
     }
   ]
 }
-
