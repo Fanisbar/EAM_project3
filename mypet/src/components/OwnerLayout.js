@@ -8,7 +8,7 @@ const navItems = [
   { label: "Αρχική", to: "/owner", end: true },
   { label: "Τα Κατοικίδιά σας", to: "/owner/my_pets" },
   { label: "Τα Ραντεβού σας", to: "/owner/appointments" },
-  { label: "Αναζήτηση Κτηνιάτρου", to: "/owner/vets" },
+  { label: "Αναζήτηση Κτηνιάτρου", to: "/owner/find_vets" },
   { label: "Νέα Δήλωση", to: "/owner/reports/new" },
   { label: "Ιστορικό Δηλώσεων", to: "/owner/history" },
   { label: "Αξιολογήσεις", to: "/owner/reviews" },
@@ -17,16 +17,16 @@ const navItems = [
 function OwnerLayout() {
   return (
     <>
-      {/* FIXED AUTH HEADER */}
       <Header />
 
-      {/* SPACER – SAME HEIGHT AS HEADER */}
-      <Box sx={{
-        display: "flex",
-        flex: 1,
-        minHeight: 0,
-        paddingTop: "76px"
-      }} />
+      <Box
+        sx={{
+          display: "flex",
+          flex: 1,
+          minHeight: 0,
+          paddingTop: "76px",
+        }}
+      />
 
       {/* PAGE LAYOUT */}
       <Box

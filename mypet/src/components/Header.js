@@ -37,6 +37,7 @@ const navigationMenu_general = [
       { text: "Τα Κατοικίδια σας", path: "/owner/my_pets" },
       { text: "Τα ραντεβού σας", path: "/owner/appointments" },
       { text: "Νέα Δήλωση", path: "/owner/reports/new" },
+      { text: "Αναζήτηση Κτηνιάτρου", path: "/find_vets" },
       { text: "Ιστορικό Δηλώσεων", path: "/owner/history" },
       { text: "Αξιολογήσεις", path: "/owner/reviews" },
     ],
@@ -93,6 +94,7 @@ const navigationMenu_owner = [
       { text: "Τα Κατοικίδια σας", path: "/owner/my_pets" },
       { text: "Τα ραντεβού σας", path: "/owner/appointments" },
       { text: "Νέα Δήλωση", path: "/owner/reports/new" },
+      { text: "Αναζήτηση Κτηνιάτρου", path: "/owner/find_vets" },
       { text: "Ιστορικό Δηλώσεων", path: "/owner/history" },
       { text: "Αξιολογήσεις", path: "/owner/reviews" },
     ],
@@ -125,21 +127,17 @@ export default function Header() {
   // user menu
   const [userMenuAnchor, setUserMenuAnchor] = React.useState(null);
 
-  // SINGLE source of truth
   const storedUser = localStorage.getItem("user");
   const user = storedUser ? JSON.parse(storedUser) : null;
 
-  if (!user){
+  if (!user) {
     navigationMenu = navigationMenu_general;
-  }
-  else if (user.role === "owner"){
+  } else if (user.role === "owner") {
     navigationMenu = navigationMenu_owner;
-  }
-  else if (user.role === "vet"){
+  } else if (user.role === "vet") {
     navigationMenu = navigationMenu_vet;
   }
 
-  // display name logic (FIXED)
   const displayName = user
     ? user.firstName && user.lastName
       ? `${user.firstName} ${user.lastName}`.toUpperCase()
@@ -172,10 +170,9 @@ export default function Header() {
   };
 
   const handleUserHome = () => {
-    if (user.role === "owner"){
+    if (user.role === "owner") {
       navigate("/owner");
-    }
-    else if (user.role === "vet"){
+    } else if (user.role === "vet") {
       navigate("/vet");
     }
   };
@@ -237,17 +234,18 @@ export default function Header() {
                     paper: { className: "dropdown-menu-paper" },
                   }}
                 >
-                  {menu.items && menu.items.map((item) => (
-                    <MenuItem
-                      key={item.text}
-                      component={Link}
-                      to={item.path}
-                      onClick={handleCloseMenu}
-                      className="dropdown-item"
-                    >
-                      {item.text}
-                    </MenuItem>
-                  ))}
+                  {menu.items &&
+                    menu.items.map((item) => (
+                      <MenuItem
+                        key={item.text}
+                        component={Link}
+                        to={item.path}
+                        onClick={handleCloseMenu}
+                        className="dropdown-item"
+                      >
+                        {item.text}
+                      </MenuItem>
+                    ))}
                 </Menu>
               </Box>
             );
@@ -290,7 +288,7 @@ export default function Header() {
                 sx={{
                   color: "primary.contrastText",
                   fontWeight: 750,
-                  cursor:"pointer"
+                  cursor: "pointer",
                 }}
                 onClick={handleUserHome}
               >

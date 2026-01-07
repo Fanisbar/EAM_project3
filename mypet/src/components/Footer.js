@@ -1,8 +1,26 @@
-import React from "react";
-import { Link as RouterLink } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { Link as RouterLink, useLocation } from "react-router-dom"; // Προσθήκη useLocation
 import { Box, Container, Grid, Typography, Link, Button } from "@mui/material";
 
 export default function Footer() {
+  const [user, setUser] = useState(null);
+  const location = useLocation();
+
+  useEffect(() => {
+    const storedUser = localStorage.getItem("user");
+    if (storedUser) {
+      setUser(JSON.parse(storedUser));
+    } else {
+      setUser(null);
+    }
+  }, [location]);
+
+  // --- LOGIC ---
+
+  const showOwnerLinks = !user || user.role === "owner";
+
+  const showVetLinks = !user || user.role === "vet";
+
   const linkStyle = {
     display: "block",
     color: "rgba(255, 255, 255, 0.9)",
@@ -38,9 +56,11 @@ export default function Footer() {
       }}
     >
       <Container maxWidth="xl">
-        <Grid container spacing={12}>
-          {" "}
-          {/* spacing=5 είναι 40px, κοντά στο gap: 2.5rem */}
+        <Grid
+          container
+          spacing={12}
+          justifyContent={user ? "center" : "flex-start"}
+        >
           {/* --- ΣΤΗΛΗ 1: Επικοινωνία --- */}
           <Grid item xs={12} sm={6} md={3}>
             <Typography component="h3" sx={headerStyle}>
@@ -57,8 +77,6 @@ export default function Footer() {
             </Typography>
 
             <Box sx={{ mt: "0.75rem" }}>
-              {" "}
-              {/* .small-spacing */}
               <Typography variant="body1" sx={{ fontSize: "1rem" }}>
                 Εξυπηρέτηση πελατών:
               </Typography>
@@ -67,71 +85,102 @@ export default function Footer() {
               </Typography>
             </Box>
           </Grid>
+
           {/* --- ΣΤΗΛΗ 2: Ιδιοκτήτες --- */}
-          <Grid item xs={20} sm={6} md={3}>
-            <Typography component="h3" sx={headerStyle}>
-              Γρήγορη Πλοήγηση - Ιδιοκτήτες
-            </Typography>
-            <Link component={RouterLink} to="/owner/my_pets" sx={linkStyle}>
-              Τα Κατοικίδιά σας
-            </Link>
-            <Link component={RouterLink} to="/new-appointment" sx={linkStyle}>
-              Νέο Ραντεβού
-            </Link>
-            <Link
-              component={RouterLink}
-              to="/owner/appointments"
-              sx={linkStyle}
-            >
-              Τα Ραντεβού σας
-            </Link>
-            <Link component={RouterLink} to="/vet-search" sx={linkStyle}>
-              Αναζήτηση Κτηνιάτρου
-            </Link>
-            <Link component={RouterLink} to="/new-report" sx={linkStyle}>
-              Νέα Δήλωση
-            </Link>
-            <Link component={RouterLink} to="/my-reports" sx={linkStyle}>
-              Ιστορικό Δηλώσεων
-            </Link>
-            <Link component={RouterLink} to="/owner-reviews" sx={linkStyle}>
-              Αξιολογήσεις
-            </Link>
-            <Link component={RouterLink} to="/owner/help" sx={linkStyle}>
-              Βοήθεια
-            </Link>
-          </Grid>
+          {showOwnerLinks && (
+            <Grid item xs={12} sm={6} md={3}>
+              <Typography component="h3" sx={headerStyle}>
+                Γρήγορη Πλοήγηση - Ιδιοκτήτες
+              </Typography>
+              <Link component={RouterLink} to="/owner/my_pets" sx={linkStyle}>
+                Τα Κατοικίδιά σας
+              </Link>
+              <Link
+                component={RouterLink}
+                to="/owner/find_vets/book_appointment"
+                sx={linkStyle}
+              >
+                Νέο Ραντεβού
+              </Link>
+              <Link
+                component={RouterLink}
+                to="/owner/appointments"
+                sx={linkStyle}
+              >
+                Τα Ραντεβού σας
+              </Link>
+              <Link component={RouterLink} to="/owner/find_vets" sx={linkStyle}>
+                Αναζήτηση Κτηνιάτρου
+              </Link>
+              <Link
+                component={RouterLink}
+                to="/owner/reports/new"
+                sx={linkStyle}
+              >
+                Νέα Δήλωση
+              </Link>
+              <Link component={RouterLink} to="/owner/history" sx={linkStyle}>
+                Ιστορικό Δηλώσεων
+              </Link>
+              <Link component={RouterLink} to="/owner/reviews" sx={linkStyle}>
+                Αξιολογήσεις
+              </Link>
+              <Link component={RouterLink} to="/owner/help" sx={linkStyle}>
+                Βοήθεια
+              </Link>
+            </Grid>
+          )}
+
           {/* --- ΣΤΗΛΗ 3: Κτηνίατροι --- */}
-          <Grid item xs={12} sm={6} md={3}>
-            <Typography component="h3" sx={headerStyle}>
-              Γρήγορη Πλοήγηση - Κτηνίατροι
-            </Typography>
-            <Link component={RouterLink} to="/vet/register-pet" sx={linkStyle}>
-              Καταχώριση νέου ζώου
-            </Link>
-            <Link component={RouterLink} to="/vet/medical-acts" sx={linkStyle}>
-              Ιατρικές πράξεις
-            </Link>
-            <Link component={RouterLink} to="/vet/history" sx={linkStyle}>
-              Ιστορικά
-            </Link>
-            <Link component={RouterLink} to="/vet/reports" sx={linkStyle}>
-              Δηλώσεις συμβάντων
-            </Link>
-            <Link component={RouterLink} to="/vet/availability" sx={linkStyle}>
-              Διαθεσιμότητα
-            </Link>
-            <Link component={RouterLink} to="/vet/appointments" sx={linkStyle}>
-              Ραντεβού
-            </Link>
-            <Link component={RouterLink} to="/vet-reviews" sx={linkStyle}>
-              Αξιολογήσεις
-            </Link>
-            <Link component={RouterLink} to="/vet/help" sx={linkStyle}>
-              Βοήθεια
-            </Link>
-          </Grid>
-          {/* --- ΣΤΗΛΗ 4: Νομικά & About --- */}
+          {showVetLinks && (
+            <Grid item xs={12} sm={6} md={3}>
+              <Typography component="h3" sx={headerStyle}>
+                Γρήγορη Πλοήγηση - Κτηνίατροι
+              </Typography>
+              <Link
+                component={RouterLink}
+                to="/vet/register-pet"
+                sx={linkStyle}
+              >
+                Καταχώριση νέου ζώου
+              </Link>
+              <Link component={RouterLink} to="/vet/procedures" sx={linkStyle}>
+                Ιατρικές πράξεις
+              </Link>
+              <Link
+                component={RouterLink}
+                to="/vet/medical-records"
+                sx={linkStyle}
+              >
+                Ιστορικά
+              </Link>
+              <Link component={RouterLink} to="/vet/reports" sx={linkStyle}>
+                Δηλώσεις συμβάντων
+              </Link>
+              <Link
+                component={RouterLink}
+                to="/vet/availability"
+                sx={linkStyle}
+              >
+                Διαθεσιμότητα
+              </Link>
+              <Link
+                component={RouterLink}
+                to="/vet/appointments"
+                sx={linkStyle}
+              >
+                Ραντεβού
+              </Link>
+              <Link component={RouterLink} to="/vet/reviews" sx={linkStyle}>
+                Αξιολογήσεις
+              </Link>
+              <Link component={RouterLink} to="/vet/help" sx={linkStyle}>
+                Βοήθεια
+              </Link>
+            </Grid>
+          )}
+
+          {/* --- ΣΤΗΛΗ 4: Νομικά & About  --- */}
           <Grid item xs={12} sm={6} md={3}>
             <Typography component="h3" sx={headerStyle}>
               Νομικά
@@ -152,7 +201,6 @@ export default function Footer() {
               Πνευματικά Δικαιώματα
             </Link>
 
-            {/* .section-spacing (margin-top: 2rem) */}
             <Typography component="h3" sx={{ ...headerStyle, mt: 4 }}>
               Σχετικά με εμάς
             </Typography>
@@ -174,7 +222,7 @@ export default function Footer() {
         {/* --- ΚΑΤΩ ΜΕΡΟΣ --- */}
         <Box
           sx={{
-            mt: 2, // margin-top: 3rem
+            mt: 2,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -192,14 +240,14 @@ export default function Footer() {
               borderColor: "white",
               bgcolor: "white",
               borderWidth: "1px",
-              borderRadius: "50px", // Στρογγυλοποίηση
+              borderRadius: "50px",
               padding: "10px 30px",
-              textTransform: "none", // Όχι κεφαλαία
+              textTransform: "none",
               fontSize: "1rem",
               fontWeight: 400,
               "&:hover": {
                 borderColor: "white",
-                backgroundColor: "rgba(255,255,255,0.1)", // Ελαφρύ άσπρο στο hover
+                backgroundColor: "rgba(255,255,255,0.1)",
               },
             }}
           >

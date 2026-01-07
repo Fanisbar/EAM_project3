@@ -84,7 +84,6 @@ const daysOfWeek = [
 ];
 
 const VetAvailability = () => {
-  // State Form
   const [selectedProcedure, setSelectedProcedure] = useState("");
   const [selectedDays, setSelectedDays] = useState([]);
   const [startTime, setStartTime] = useState(
@@ -94,20 +93,15 @@ const VetAvailability = () => {
     dayjs().set("hour", 17).set("minute", 0)
   );
 
-  // Dates State
   const [validFrom, setValidFrom] = useState(dayjs());
   const [validTo, setValidTo] = useState(dayjs().add(1, "month"));
 
-  // State List
   const [availabilityList, setAvailabilityList] = useState(initialAvailability);
   const [snackbarOpen, setSnackbarOpen] = useState(false);
   const [errorOpen, setErrorOpen] = useState(false);
 
-  // --- DELETE DIALOG STATE ---
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [itemToDelete, setItemToDelete] = useState(null);
-
-  // --- HANDLERS ---
 
   const handleDayChange = (event, newDays) => {
     setSelectedDays(newDays);
@@ -204,8 +198,7 @@ const VetAvailability = () => {
                   gutterBottom
                   sx={{ display: "flex", alignItems: "center", gap: 1 }}
                 >
-                  <AddCircleOutlineIcon color="primary" />
-                  Νέα Καταχώρηση
+                  Νέα Καταχώριση
                 </Typography>
                 <Divider sx={{ mb: 3 }} />
 
@@ -332,7 +325,6 @@ const VetAvailability = () => {
             </Grid>
 
             {/* RIGHT COLUMN: LIST */}
-            {/* Χρησιμοποιώ md={8} αντί για lg={8} */}
             <Grid item xs={12} md={8}>
               <Paper
                 sx={{
@@ -410,9 +402,9 @@ const VetAvailability = () => {
 
                             <TableCell
                               sx={{
-                                maxWidth: 200, // Μέγιστο πλάτος
-                                whiteSpace: "normal", // Επιτρέπει την αναδίπλωση
-                                wordBreak: "break-word", // Κόβει τις λέξεις αν χρειαστεί
+                                maxWidth: 200,
+                                whiteSpace: "normal",
+                                wordBreak: "break-word",
                               }}
                             >
                               {row.days.join(", ")}

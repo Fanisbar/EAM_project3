@@ -28,7 +28,7 @@ function Contact() {
   // State για τα μηνύματα λάθους
   const [errors, setErrors] = useState({});
 
-  // Συνάρτηση ελέγχου εγκυρότητας
+  // Συνάρτηση ελέγχου 
   const validate = () => {
     let tempErrors = {};
     // Έλεγχος Email με Regex
@@ -69,7 +69,6 @@ function Contact() {
     if (validate()) {
       console.log("Φόρμα εστάλη επιτυχώς:", formData);
       alert("Το μήνυμά σας εστάλη! Θα επικοινωνήσουμε μαζί σας σύντομα.");
-      // Εδώ θα έμπαινε η κλήση προς το API/Backend
     }
   };
 
@@ -122,8 +121,9 @@ function Contact() {
                 error={!!errors.subject}
                 helperText={errors.subject}
                 sx={{ mb: 3 }}
+                SelectProps={{ displayEmpty: true }}
               >
-                <MenuItem value="" disabled>
+                <MenuItem value="" disabled sx={{ color: "#999" }}>
                   Επιλέξτε ένα θέμα
                 </MenuItem>
                 <MenuItem value="general">Γενική Ερώτηση</MenuItem>
