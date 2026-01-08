@@ -86,7 +86,7 @@
     {
       "id": "owner1",
       "email": "owner@email.com",
-      "password": "123",
+      "password": "12345",
       "role": "owner",
       "firstName": "Μαρία",
       "lastName": "Γεωργίου",
