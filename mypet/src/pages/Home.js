@@ -231,7 +231,7 @@ function Home() {
           items={[
             { text: 'Πρόσβαση στο βιβλιάριο υγείας', path: '/owner/my_pets' },
             { text: 'Δήλωση απώλειας/εύρεσης', path: '/owner/reports/new' },
-            { text: 'Αναζήτηση & αξιολόγηση κτηνιάτρου', path: '/owner/vets' }
+            { text: 'Αναζήτηση & αξιολόγηση κτηνιάτρου', path: '/owner/find_vets' }
           ]}
         />
       </Box>

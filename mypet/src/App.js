@@ -16,6 +16,7 @@ import Vet_Search from "./pages/owner/FindVet";
 import All_Lost_Pets from "./pages/pet_loss/AllLostPets";
 import Contact from "./pages/Contact";
 import Login from "./pages/login/Login";
+import Unauthorized from "./pages/Unauthorized";
 
 /* About */
 import Team from "./pages/about/Team";
@@ -75,6 +76,7 @@ function App() {
           <Route path="/lost_pet" element={<Lost_Pet />} />
           <Route path="/all_lost_pets" element={<All_Lost_Pets />} />
           <Route path="/vet_search" element={<Vet_Search />} />
+          <Route path="/unauthorized" element={<Unauthorized />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/login" element={<Login />} />
           <Route path="find_vets" element={<FindVet />} />
@@ -104,9 +106,9 @@ function App() {
           </Route>
 
           {/* ---------------- OWNER ---------------- */}
+          <Route path="/owner" element={<OwnerLayout />}>    {/* available without login */}
+          <Route index element={<OwnerHome />} />            {/* available without login */}
           <Route element={<ProtectedRoute allowedRoles={["owner"]} />}>
-            <Route path="/owner" element={<OwnerLayout />}>
-              <Route index element={<OwnerHome />} />
               <Route path="profile" element={<OwnerProfile />} />
               <Route path="reports/new" element={<OwnerEventReport />} />
               <Route path="history" element={<OwnerHistory />} />
@@ -124,9 +126,9 @@ function App() {
           </Route>
 
           {/* ---------------- VET ---------------- */}
+          <Route path="/vet" element={<VetLayout />}>        {/* available without login */}
+          <Route index element={<VetHome />} />              {/* available without login */}
           <Route element={<ProtectedRoute allowedRoles={["vet"]} />}>
-            <Route path="/vet" element={<VetLayout />}>
-              <Route index element={<VetHome />} />
               <Route path="profile" element={<VetProfile />} />
               <Route path="help" element={<VetHelp />} />
               <Route path="reports" element={<VetEventReport />} />

@@ -17,30 +17,18 @@ import {
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
+import theme from "../theme.js";
 
-const navigationMenu_general = [
+const navigationMenu = [
   {
     label: "Κτηνίατροι",
-    items: [
-      { text: "Καταχώριση νέου ζώου", path: "/vet/register-pet" },
-      { text: "Ιατρικές πράξεις", path: "/vet/procedures" },
-      { text: "Ιστορικά", path: "/vet/medical-records" },
-      { text: "Δηλώσεις συμβάντων", path: "/vet/reports" },
-      { text: "Διαθεσιμότητα", path: "/vet/availability" },
-      { text: "Ραντεβού", path: "/vet/appointments" },
-      { text: "Αξιολογήσεις", path: "/vet/reviews" },
-    ],
+    path: "/vet",
+    isButton: true
   },
   {
     label: "Ιδιοκτήτες",
-    items: [
-      { text: "Τα Κατοικίδια σας", path: "/owner/my_pets" },
-      { text: "Τα ραντεβού σας", path: "/owner/appointments" },
-      { text: "Νέα Δήλωση", path: "/owner/reports/new" },
-      { text: "Αναζήτηση Κτηνιάτρου", path: "/find_vets" },
-      { text: "Ιστορικό Δηλώσεων", path: "/owner/history" },
-      { text: "Αξιολογήσεις", path: "/owner/reviews" },
-    ],
+    path: "/owner",
+    isButton: true
   },
   {
     label: "Χαμένα κατοικίδια",
@@ -57,65 +45,6 @@ const navigationMenu_general = [
     ],
   },
 ];
-
-const navigationMenu_vet = [
-  {
-    label: "Κτηνίατροι",
-    items: [
-      { text: "Καταχώριση νέου ζώου", path: "/vet/register-pet" },
-      { text: "Ιατρικές πράξεις", path: "/vet/procedures" },
-      { text: "Ιστορικά", path: "/vet/medical-records" },
-      { text: "Δηλώσεις συμβάντων", path: "/vet/reports" },
-      { text: "Διαθεσιμότητα", path: "/vet/availability" },
-      { text: "Ραντεβού", path: "/vet/appointments" },
-      { text: "Αξιολογήσεις", path: "/vet/reviews" },
-    ],
-  },
-  {
-    label: "Χαμένα κατοικίδια",
-    path: "/all_lost_pets",
-    isButton: true,
-  },
-  {
-    label: "Σχετικά με εμάς",
-    items: [
-      { text: "Ποιοι είμαστε", path: "/about/who" },
-      { text: "Αποστολή & Όραμα", path: "/about/mission" },
-      { text: "Η ομάδα μας", path: "/about/team" },
-      { text: "Συνεργασίες", path: "/about/partners" },
-    ],
-  },
-];
-
-const navigationMenu_owner = [
-  {
-    label: "Ιδιοκτήτες",
-    items: [
-      { text: "Τα Κατοικίδια σας", path: "/owner/my_pets" },
-      { text: "Τα ραντεβού σας", path: "/owner/appointments" },
-      { text: "Νέα Δήλωση", path: "/owner/reports/new" },
-      { text: "Αναζήτηση Κτηνιάτρου", path: "/owner/find_vets" },
-      { text: "Ιστορικό Δηλώσεων", path: "/owner/history" },
-      { text: "Αξιολογήσεις", path: "/owner/reviews" },
-    ],
-  },
-  {
-    label: "Χαμένα κατοικίδια",
-    path: "/all_lost_pets",
-    isButton: true,
-  },
-  {
-    label: "Σχετικά με εμάς",
-    items: [
-      { text: "Ποιοι είμαστε", path: "/about/who" },
-      { text: "Αποστολή & Όραμα", path: "/about/mission" },
-      { text: "Η ομάδα μας", path: "/about/team" },
-      { text: "Συνεργασίες", path: "/about/partners" },
-    ],
-  },
-];
-
-let navigationMenu = [];
 
 export default function Header() {
   const navigate = useNavigate();
@@ -129,14 +58,6 @@ export default function Header() {
 
   const storedUser = localStorage.getItem("user");
   const user = storedUser ? JSON.parse(storedUser) : null;
-
-  if (!user) {
-    navigationMenu = navigationMenu_general;
-  } else if (user.role === "owner") {
-    navigationMenu = navigationMenu_owner;
-  } else if (user.role === "vet") {
-    navigationMenu = navigationMenu_vet;
-  }
 
   const displayName = user
     ? user.firstName && user.lastName
@@ -307,9 +228,11 @@ export default function Header() {
                 anchorEl={userMenuAnchor}
                 open={Boolean(userMenuAnchor)}
                 onClose={handleCloseUserMenu}
+                PaperProps={{
+                  sx: { bgcolor: theme.palette.primary.main, color: 'white' }}}
               >
-                <MenuItem onClick={handleProfile}>Προφίλ</MenuItem>
-                <MenuItem onClick={handleLogout}>Αποσύνδεση</MenuItem>
+                <MenuItem className="dropdown-item" onClick={handleProfile}>Προφίλ</MenuItem>
+                <MenuItem className="dropdown-item" onClick={handleLogout}>Αποσύνδεση</MenuItem>
               </Menu>
             </>
           )}

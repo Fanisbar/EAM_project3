@@ -15,11 +15,6 @@ export default function Footer() {
     }
   }, [location]);
 
-  // --- LOGIC ---
-
-  const showOwnerLinks = !user || user.role === "owner";
-
-  const showVetLinks = !user || user.role === "vet";
 
   const linkStyle = {
     display: "block",
@@ -58,11 +53,11 @@ export default function Footer() {
       <Container maxWidth="xl">
         <Grid
           container
-          spacing={12}
-          justifyContent={user ? "center" : "flex-start"}
+          spacing={25}
+          justifyContent="center"
         >
           {/* --- ΣΤΗΛΗ 1: Επικοινωνία --- */}
-          <Grid item xs={12} sm={6} md={3}>
+          <Grid item xs={12} sm={4} md={4}>
             <Typography component="h3" sx={headerStyle}>
               Επικοινωνία
             </Typography>
@@ -86,102 +81,8 @@ export default function Footer() {
             </Box>
           </Grid>
 
-          {/* --- ΣΤΗΛΗ 2: Ιδιοκτήτες --- */}
-          {showOwnerLinks && (
-            <Grid item xs={12} sm={6} md={3}>
-              <Typography component="h3" sx={headerStyle}>
-                Γρήγορη Πλοήγηση - Ιδιοκτήτες
-              </Typography>
-              <Link component={RouterLink} to="/owner/my_pets" sx={linkStyle}>
-                Τα Κατοικίδιά σας
-              </Link>
-              <Link
-                component={RouterLink}
-                to="/owner/find_vets/book_appointment"
-                sx={linkStyle}
-              >
-                Νέο Ραντεβού
-              </Link>
-              <Link
-                component={RouterLink}
-                to="/owner/appointments"
-                sx={linkStyle}
-              >
-                Τα Ραντεβού σας
-              </Link>
-              <Link component={RouterLink} to="/owner/find_vets" sx={linkStyle}>
-                Αναζήτηση Κτηνιάτρου
-              </Link>
-              <Link
-                component={RouterLink}
-                to="/owner/reports/new"
-                sx={linkStyle}
-              >
-                Νέα Δήλωση
-              </Link>
-              <Link component={RouterLink} to="/owner/history" sx={linkStyle}>
-                Ιστορικό Δηλώσεων
-              </Link>
-              <Link component={RouterLink} to="/owner/reviews" sx={linkStyle}>
-                Αξιολογήσεις
-              </Link>
-              <Link component={RouterLink} to="/owner/help" sx={linkStyle}>
-                Βοήθεια
-              </Link>
-            </Grid>
-          )}
-
-          {/* --- ΣΤΗΛΗ 3: Κτηνίατροι --- */}
-          {showVetLinks && (
-            <Grid item xs={12} sm={6} md={3}>
-              <Typography component="h3" sx={headerStyle}>
-                Γρήγορη Πλοήγηση - Κτηνίατροι
-              </Typography>
-              <Link
-                component={RouterLink}
-                to="/vet/register-pet"
-                sx={linkStyle}
-              >
-                Καταχώριση νέου ζώου
-              </Link>
-              <Link component={RouterLink} to="/vet/procedures" sx={linkStyle}>
-                Ιατρικές πράξεις
-              </Link>
-              <Link
-                component={RouterLink}
-                to="/vet/medical-records"
-                sx={linkStyle}
-              >
-                Ιστορικά
-              </Link>
-              <Link component={RouterLink} to="/vet/reports" sx={linkStyle}>
-                Δηλώσεις συμβάντων
-              </Link>
-              <Link
-                component={RouterLink}
-                to="/vet/availability"
-                sx={linkStyle}
-              >
-                Διαθεσιμότητα
-              </Link>
-              <Link
-                component={RouterLink}
-                to="/vet/appointments"
-                sx={linkStyle}
-              >
-                Ραντεβού
-              </Link>
-              <Link component={RouterLink} to="/vet/reviews" sx={linkStyle}>
-                Αξιολογήσεις
-              </Link>
-              <Link component={RouterLink} to="/vet/help" sx={linkStyle}>
-                Βοήθεια
-              </Link>
-            </Grid>
-          )}
-
-          {/* --- ΣΤΗΛΗ 4: Νομικά & About  --- */}
-          <Grid item xs={12} sm={6} md={3}>
+          {/* --- ΣΤΗΛΗ 2: Νομικά  --- */}
+          <Grid item xs={12} sm={4} md={4}>
             <Typography component="h3" sx={headerStyle}>
               Νομικά
             </Typography>
@@ -200,8 +101,11 @@ export default function Footer() {
             <Link component={RouterLink} to="/copyright" sx={linkStyle}>
               Πνευματικά Δικαιώματα
             </Link>
+          </Grid>
 
-            <Typography component="h3" sx={{ ...headerStyle, mt: 4 }}>
+          {/* --- ΣΤΗΛΗ 3: About  --- */}
+          <Grid item xs={12} sm={4} md={4}>
+            <Typography component="h3" sx={headerStyle}>
               Σχετικά με εμάς
             </Typography>
             <Link component={RouterLink} to="/about/who" sx={linkStyle}>
