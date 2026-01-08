@@ -98,7 +98,7 @@ function Home() {
     >
       <Header />
 
-      <Box sx={{ mt: "16px", mb: "16px", maxWidth: "600px" }}>
+      <Box sx={{ mt: "25px", mb: "16px", maxWidth: "600px" }}>
         <Typography
           variant="body1"
           sx={{
@@ -125,79 +125,12 @@ function Home() {
             fontSize: isMobile ? "18px" : "30px",
             fontWeight: 400,
             color: "#333333",
+            marginBottom: "55px"
           }}
         >
           Online, γρήγορα, εύκολα!
         </Typography>
       </Box>
-
-      <Paper
-        elevation={4}
-        sx={{
-          bgcolor: "rgba(255, 255, 255, 0.90)",
-          backdropFilter: "blur(12px)",
-          borderRadius: "24px",
-          padding: "32px 28px",
-          mt: "40px",
-          maxWidth: "400px",
-          width: "100%",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: "16px",
-          border: "1px solid rgba(255,255,255,0.6)",
-        }}
-      >
-        <Typography
-          sx={{
-            fontSize: "22px",
-            fontWeight: 700,
-            color: "#1a1a1a",
-            textAlign: "center",
-          }}
-        >
-          Βρήκατε χαμένο κατοικίδιο;
-        </Typography>
-
-        <Button
-          onClick={() => navigate("vet_search")}
-          fullWidth
-          sx={{
-            bgcolor: theme.palette.secondary.main,
-            color: "#ffffff",
-            borderRadius: "12px",
-            padding: "12px",
-            fontSize: "16px",
-            fontWeight: 600,
-            textTransform: "none",
-            boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
-            "&:hover": { bgcolor: "#2e8b3b", transform: "translateY(-1px)" },
-          }}
-        >
-          Αναζήτηση κτηνίατρου
-        </Button>
-
-        <Button
-          onClick={() => navigate("/report_found")}
-          fullWidth
-          variant="outlined"
-          sx={{
-            border: `2px solid ${theme.palette.secondary.main}`,
-            color: theme.palette.secondary.main,
-            borderRadius: "12px",
-            padding: "12px",
-            fontSize: "16px",
-            fontWeight: 600,
-            textTransform: "none",
-            "&:hover": {
-              bgcolor: "rgba(52, 164, 67, 0.08)",
-              border: `2px solid ${theme.palette.secondary.main}`,
-            },
-          }}
-        >
-          Ενημέρωση ιδιοκτήτη
-        </Button>
-      </Paper>
 
       <Box
         sx={{
@@ -211,6 +144,94 @@ function Home() {
           flexWrap: "wrap",
         }}
       >
+
+        <Paper
+          elevation={6}
+          sx={{
+            flex: 1,
+            minWidth: "300px",
+            maxWidth: "500px",
+            borderRadius: "24px",
+            overflow: "hidden",
+            alignSelf: "flex-start",
+            transition: "transform 0.3s ease, box-shadow 0.3s ease",
+            borderTop: `8px solid ${theme.palette.secondary.main}`,
+            "&:hover": {
+              transform: "translateY(-5px)",
+              boxShadow: "0 20px 40px rgba(0,0,0,0.15)",
+            },
+          }}
+        >
+          <Box
+            sx={{
+              p: 4,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              height: "100%",
+              justifyContent: "flex-start"
+            }}
+          >            
+            <Typography
+              variant="h5"
+              sx={{
+                fontWeight: 800,
+                mb: 3,
+                color: "#333",
+                textAlign: "center",
+              }}
+            >
+              Βρήκατε χαμένο κατοικίδιο;
+            </Typography>
+
+            <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 0.7, mt: 'auto' }}>
+              <Typography variant="body2" sx={{ fontWeight: 600, color: '#666', textAlign: 'center' }}>
+                  Θέλετε να το υιοθετήσετε;
+              </Typography>
+              <Button
+              onClick={() => navigate("vet_search")}
+              fullWidth
+              sx={{
+                  bgcolor: theme.palette.secondary.main,
+                  color: "#ffffff",
+                  borderRadius: "12px",
+                  padding: "12px",
+                  fontSize: "16px",
+                  fontWeight: 600,
+                  textTransform: "none",
+                  boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+                  "&:hover": { bgcolor: "#2e8b3b", transform: "translateY(-1px)" },
+              }}
+              >
+                Αναζήτηση κτηνίατρου
+              </Button>
+              <Typography variant="body2" sx={{ mt: 2, fontWeight: 600, color: '#666', textAlign: 'center' }}>
+                  Κάποιος το ψάχνει
+              </Typography>
+              <Button
+              onClick={() => navigate("/report_found")}
+              fullWidth
+              variant="outlined"
+              sx={{
+                  border: `2px solid ${theme.palette.secondary.main}`,
+                  color: theme.palette.secondary.main,
+                  borderRadius: "12px",
+                  padding: "12px",
+                  fontSize: "16px",
+                  fontWeight: 600,
+                  textTransform: "none",
+                  "&:hover": {
+                  bgcolor: "rgba(52, 164, 67, 0.08)",
+                  border: `2px solid ${theme.palette.secondary.main}`,
+                  },
+              }}
+              >
+              Δήλωση εύρεσης
+              </Button>
+            </Box>
+          </Box>
+        </Paper>
+
         <InfoCard
           icon={vetIcon}
           title="Είστε Κτηνίατρος;"
@@ -494,7 +515,7 @@ const InfoCard = ({ icon, title, items, navigate, accentColor }) => {
         transition: "transform 0.3s ease, box-shadow 0.3s ease",
         borderTop: `8px solid ${accentColor}`,
         "&:hover": {
-          transform: "translateY(-10px)",
+          transform: "translateY(-5px)",
           boxShadow: "0 20px 40px rgba(0,0,0,0.15)",
         },
       }}
