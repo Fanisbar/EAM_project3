@@ -18,6 +18,7 @@ import {
   DialogActions
 } from "@mui/material";
 import { Link as RouterLink, useNavigate } from "react-router-dom";
+import Navigation from "../../components/Navigation.js";
 
 const API_BASE = "http://localhost:5000/users";
 
@@ -131,7 +132,12 @@ export default function OwnerProfile() {
   const fullAddress = `${user.address ?? ""}, ${user.city ?? ""}, ${user.country ?? ""} ${user.zip ?? ""}`;
 
   return (
-    <Box sx={{ maxWidth: 1100 }}>
+    <Box>
+      <Navigation
+          backLabel="Επιστροφή"
+          backPath="/"
+          crumbs={[{ label: "Αρχική", path: "/" }, { label: "Ιδιοκτήτης", path: "/owner" }, { label: "Προφίλ" }]}
+      />
       {/* TITLE */}
       <Typography variant="h2" sx={{ mb: 1 }}>
         Προφίλ
