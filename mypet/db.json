@@ -196,7 +196,7 @@
       "image": "https://images.unsplash.com/photo-1537151608828-ea2b11777ee8"
     }
   ],
-
+  
   "medical_records": [
     {
       "id": "mr_1001",
@@ -205,7 +205,8 @@
       "date": "2024-03-15",
       "type": "Εμβολιασμός",
       "description": "Nobivac DHPPi",
-      "notes": "Ετήσιος εμβολιασμός. Καλή γενική κατάσταση."
+      "notes": "Ετήσιος εμβολιασμός. Καλή γενική κατάσταση.",
+      "status": "submitted"
     },
     {
       "id": "mr_1002",
@@ -214,7 +215,8 @@
       "date": "2023-03-10",
       "type": "Γενικός έλεγχος",
       "description": "Προληπτικός έλεγχος",
-      "notes": "Χωρίς παθολογικά ευρήματα."
+      "notes": "Χωρίς παθολογικά ευρήματα.",
+      "status": "submitted"
     },
     {
       "id": "mr_1003",
@@ -223,7 +225,8 @@
       "date": "2024-06-12",
       "type": "Εμβολιασμός",
       "description": "Purevax RCP",
-      "notes": "Εμβόλιο σε καλή ανοσολογική κατάσταση."
+      "notes": "Εμβόλιο σε καλή ανοσολογική κατάσταση.",
+      "status": "submitted"
     },
     {
       "id": "mr_1004",
@@ -232,7 +235,8 @@
       "date": "2023-06-05",
       "type": "Γενικός έλεγχος",
       "description": "Ετήσιος έλεγχος υγείας",
-      "notes": "Φυσιολογικά ζωτικά σημεία."
+      "notes": "Φυσιολογικά ζωτικά σημεία.",
+      "status": "submitted"
     },
     {
       "id": "mr_1005",
@@ -241,10 +245,32 @@
       "date": "2024-01-20",
       "type": "Εμβολιασμός",
       "description": "Εμβόλιο μυξωμάτωσης",
-      "notes": "Συστάθηκε επανάληψη σε 12 μήνες."
+      "notes": "Συστάθηκε επανάληψη σε 12 μήνες.",
+      "status": "submitted"
+    },
+    {
+      "id": "mr_1767863313829",
+      "petId": "p1",
+      "vetId": "vet1",
+      "date": "2026-01-20",
+      "type": "Εμβολιασμός",
+      "description": "Εμβολιασμός",
+      "notes": "testing action",
+      "status": "submitted",
+      "createdAt": "2026-01-08T09:08:33.829Z"
+    },
+    {
+      "id": "mr_1767863339454",
+      "petId": "p1",
+      "vetId": "vet1",
+      "date": "2026-01-21",
+      "type": "Χειρουργείο",
+      "description": "Χειρουργείο",
+      "notes": "test test",
+      "status": "submitted",
+      "createdAt": "2026-01-08T09:08:59.454Z"
     }
   ],
-
   "owner_reports": [],
   "appointments": [],
   "reviews": [],

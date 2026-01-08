@@ -1,25 +1,61 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Box,
   Typography,
-  Breadcrumbs,
-  Link,
   Button,
   TextField,
   MenuItem,
   Stack,
   Paper,
+  FormControl,
+  RadioGroup,
+  FormControlLabel,
+  Radio,
+  Avatar,
+  Alert,
+  Divider,
 } from "@mui/material";
-import { Link as RouterLink } from "react-router-dom";
 import Navigation from "../../components/Navigation";
 
 export default function VetMedicalProcedure() {
+  const vetId = localStorage.getItem("userId");
+
   const [form, setForm] = useState({
     procedureType: "",
-    pet: "",
+    petId: "",
     date: "",
     notes: "",
   });
+
+  const [pets, setPets] = useState([]);
+  const [search, setSearch] = useState("");
+  const [drafts, setDrafts] = useState([]);
+  const [successMessage, setSuccessMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    fetch("http://localhost:5000/pets")
+      .then((res) => res.json())
+      .then((data) => setPets(data));
+  }, []);
+
+  const loadDrafts = () => {
+    fetch(
+      `http://localhost:5000/medical_records?vetId=${vetId}&status=draft`
+    )
+      .then((res) => res.json())
+      .then((data) => setDrafts(data));
+  };
+
+  useEffect(() => {
+    loadDrafts();
+  }, [vetId]);
+
+  const filteredPets = pets.filter(
+    (pet) =>
+      pet.microchip?.includes(search) ||
+      pet.name.toLowerCase().includes(search.toLowerCase())
+  );
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -28,10 +64,57 @@ export default function VetMedicalProcedure() {
   const handleClear = () => {
     setForm({
       procedureType: "",
-      pet: "",
+      petId: "",
       date: "",
       notes: "",
     });
+    setSearch("");
+  };
+
+  const submitRecord = async (status) => {
+    if (!form.procedureType || !form.petId || !form.date) return;
+
+    setLoading(true);
+
+    const payload = {
+      id: `mr_${Date.now()}`,
+      petId: form.petId,
+      vetId,
+      date: form.date,
+      type: form.procedureType,
+      description: form.procedureType,
+      notes: form.notes,
+      status,
+      createdAt: new Date().toISOString(),
+    };
+
+    await fetch("http://localhost:5000/medical_records", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+
+    setSuccessMessage(
+      status === "draft"
+        ? "Η ιατρική πράξη αποθηκεύτηκε προσωρινά."
+        : "Η ιατρική πράξη καταχωρίστηκε επιτυχώς."
+    );
+
+    handleClear();
+    loadDrafts();
+    setLoading(false);
+
+    setTimeout(() => setSuccessMessage(""), 4000);
+  };
+
+  const editDraft = (draft) => {
+    setForm({
+      procedureType: draft.type,
+      petId: draft.petId,
+      date: draft.date,
+      notes: draft.notes || "",
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -46,55 +129,98 @@ export default function VetMedicalProcedure() {
         ]}
       />
 
-      {/* TITLE */}
       <Typography variant="h2" sx={{ mb: 3 }}>
         Νέα ιατρική πράξη σε κατοικίδιο
       </Typography>
 
-      {/* FORM */} 
-      <Paper sx={{ p: 3 }}>
-        <Stack spacing={3}>
-          {/* ΙΑΤΡΙΚΗ ΠΡΑΞΗ */}
+      {successMessage && (
+        <Alert severity="success" sx={{ mb: 3 }}>
+          {successMessage}
+        </Alert>
+      )}
+
+      <Paper sx={{ p: 3, mb: 5 }}>
+        <Stack spacing={4}>
           <TextField
             select
-            required
-            label="Ιατρική πράξη (*)"
+            label="Ιατρική πράξη"
             name="procedureType"
             value={form.procedureType}
             onChange={handleChange}
+            required
           >
-            <MenuItem value="vaccination">Εμβολιασμός</MenuItem>
-            <MenuItem value="sterilization">Στείρωση</MenuItem>
-            <MenuItem value="surgery">Χειρουργείο</MenuItem>
-            <MenuItem value="birth">Γέννηση</MenuItem>
+            <MenuItem value="Εμβολιασμός">Εμβολιασμός</MenuItem>
+            <MenuItem value="Στείρωση">Στείρωση</MenuItem>
+            <MenuItem value="Χειρουργείο">Χειρουργείο</MenuItem>
+            <MenuItem value="Γέννηση">Γέννηση</MenuItem>
+            <MenuItem value="Γενικός έλεγχος">Γενικός έλεγχος</MenuItem>
           </TextField>
 
-          {/* ΚΑΤΟΙΚΙΔΙΟ */}
           <TextField
-            select
-            required
-            label="Κατοικίδιο (*)"
-            name="pet"
-            value={form.pet}
-            onChange={handleChange}
-          >
-            {/* προσωρινά hardcoded – backend αργότερα */}
-            <MenuItem value="rex">Ρεξ (111522029000)</MenuItem>
-            <MenuItem value="luna">Λούνα (9988776655)</MenuItem>
-          </TextField>
+            label="Αναζήτηση με όνομα ή microchip"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
 
-          {/* ΗΜΕΡΟΜΗΝΙΑ */}
+          <FormControl>
+            <RadioGroup
+              value={form.petId}
+              onChange={(e) =>
+                setForm({ ...form, petId: e.target.value })
+              }
+            >
+              {filteredPets.map((pet) => (
+                <Paper
+                  key={pet.id}
+                  variant="outlined"
+                  sx={{
+                    mb: 2,
+                    p: 2,
+                    cursor: "pointer",
+                    border:
+                      form.petId === pet.id
+                        ? "2px solid #1976d2"
+                        : "1px solid #e0e0e0",
+                  }}
+                  onClick={() =>
+                    setForm({ ...form, petId: pet.id })
+                  }
+                >
+                  <FormControlLabel
+                    value={pet.id}
+                    control={<Radio />}
+                    label={
+                      <Box sx={{ display: "flex", gap: 2 }}>
+                        <Avatar src={pet.image}>
+                          {!pet.image && pet.name[0]}
+                        </Avatar>
+                        <Box>
+                          <Typography fontWeight="bold">
+                            {pet.name}
+                          </Typography>
+                          <Typography variant="body2">
+                            {pet.type} • {pet.microchip}
+                          </Typography>
+                        </Box>
+                      </Box>
+                    }
+                    sx={{ m: 0 }}
+                  />
+                </Paper>
+              ))}
+            </RadioGroup>
+          </FormControl>
+
           <TextField
-            required
             type="date"
-            label="Ημερομηνία ενέργειας"
             name="date"
+            label="Ημερομηνία"
             InputLabelProps={{ shrink: true }}
             value={form.date}
             onChange={handleChange}
+            required
           />
 
-          {/* ΠΑΡΑΤΗΡΗΣΕΙΣ */}
           <TextField
             multiline
             minRows={4}
@@ -104,22 +230,80 @@ export default function VetMedicalProcedure() {
             onChange={handleChange}
           />
 
-          {/* ACTIONS */}
           <Stack
             direction={{ xs: "column", sm: "row" }}
-            spacing={2}
             justifyContent="space-between"
-            sx={{ mt: 2 }}
+            spacing={2}
           >
-            <Button variant="contained" color="error" onClick={handleClear}>
-              Καθαρισμός όλων
+            <Button
+              color="error"
+              variant="contained"
+              onClick={handleClear}
+              disabled={loading}
+            >
+              Καθαρισμός
             </Button>
 
-            <Button variant="contained" color="secondary">
-              Επιβεβαίωση & καταχώριση
-            </Button>
+            <Stack direction="row" spacing={2}>
+              <Button
+                variant="contained"
+                onClick={() => submitRecord("draft")}
+                disabled={loading}
+              >
+                Προσωρινή αποθήκευση
+              </Button>
+              <Button
+                variant="contained"
+                color="secondary"
+                onClick={() => submitRecord("submitted")}
+                disabled={loading}
+              >
+                Επιβεβαίωση & καταχώριση
+              </Button>
+            </Stack>
           </Stack>
         </Stack>
+      </Paper>
+
+      <Paper sx={{ p: 3 }}>
+        <Typography variant="h4" sx={{ mb: 2 }}>
+          Πρόχειρες ιατρικές πράξεις
+        </Typography>
+
+        {drafts.length === 0 ? (
+          <Typography color="text.secondary">
+            Δεν υπάρχουν πρόχειρες καταχωρίσεις.
+          </Typography>
+        ) : (
+          <Stack spacing={2}>
+            {drafts.map((d) => (
+              <Paper key={d.id} variant="outlined" sx={{ p: 2 }}>
+                <Stack
+                  direction={{ xs: "column", sm: "row" }}
+                  justifyContent="space-between"
+                  alignItems="center"
+                  spacing={2}
+                >
+                  <Box>
+                    <Typography fontWeight="bold">
+                      {d.type}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      {d.date}
+                    </Typography>
+                  </Box>
+
+                  <Button
+                    variant="outlined"
+                    onClick={() => editDraft(d)}
+                  >
+                    Συνέχεια επεξεργασίας
+                  </Button>
+                </Stack>
+              </Paper>
+            ))}
+          </Stack>
+        )}
       </Paper>
     </Box>
   );
