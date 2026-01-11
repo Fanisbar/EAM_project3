@@ -36,20 +36,20 @@ const rows = [
     { image: 'https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=150&q=80', name: 'Ρεξ', microchip: '111520220900', type: 'Σκύλος', gender: 'Αρσενικό', breed: 'Golden Retriever', color: 'Ξανθό', date: '11/11/2024', location: 'Ζωγράφου, Αθήνα' },
     { image: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=150&q=80', name: 'Μπιάνκα', microchip: '111520220901', type: 'Γάτα', gender: 'Θηλυκό', breed: 'Ευρωπαϊκή', color: 'Άσπρο', date: '03/06/2024', location: 'Αγ. Σοφία, Πάτρα' },
     { image: 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=150&q=80', name: 'Μαξ', microchip: '111520220902', type: 'Σκύλος', gender: 'Αρσενικό', breed: 'Labrador', color: 'Μαύρο', date: '26/03/2025', location: 'Εξαπλάτανος, Πέλλα' },
-    { image: 'https://images.unsplash.com/photo-1585110396065-883013c988be?auto=format&fit=crop&w=150&q=80', name: 'Μόκα', microchip: '111520220903', type: 'Κουνέλι', gender: 'Θηλυκό', breed: 'Νάνος', color: 'Καφέ', date: '30/10/2025', location: 'Δαύλεια, Λιβαδειά' },
+    { image: 'https://images.unsplash.com/photo-1726343461237-c4141489ffb4?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', name: 'Μόκα', microchip: '111520220903', type: 'Κουνέλι', gender: 'Θηλυκό', breed: 'Νάνος', color: 'Καφέ', date: '30/10/2025', location: 'Δαύλεια, Λιβαδειά' },
     { image: 'https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=150&q=80', name: 'Λούνα', microchip: '111520220904', type: 'Γάτα', gender: 'Θηλυκό', breed: 'Σιάμ', color: 'Γκρι', date: '14/02/2021', location: 'Κέντρο, Θεσσαλονίκη' },
     { image: 'https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=150&q=80', name: 'Άρης', microchip: '111520220905', type: 'Σκύλος', gender: 'Αρσενικό', breed: 'Μπόξερ', color: 'Καφέ', date: '12/01/2024', location: 'Ηράκλειο, Κρήτη' },
     { image: 'https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?auto=format&fit=crop&w=150&q=80', name: 'Λίλα', microchip: '111520220906', type: 'Χελώνα', gender: 'Θηλυκό', breed: 'Ξηράς', color: 'Πράσινο', date: '22/01/2023', location: 'Καρδίτσα' },
-    { image: 'https://images.unsplash.com/photo-1596727147705-54a9d0820948?auto=format&fit=crop&w=150&q=80', name: 'Μάρκος', microchip: '111520220907', type: 'Φίδι', gender: 'Αρσενικό', breed: 'Πύθωνας', color: 'Κίτρινο', date: '29/08/2022', location: 'Καλαμαριά, Θεσσαλονίκη' },
-    { image: 'https://images.unsplash.com/photo-1555542220-42289c8a983b?auto=format&fit=crop&w=150&q=80', name: 'Μήτσος', microchip: '111520220908', type: 'Ιγκουάνα', gender: 'Αρσενικό', breed: 'Πράσινο', color: 'Πράσινο', date: '14/10/2023', location: 'Κηφισιά, Αθήνα' },
-    { image: 'https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=150&q=80', name: 'Ντόλυ', microchip: '111520220909', type: 'Άλογο', gender: 'Θηλυκό', breed: 'Αραβικό', color: 'Καφέ', date: '26/02/2020', location: 'Άγρια Δύση' },
+    { image: 'https://images.unsplash.com/photo-1550172268-9a48af98ac5f?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', name: 'Μάρκος', microchip: '111520220907', type: 'Φίδι', gender: 'Αρσενικό', breed: 'Πύθωνας', color: 'Κίτρινο', date: '29/08/2022', location: 'Καλαμαριά, Θεσσαλονίκη' },
+    { image: 'https://www.neolaia.gr/wp-content/uploads/2015/03/111.png', name: 'Μήτσος', microchip: '111520220908', type: 'Ιγκουάνα', gender: 'Αρσενικό', breed: 'Πράσινο', color: 'Πράσινο', date: '14/10/2023', location: 'Κηφισιά, Αθήνα' },
+    { image: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgcfZFHWpBOtQcKWJEsXIRwKT6HCTjv2pobCb057U3HwpNWy09x_ire2y9WyeF-ce4eGDSnHK2I3fFFh1hXUmIz-d1fwFo1RCHM8ANa_o_ZTrmigI-3KjHdlA3KB8c0Ne9xebTAsQWuL64/s1600/113.jpg', name: 'Ντόλυ', microchip: '111520220909', type: 'Άλογο', gender: 'Θηλυκό', breed: 'Αραβικό', color: 'Καφέ', date: '26/02/2020', location: 'Άγρια Δύση' },
     { image: 'https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?auto=format&fit=crop&w=150&q=80', name: 'Μπρούνο', microchip: '111520220910', type: 'Σκύλος', gender: 'Αρσενικό', breed: 'Pug', color: 'Μπεζ', date: '19/09/2024', location: 'Αρεόπολη, Λακωνία' },
-    { image: 'https://images.unsplash.com/photo-1520427651030-97598687707e?auto=format&fit=crop&w=150&q=80', name: 'Ρία', microchip: '111520220911', type: 'Κουνάβι', gender: 'Θηλυκό', breed: '-', color: 'Γκρι', date: '11/03/2020', location: 'Ιλίσια, Αθήνα' },
+    { image: 'https://image.petmd.com/files/styles/863x625/public/2023-09/ferret%20on%20leash.jpg', name: 'Ρία', microchip: '111520220911', type: 'Κουνάβι', gender: 'Θηλυκό', breed: '-', color: 'Γκρι', date: '11/03/2020', location: 'Ιλίσια, Αθήνα' },
     { image: 'https://images.unsplash.com/photo-1598133894008-61f7fdb8cc3a?auto=format&fit=crop&w=150&q=80', name: 'Φοίβος', microchip: '111520220912', type: 'Σκύλος', gender: 'Αρσενικό', breed: 'Husky', color: 'Ασπρόμαυρο', date: '05/01/2025', location: 'Περιστέρι, Αθήνα' },
-    { image: 'https://images.unsplash.com/photo-1519052537078-e6302a4968ef?auto=format&fit=crop&w=150&q=80', name: 'Μιλού', microchip: '111520220913', type: 'Γάτα', gender: 'Θηλυκό', breed: 'Περσίας', color: 'Άσπρο', date: '18/12/2024', location: 'Βόλος, Μαγνησία' },
+    { image: 'https://images.unsplash.com/photo-1591429939960-b7d5add10b5c?q=80&w=686&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', name: 'Μιλού', microchip: '111520220913', type: 'Γάτα', gender: 'Θηλυκό', breed: 'Περσίας', color: 'Άσπρο', date: '18/12/2024', location: 'Βόλος, Μαγνησία' },
     { image: 'https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=150&q=80', name: 'Ρόκυ', microchip: '111520220914', type: 'Σκύλος', gender: 'Αρσενικό', breed: 'Pitbull', color: 'Καφέ', date: '22/11/2025', location: 'Γλυφάδα, Αθήνα' },
-    { image: 'https://images.unsplash.com/photo-1552728089-57bdde30ebd1?auto=format&fit=crop&w=150&q=80', name: 'Πέπε', microchip: '111520220915', type: 'Παπαγάλος', gender: 'Άγνωστο', breed: 'Macaw', color: 'Πολύχρωμο', date: '10/09/2024', location: 'Νέα Σμύρνη, Αθήνα' },
-    { image: 'https://images.unsplash.com/photo-1495360019602-e001922271aa?auto=format&fit=crop&w=150&q=80', name: 'Σίμπα', microchip: '111520220916', type: 'Γάτα', gender: 'Αρσενικό', breed: 'Ginger', color: 'Πορτοκαλί', date: '14/03/2023', location: 'Χανιά, Κρήτη' },
+    { image: 'https://images.unsplash.com/photo-1645760314578-9a2db877a8b5?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHBhcnJvdCUyMG1hY2F3fGVufDB8fDB8fHwy', name: 'Πέπε', microchip: '111520220915', type: 'Παπαγάλος', gender: 'Άγνωστο', breed: 'Macaw', color: 'Πολύχρωμο', date: '10/09/2024', location: 'Νέα Σμύρνη, Αθήνα' },
+    { image: 'https://images.unsplash.com/photo-1664138304624-bc468f60d1c7?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8b3JhbmdlJTIwZ2luZ2VyJTIwY2F0fGVufDB8fDB8fHwy', name: 'Σίμπα', microchip: '111520220916', type: 'Γάτα', gender: 'Αρσενικό', breed: 'Ginger', color: 'Πορτοκαλί', date: '14/03/2023', location: 'Χανιά, Κρήτη' },
     { image: 'https://images.unsplash.com/photo-1507146426996-ef05306b995a?auto=format&fit=crop&w=150&q=80', name: 'Ήρα', microchip: '111520220917', type: 'Σκύλος', gender: 'Θηλυκό', breed: 'Doberman', color: 'Μαύρο', date: '02/07/2024', location: 'Λάρισα' },
     { image: 'https://images.unsplash.com/photo-1425082661705-1834bfd09dca?auto=format&fit=crop&w=150&q=80', name: 'Θανάσης', microchip: '111520220918', type: 'Χάμστερ', gender: 'Αρσενικό', breed: '-', color: 'Καφέ', date: '28/05/2025', location: 'Ξάνθη' },
     { image: 'https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?auto=format&fit=crop&w=150&q=80', name: 'Κανέλα', microchip: '111520220919', type: 'Γάτα', gender: 'Θηλυκό', breed: 'Tabby', color: 'Καφέ', date: '09/02/2022', location: 'Ναύπλιο' },
@@ -443,19 +443,26 @@ function AllLostPets() {
                                 <Box sx={{ 
                                     display: 'flex', 
                                     alignItems: 'center', 
-                                    justifyContent: 'center', 
+                                    justifyContent: 'center',
+                                    flexDirection: 'column',
+                                    textAlign: 'center',
+                                    gap: 1.5,
                                     p: 2, 
                                     bgcolor: '#f8f9fa',
                                     borderLeft: { sm: '1px solid #eee' },
                                     minWidth: 150
                                 }}>
+                                    <Typography>
+                                        Βρήκατε αυτό το κατοικίδιο?
+                                    </Typography>
                                     <Button 
-                                        variant="outlined" 
+                                        variant="contained"
+                                        bgcolor='theme.palette.primary.main'
                                         fullWidth={false}
                                         onClick={() => console.log('Details for', row.name)}
                                         sx={{ borderRadius: 20, textTransform: 'none', px: 3 }}
                                     >
-                                        Λεπτομέρειες
+                                        Δηλώστε το
                                     </Button>
                                 </Box>
                             </Card>

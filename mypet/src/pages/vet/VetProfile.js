@@ -3,8 +3,6 @@ import {
   Box,
   Typography,
   Button,
-  Breadcrumbs,
-  Link,
   Card,
   CardContent,
   Stack,
@@ -15,9 +13,11 @@ import {
   DialogTitle,
   DialogContent,
   DialogContentText,
-  DialogActions
+  DialogActions,
+  Avatar,
+  Chip
 } from "@mui/material";
-import { Link as RouterLink, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import Navigation from "../../components/Navigation.js";
 
 const API_BASE = "http://localhost:5000/users";
@@ -138,56 +138,87 @@ export default function VetProfile() {
           backPath="/"
           crumbs={[{ label: "Αρχική", path: "/" }, { label: "Κτηνίατρος", path: "/vet" }, { label: "Προφίλ" }]}
       />
-      {/* TITLE */}
-      <Typography variant="h2" sx={{ mb: 1 }}>
-        Προφίλ
-      </Typography>
-      <Typography color="text.secondary" sx={{ mb: 4 }}>
-        Στοιχεία κτηνιάτρου
+      
+      {/* --- HEADER --- */}
+      <Box sx={{ mb: 5, display: 'flex', alignItems: 'center', gap: 3, flexWrap: 'wrap' }}>
+        <Avatar 
+            src={user.image} 
+            alt={fullName}
+            sx={{ width: 120, height: 120, boxShadow: 3, border: '4px solid white' }}
+        />
+        
+        <Box>
+            <Typography variant="h2" fontWeight="bold" sx={{ mb: 1 }}>
+                {fullName}
+            </Typography>
+            
+            {user.specialty && (
+                <Chip label={user.specialty} color="primary" sx={{ mb: 2, fontSize: '1rem', fontWeight: 500 }} />
+            )}
+
+            {user.bio && (
+                <Box sx={{ 
+                    bgcolor: '#f5f5f5', 
+                    p: 2, 
+                    borderRadius: 2, 
+                    borderLeft: '4px solid #1976d2',
+                    maxWidth: '600px'
+                }}>
+                    <Typography variant="body1" fontStyle="italic" color="text.secondary">
+                        "{user.bio}"
+                    </Typography>
+                </Box>
+            )}
+        </Box>
+      </Box>
+
+      <Typography color="text.secondary" sx={{ mb: 2, fontWeight: 'bold', textTransform: 'uppercase', fontSize: '0.85rem' }}>
+        Αναλυτικα Στοιχεια
       </Typography>
 
-      {/* CONTENT */}
-      <Stack direction={{ xs: "column", md: "row" }} spacing={4}>
-        {/* ACCOUNT */}
-        <Card sx={{ flex: 1 }}>
-          <CardContent>
-            <Typography fontWeight={600} sx={{ mb: 2 }}>
+      {/* CONTENT STACK */}
+      <Stack direction={{ xs: "column", md: "row" }} spacing={4} alignItems="flex-start">
+        {/* CARD 1 */}
+        <Card sx={{ flex: 1, boxShadow: 3, borderRadius: 3 }}>
+          <CardContent sx={{ p: 3 }}>
+            <Typography variant="h6" fontWeight={700} sx={{ mb: 3, color: 'primary.main' }}>
               Στοιχεία λογαριασμού
             </Typography>
 
             <Stack spacing={2}>
               <Field label="Ονοματεπώνυμο" value={fullName || "—"} />
               <Field label="Email" value={user.email || "—"} />
+              <Field label="Ειδικότητα" value={user.specialty || "—"} />
               <Field label="Χρόνια εμπειρίας" value={user.experienceYears || "—"} />
               <Field label="ΑΦΜ" value={user.afm || "—"} />
             </Stack>
 
             <Divider sx={{ my: 3 }} />
 
-            <Button variant="contained">Επεξεργασία</Button>
+            <Button variant="outlined" fullWidth>Επεξεργασία</Button>
           </CardContent>
         </Card>
 
-        {/* CLINIC */}
-        <Card sx={{ flex: 1 }}>
-          <CardContent>
-            <Typography fontWeight={600} sx={{ mb: 2 }}>
+        {/* CARD 2 */}
+        <Card sx={{ flex: 1, boxShadow: 3, borderRadius: 3 }}>
+          <CardContent sx={{ p: 3 }}>
+            <Typography variant="h6" fontWeight={700} sx={{ mb: 3, color: 'primary.main' }}>
               Στοιχεία ιατρείου
             </Typography>
 
             <Stack spacing={2}>
-              <Field label="Διεύθυνση ιατρείου" value={clinicAddress || "—"} />
+              <Field label="Διεύθυνση ιατρείου" value={clinicAddress} />
               <Field label="Τηλέφωνο εργασίας" value={user.workPhone || "—"} />
               <Field label="Προσωπικό τηλέφωνο" value={user.personalPhone || "—"} />
             </Stack>
 
             <Divider sx={{ my: 3 }} />
 
-            <Button variant="contained">Επεξεργασία</Button>
+            <Button variant="outlined" fullWidth>Επεξεργασία</Button>
           </CardContent>
         </Card>
       </Stack>
-      <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 4, mb: 4 }}>
+      <Box sx={{ display: "flex", justifyContent: "flex-end", mt: -14, mb: 17 }}>
         <Button 
           variant="contained" 
           color="error"
@@ -208,13 +239,6 @@ export default function VetProfile() {
               },
             },
           }}
-        PaperProps={{
-            sx: {
-                borderRadius: 3,
-                padding: 1,
-                boxShadow: '0 8px 32px rgba(0,0,0,0.2)'
-            }
-        }}
       >
         <DialogTitle sx={{ fontWeight: 'bold', color: 'error.main', textAlign: 'center' }}>
           Διαγραφή Λογαριασμού
@@ -256,16 +280,19 @@ function Field({ label, value }) {
   return (
     <Box
       sx={{
-        bgcolor: "#ead7d7",
+        bgcolor: "#f5f5f5",
         px: 2,
-        py: 1.2,
-        borderRadius: 1,
+        py: 1.5,
+        borderRadius: 2,
+        border: '1px solid #eee'
       }}
     >
-      <Typography variant="caption" fontWeight={600}>
+      <Typography variant="caption" fontWeight={700} color="text.secondary" sx={{ textTransform: 'uppercase', letterSpacing: 0.5 }}>
         {label}
       </Typography>
-      <Typography>{value}</Typography>
+      <Typography variant="body1" fontWeight={500} color="text.primary">
+        {value}
+      </Typography>
     </Box>
   );
 }
