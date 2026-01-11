@@ -16,6 +16,7 @@ import {
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
+import SearchIcon from "@mui/icons-material/Search";
 
 import vetIcon from "../media/vet_icon.png";
 import ownerIcon from "../media/owner_icon.png";
@@ -98,6 +99,7 @@ function Home() {
     >
       <Header />
 
+      {/* --- HERO TEXT & FIND VET SECTION --- */}
       <Box sx={{ mt: "25px", mb: "16px", maxWidth: "600px" }}>
         <Typography
           variant="body1"
@@ -125,144 +127,134 @@ function Home() {
             fontSize: isMobile ? "18px" : "30px",
             fontWeight: 400,
             color: "#333333",
-            marginBottom: "55px"
+            marginBottom: "40px",
           }}
         >
           Online, γρήγορα, εύκολα!
         </Typography>
       </Box>
 
+      <Paper
+        elevation={4}
+        sx={{
+          p: 3,
+          mb: 8,
+          borderRadius: "20px",
+          maxWidth: "450px",
+          width: "100%",
+          background: "linear-gradient(135deg, #1e2b5d 0%, #1565c0 100%)",
+          color: "white",
+          display: "flex",
+          flexDirection: "column",
+          gap: 2,
+        }}
+      >
+        <Typography variant="h5" fontWeight="bold">
+          Ψάχνετε Κτηνίατρο;
+        </Typography>
+        <Typography variant="body2" sx={{ opacity: 0.9 }}>
+          Βρείτε τον κατάλληλο γιατρό, δείτε αξιολογήσεις και κλείστε ραντεβού
+          άμεσα.
+        </Typography>
+        <Button
+          onClick={() => navigate("/vet_search")}
+          variant="contained"
+          startIcon={<SearchIcon />}
+          sx={{
+            bgcolor: "white",
+            color: "#1e2b5d",
+            fontWeight: "bold",
+            borderRadius: "12px",
+            py: 1.5,
+            "&:hover": {
+              bgcolor: "#f5f5f5",
+            },
+          }}
+        >
+          Αναζήτηση Κτηνιάτρου
+        </Button>
+      </Paper>
+
+      {/* --- CARDS SECTION --- */}
       <Box
         sx={{
           display: "flex",
           flexDirection: isMobileLarge ? "column" : "row",
           justifyContent: "center",
           alignItems: "stretch",
-          gap: "40px",
+          gap: "30px",
           width: "100%",
-          mt: "100px",
           flexWrap: "wrap",
         }}
       >
-
-        <Paper
-          elevation={6}
-          sx={{
-            flex: 1,
-            minWidth: "300px",
-            maxWidth: "500px",
-            borderRadius: "24px",
-            overflow: "hidden",
-            alignSelf: "flex-start",
-            transition: "transform 0.3s ease, box-shadow 0.3s ease",
-            borderTop: `8px solid ${theme.palette.secondary.main}`,
-            "&:hover": {
-              transform: "translateY(-5px)",
-              boxShadow: "0 20px 40px rgba(0,0,0,0.15)",
-            },
-          }}
-        >
-          <Box
-            sx={{
-              p: 4,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              height: "100%",
-              justifyContent: "flex-start"
-            }}
-          >            
-            <Typography
-              variant="h5"
-              sx={{
-                fontWeight: 800,
-                mb: 3,
-                color: "#333",
-                textAlign: "center",
-              }}
-            >
-              Βρήκατε χαμένο κατοικίδιο;
-            </Typography>
-
-            <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 0.7, mt: 'auto' }}>
-              <Typography variant="body2" sx={{ fontWeight: 600, color: '#666', textAlign: 'center' }}>
-                  Θέλετε να το υιοθετήσετε;
-              </Typography>
-              <Button
-              onClick={() => navigate("vet_search")}
-              fullWidth
-              sx={{
-                  bgcolor: theme.palette.secondary.main,
-                  color: "#ffffff",
-                  borderRadius: "12px",
-                  padding: "12px",
-                  fontSize: "16px",
-                  fontWeight: 600,
-                  textTransform: "none",
-                  boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
-                  "&:hover": { bgcolor: "#2e8b3b", transform: "translateY(-1px)" },
-              }}
-              >
-                Αναζήτηση κτηνίατρου
-              </Button>
-              <Typography variant="body2" sx={{ mt: 2, fontWeight: 600, color: '#666', textAlign: 'center' }}>
-                  Κάποιος το ψάχνει
-              </Typography>
-              <Button
-              onClick={() => navigate("/report_found")}
-              fullWidth
-              variant="outlined"
-              sx={{
-                  border: `2px solid ${theme.palette.secondary.main}`,
-                  color: theme.palette.secondary.main,
-                  borderRadius: "12px",
-                  padding: "12px",
-                  fontSize: "16px",
-                  fontWeight: 600,
-                  textTransform: "none",
-                  "&:hover": {
-                  bgcolor: "rgba(52, 164, 67, 0.08)",
-                  border: `2px solid ${theme.palette.secondary.main}`,
-                  },
-              }}
-              >
-              Δήλωση εύρεσης
-              </Button>
-            </Box>
-          </Box>
-        </Paper>
-
+        {/* CARD 1: VET */}
         <InfoCard
           icon={vetIcon}
           title="Είστε Κτηνίατρος;"
+          subtitle="Διαχειριστείτε ψηφιακά τα περιστατικά και τα ραντεβού σας"
           navigate={navigate}
           accentColor={theme.palette.primary.main}
           items={[
-            { text: 'Καταχώριση νέου κατοικιδίου', path: '/vet/register-pet' },
-            { text: 'Διαχείριση ραντεβού', path: '/vet/appointments' },
-            { text: 'Καταγραφή ιατρικών πράξεων', path: '/vet/procedures' }
+            {
+              text: "Καταγραφή νέων κατοικιδίων και στοιχείων ταυτότητας",
+              path: "/vet/register-pet",
+            },
+            {
+              text: "Οργάνωση και επιβεβαίωση ραντεβού",
+              path: "/vet/appointments",
+            },
+            {
+              text: "Τήρηση ιατρικού ιστορικού και πράξεων",
+              path: "/vet/procedures",
+            },
           ]}
         />
 
+        {/* CARD 2: OWNER */}
         <InfoCard
           icon={ownerIcon}
-          title="Είστε Ιδιοκτήτης;"
+          title="Έχετε Κατοικίδιο;"
+          subtitle="Όλα όσα χρειάζεστε για την υγεία και την ασφάλειά του"
           navigate={navigate}
           accentColor="#FF9800"
           items={[
-            { text: 'Πρόσβαση στο βιβλιάριο υγείας', path: '/owner/my_pets' },
-            { text: 'Δήλωση απώλειας/εύρεσης', path: '/owner/reports/new' },
-            { text: 'Αναζήτηση & αξιολόγηση κτηνιάτρου', path: '/owner/find_vets' }
+            {
+              text: "Πρόσβαση στο βιβλιάριο υγείας των κατοικιδίων σας",
+              path: "/owner/my_pets",
+            },
+            {
+              text: "Διαχείριση και παρακολούθηση ραντεβού",
+              path: "/owner/appointments",
+            },
+            {
+              text: "Δήλωση απώλειας κατοικιδίου",
+              path: "/owner/reports/new",
+            },
+          ]}
+        />
+
+        {/* CARD 3: LOST PETS */}
+        <InfoCard
+          emoji="🐶"
+          title="Χαμένα Κατοικίδια"
+          subtitle="Βοηθήστε να επανενωθούν τα κατοικίδια με τους ιδιοκτήτες τους"
+          navigate={navigate}
+          accentColor="#d32f2f"
+          isEmoji={true}
+          items={[
+            {
+              text: "Δήλωση εύρεσης κατοικιδίου",
+              path: "/report_found",
+            },
+            {
+              text: "Προβολή αγγελιών χαμένων κατοικιδίων",
+              path: "/all_lost_pets",
+            },
           ]}
         />
       </Box>
 
-      <Box sx={{ mt: "60px", textAlign: "center", width: "100%" }}>
-        <Typography sx={{ fontSize: "18px", color: "#555", fontWeight: 500 }}>
-          ...και άλλες διαθέσιμες υπηρεσίες για τη διαχείριση και την φροντίδα κατοικιδίων
-        </Typography>
-      </Box>
-
+      {/* --- CAROUSEL SECTION --- */}
       <Box sx={{ width: "100%", mt: "100px" }}>
         <Box
           sx={{
@@ -502,7 +494,16 @@ function Home() {
   );
 }
 
-const InfoCard = ({ icon, title, items, navigate, accentColor }) => {
+const InfoCard = ({
+  icon,
+  emoji,
+  title,
+  subtitle,
+  items,
+  navigate,
+  accentColor,
+  isEmoji,
+}) => {
   return (
     <Paper
       elevation={6}
@@ -528,23 +529,45 @@ const InfoCard = ({ icon, title, items, navigate, accentColor }) => {
           alignItems: "center",
         }}
       >
-        <Box
-          component="img"
-          src={icon}
-          alt={title}
-          sx={{ height: "90px", width: "auto", mb: 2 }}
-        />
+        {isEmoji ? (
+          <Typography sx={{ fontSize: "80px", mb: 2, lineHeight: 1 }}>
+            {emoji}
+          </Typography>
+        ) : (
+          <Box
+            component="img"
+            src={icon}
+            alt={title}
+            sx={{ height: "80px", width: "auto", mb: 2 }}
+          />
+        )}
+
         <Typography
           variant="h5"
           sx={{
             fontWeight: 800,
-            mb: 3,
+            mb: subtitle ? 1 : 3,
             color: "#333",
             textAlign: "center",
           }}
         >
           {title}
         </Typography>
+
+        {subtitle && (
+          <Typography
+            sx={{
+              fontSize: "15px",
+              fontWeight: 500,
+              color: "#666",
+              textAlign: "center",
+              mb: 3,
+              maxWidth: "320px",
+            }}
+          >
+            {subtitle}
+          </Typography>
+        )}
 
         <Box
           sx={{
