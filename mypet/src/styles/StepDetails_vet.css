@@ -14,6 +14,25 @@
   margin-bottom: 2rem;
 }
 
+.step-details .small-select {
+  padding: 0.45rem 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  height: 38px;
+}
+
+.step-details select {
+  width: 100%;
+  padding: 0.7rem;
+  margin-top: 0.4rem;
+  border-radius: 6px;
+  border: 1px solid #bbb;
+  font-size: 0.9rem;
+  background-color: white;
+  height: auto;
+  box-sizing: border-box;
+}
+
 .form-section h3 {
   font-size: 0.95rem;
   font-weight: 600;
