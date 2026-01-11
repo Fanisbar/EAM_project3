@@ -15,7 +15,8 @@ import {
   DialogContentText,
   DialogActions,
   Avatar,
-  Chip
+  Chip,
+  TextField
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import Navigation from "../../components/Navigation.js";
@@ -29,6 +30,9 @@ export default function OwnerProfile() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+
+  const [editingSection, setEditingSection] = useState(null); // 'personal', 'address' or null
+  const [formData, setFormData] = useState({});
 
   const [openDialog, setOpenDialog] = useState(false);
   
@@ -80,6 +84,7 @@ export default function OwnerProfile() {
           throw new Error();
         }
         setUser(data);
+        setFormData(data); 
         setLoading(false);
       })
       .catch(() => {
@@ -111,6 +116,44 @@ export default function OwnerProfile() {
       }
     }
   };
+
+  // --- Editing Handlers ---
+  const handleEditStart = (section) => {
+    setFormData(user);
+    setEditingSection(section);
+  };
+
+  const handleEditCancel = () => {
+    setFormData(user);
+    setEditingSection(null);
+  };
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSave = async () => {
+    try {
+        const res = await fetch(`${API_BASE}/${userId}`, {
+            method: "PUT", 
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(formData)
+        });
+
+        if (res.ok) {
+            const updatedUser = await res.json();
+            setUser(updatedUser);
+            setEditingSection(null);
+            alert("Το προφίλ ενημερώθηκε!");
+        } else {
+            alert("Σφάλμα αποθήκευσης.");
+        }
+    } catch (err) {
+        alert("Σφάλμα σύνδεσης.");
+    }
+  };
+
 
   if (loading) {
     return (
@@ -149,14 +192,42 @@ export default function OwnerProfile() {
             
             <Chip 
               label="Ιδιοκτήτης" 
-              color="primary"
+              color="primary" 
               sx={{ mb: 2, fontSize: '1rem', fontWeight: 500 }} 
             />
+
+            <Box sx={{ mt: 1, maxWidth: '600px' }}>
+                {editingSection === 'personal' ? (
+                     <TextField 
+                        fullWidth
+                        multiline
+                        rows={3}
+                        label="Βιογραφικό"
+                        name="bio"
+                        value={formData.bio || ""}
+                        onChange={handleInputChange}
+                        sx={{ bgcolor: 'white' }}
+                     />
+                ) : (
+                    user.bio && (
+                        <Box sx={{ 
+                            bgcolor: '#f5f5f5', 
+                            p: 2, 
+                            borderRadius: 2, 
+                            borderLeft: '4px solid #1976d2', 
+                        }}>
+                            <Typography variant="body1" fontStyle="italic" color="text.secondary">
+                                "{user.bio}"
+                            </Typography>
+                        </Box>
+                    )
+                )}
+            </Box>
         </Box>
       </Box>
 
       <Typography color="text.secondary" sx={{ mb: 2, fontWeight: 'bold', textTransform: 'uppercase', fontSize: '0.85rem' }}>
-        Στοιχεια Λογαριασμου
+            Στοιχεια Λογαριασμου
       </Typography>
 
       {/* CONTENT STACK */}
@@ -164,39 +235,84 @@ export default function OwnerProfile() {
         {/* CARD 1 */}
         <Card sx={{ flex: 1, boxShadow: 3, borderRadius: 3 }}>
           <CardContent sx={{ p: 3 }}>
-            <Typography variant="h6" fontWeight={700} sx={{ mb: 3, color: 'primary.main' }}> {/* ΑΛΛΑΓΗ: Primary */}
+            <Typography variant="h6" fontWeight={700} sx={{ mb: 3, color: 'primary.main' }}>
               Προσωπικά στοιχεία
             </Typography>
 
             <Stack spacing={2}>
-              <Field label="Ονοματεπώνυμο" value={fullName || "—"} />
-              <Field label="Email" value={user.email || "—"} />
-              <Field label="Τηλέφωνο" value={user.phone || "—"} />
+                <Stack direction="row" spacing={2}>
+                    <EditableField label="Όνομα" name="firstName" value={formData.firstName} onChange={handleInputChange} isEditing={editingSection === 'personal'} />
+                    <EditableField label="Επώνυμο" name="lastName" value={formData.lastName} onChange={handleInputChange} isEditing={editingSection === 'personal'} />
+                </Stack>
+              <EditableField label="Email" name="email" value={formData.email} onChange={handleInputChange} isEditing={editingSection === 'personal'} />
+              <EditableField label="Τηλέφωνο" name="phone" value={formData.phone} onChange={handleInputChange} isEditing={editingSection === 'personal'} />
             </Stack>
 
             <Divider sx={{ my: 3 }} />
 
-            <Button variant="outlined" fullWidth>Επεξεργασία</Button> {/* ΑΛΛΑΓΗ: Outlined Primary */}
+            {/* Buttons Card 1 */}
+            {editingSection === 'personal' ? (
+                <Stack direction="row" spacing={2} justifyContent="flex-end">
+                    <Button variant="outlined" color="error" onClick={handleEditCancel}>
+                        Ακύρωση
+                    </Button>
+                    <Button variant="contained" color="success" onClick={handleSave}>
+                        Αποθήκευση
+                    </Button>
+                </Stack>
+            ) : (
+                editingSection === null && (
+                    <Button variant="outlined" fullWidth onClick={() => handleEditStart('personal')}>
+                        Επεξεργασία
+                    </Button>
+                )
+            )}
           </CardContent>
         </Card>
 
         {/* CARD 2 */}
-        <Card sx={{ flex: 1, boxShadow: 3, borderRadius: 3 }}>
+        <Card sx={{ flex: 1, boxShadow: 3, borderRadius: 3, width: '100%' }}>
           <CardContent sx={{ p: 3 }}>
-            <Typography variant="h6" fontWeight={700} sx={{ mb: 3, color: 'primary.main' }}> {/* ΑΛΛΑΓΗ: Primary */}
+            <Typography variant="h6" fontWeight={700} sx={{ mb: 3, color: 'primary.main' }}>
               Διεύθυνση κατοικίας
             </Typography>
 
             <Stack spacing={2}>
-              <Field label="Οδός & Αριθμός" value={user.address || "—"} />
-              <Field label="Πόλη" value={user.city || "—"} />
-              <Field label="Τ.Κ." value={user.zip || "—"} />
-              <Field label="Πλήρης Διεύθυνση" value={fullAddress} />
+                {editingSection === 'address' ? (
+                    <>
+                        <EditableField label="Οδός & Αριθμός" name="address" value={formData.address} onChange={handleInputChange} isEditing={true} />
+                        <Stack direction="row" spacing={2}>
+                             <EditableField label="Πόλη" name="city" value={formData.city} onChange={handleInputChange} isEditing={true} />
+                             <EditableField label="Τ.Κ." name="zip" value={formData.zip} onChange={handleInputChange} isEditing={true} />
+                        </Stack>
+                    </>
+                ) : (
+                    <>
+                         <EditableField label="Οδός & Αριθμός" value={user.address || "—"} isEditing={false} />
+                         <EditableField label="Πλήρης Διεύθυνση" value={fullAddress} isEditing={false} />
+                    </>
+                )}
             </Stack>
 
             <Divider sx={{ my: 3 }} />
 
-            <Button variant="outlined" fullWidth>Επεξεργασία</Button> {/* ΑΛΛΑΓΗ: Outlined Primary */}
+            {/* Buttons Card 2 */}
+            {editingSection === 'address' ? (
+                <Stack direction="row" spacing={2} justifyContent="flex-end">
+                    <Button variant="outlined" color="error" onClick={handleEditCancel}>
+                        Ακύρωση
+                    </Button>
+                    <Button variant="contained" color="success" onClick={handleSave}>
+                        Αποθήκευση
+                    </Button>
+                </Stack>
+            ) : (
+                editingSection === null && (
+                    <Button variant="outlined" fullWidth onClick={() => handleEditStart('address')}>
+                        Επεξεργασία
+                    </Button>
+                )
+            )}
           </CardContent>
         </Card>
       </Stack>
@@ -257,11 +373,25 @@ export default function OwnerProfile() {
           </Button>
         </DialogActions>
       </Dialog>
-      </Box>
+    </Box>
   );
 }
 
-function Field({ label, value }) {
+function EditableField({ label, value, name, onChange, isEditing }) {
+  if (isEditing) {
+    return (
+        <TextField 
+            label={label}
+            name={name}
+            value={value || ""}
+            onChange={onChange}
+            fullWidth
+            variant="outlined"
+            sx={{ bgcolor: 'white', px: 2, py: 1.5 }}
+        />
+    );
+  }
+  
   return (
     <Box
       sx={{
@@ -269,14 +399,15 @@ function Field({ label, value }) {
         px: 2,
         py: 1.5,
         borderRadius: 2,
-        border: '1px solid #eee'
+        border: '1px solid #eee',
+        width: '100%'
       }}
     >
       <Typography variant="caption" fontWeight={700} color="text.secondary" sx={{ textTransform: 'uppercase', letterSpacing: 0.5 }}>
         {label}
       </Typography>
-      <Typography variant="body1" fontWeight={500} color="text.primary">
-        {value}
+      <Typography variant="body1" fontWeight={500} color="text.primary" sx={{ minHeight: '24px' }}>
+        {value || "—"}
       </Typography>
     </Box>
   );

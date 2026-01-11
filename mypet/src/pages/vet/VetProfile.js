@@ -15,7 +15,8 @@ import {
   DialogContentText,
   DialogActions,
   Avatar,
-  Chip
+  Chip,
+  TextField
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import Navigation from "../../components/Navigation.js";
@@ -29,6 +30,9 @@ export default function VetProfile() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+
+  const [editingSection, setEditingSection] = useState(null); // 'account', 'clinic' or null
+  const [formData, setFormData] = useState({});
 
   const [openDialog, setOpenDialog] = useState(false);
   
@@ -80,6 +84,7 @@ export default function VetProfile() {
           throw new Error();
         }
         setUser(data);
+        setFormData(data); 
         setLoading(false);
       })
       .catch(() => {
@@ -109,6 +114,46 @@ export default function VetProfile() {
       } catch (err) {
         alert("Σφάλμα σύνδεσης.");
       }
+    }
+  };
+
+  // --- Editing Handlers ---
+  
+  // start editing card
+  const handleEditStart = (section) => {
+    setFormData(user);
+    setEditingSection(section);
+  };
+
+  // cancel
+  const handleEditCancel = () => {
+    setFormData(user);
+    setEditingSection(null);
+  };
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSave = async () => {
+    try {
+        const res = await fetch(`${API_BASE}/${userId}`, {
+            method: "PUT", 
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(formData)
+        });
+
+        if (res.ok) {
+            const updatedUser = await res.json();
+            setUser(updatedUser);
+            setEditingSection(null);
+            alert("Τα στοιχεία ενημερώθηκαν επιτυχώς!");
+        } else {
+            alert("Σφάλμα κατά την αποθήκευση.");
+        }
+    } catch (err) {
+        alert("Σφάλμα σύνδεσης.");
     }
   };
 
@@ -156,19 +201,34 @@ export default function VetProfile() {
                 <Chip label={user.specialty} color="primary" sx={{ mb: 2, fontSize: '1rem', fontWeight: 500 }} />
             )}
 
-            {user.bio && (
-                <Box sx={{ 
-                    bgcolor: '#f5f5f5', 
-                    p: 2, 
-                    borderRadius: 2, 
-                    borderLeft: '4px solid #1976d2',
-                    maxWidth: '600px'
-                }}>
-                    <Typography variant="body1" fontStyle="italic" color="text.secondary">
-                        "{user.bio}"
-                    </Typography>
-                </Box>
-            )}
+            <Box sx={{ mt: 1, maxWidth: '600px' }}>
+                {/* Bio can be edited when we edit the 'account' card */}
+                {editingSection === 'account' ? (
+                     <TextField 
+                        fullWidth
+                        multiline
+                        rows={3}
+                        label="Βιογραφικό"
+                        name="bio"
+                        value={formData.bio || ""}
+                        onChange={handleInputChange}
+                        sx={{ bgcolor: 'white' }}
+                     />
+                ) : (
+                    user.bio && (
+                        <Box sx={{ 
+                            bgcolor: '#f5f5f5', 
+                            p: 2, 
+                            borderRadius: 2, 
+                            borderLeft: '4px solid #1976d2', 
+                        }}>
+                            <Typography variant="body1" fontStyle="italic" color="text.secondary">
+                                "{user.bio}"
+                            </Typography>
+                        </Box>
+                    )
+                )}
+            </Box>
         </Box>
       </Box>
 
@@ -177,48 +237,97 @@ export default function VetProfile() {
       </Typography>
 
       {/* CONTENT STACK */}
-      <Stack direction={{ xs: "column", md: "row" }} spacing={4} alignItems="flex-start">
+      <Stack 
+        direction={{ xs: "column", md: "row" }} 
+        spacing={4}
+        alignItems="flex-start" 
+      >
         {/* CARD 1 */}
-        <Card sx={{ flex: 1, boxShadow: 3, borderRadius: 3 }}>
+        <Card sx={{ flex: 1, boxShadow: 3, borderRadius: 3, width: '100%' }}>
           <CardContent sx={{ p: 3 }}>
             <Typography variant="h6" fontWeight={700} sx={{ mb: 3, color: 'primary.main' }}>
               Στοιχεία λογαριασμού
             </Typography>
 
             <Stack spacing={2}>
-              <Field label="Ονοματεπώνυμο" value={fullName || "—"} />
-              <Field label="Email" value={user.email || "—"} />
-              <Field label="Ειδικότητα" value={user.specialty || "—"} />
-              <Field label="Χρόνια εμπειρίας" value={user.experienceYears || "—"} />
-              <Field label="ΑΦΜ" value={user.afm || "—"} />
+              <Stack direction="row" spacing={2}>
+                <EditableField label="Όνομα" name="firstName" value={formData.firstName} onChange={handleInputChange} isEditing={editingSection === 'account'} />
+                <EditableField label="Επώνυμο" name="lastName" value={formData.lastName} onChange={handleInputChange} isEditing={editingSection === 'account'} />
+              </Stack>
+              <EditableField label="Email" name="email" value={formData.email} onChange={handleInputChange} isEditing={editingSection === 'account'} />
+              <EditableField label="Ειδικότητα" name="specialty" value={formData.specialty} onChange={handleInputChange} isEditing={editingSection === 'account'} />
+              <EditableField label="Χρόνια εμπειρίας" name="experienceYears" value={formData.experienceYears} onChange={handleInputChange} isEditing={editingSection === 'account'} />
+              <EditableField label="ΑΦΜ" name="afm" value={formData.afm} onChange={handleInputChange} isEditing={editingSection === 'account'} />
             </Stack>
 
             <Divider sx={{ my: 3 }} />
 
-            <Button variant="outlined" fullWidth>Επεξεργασία</Button>
+            {editingSection === 'account' ? (
+                <Stack direction="row" spacing={2} justifyContent="flex-end">
+                    <Button variant="outlined" color="error" onClick={handleEditCancel}>
+                        Ακύρωση
+                    </Button>
+                    <Button variant="contained" color="success" onClick={handleSave}>
+                        Αποθήκευση
+                    </Button>
+                </Stack>
+            ) : (
+                // κρύβουμε το κουμπί edit αν επεξεργαζόμαστε την ΑΛΛΗ κάρτα
+                editingSection === null && (
+                    <Button variant="outlined" fullWidth onClick={() => handleEditStart('account')}>
+                        Επεξεργασία
+                    </Button>
+                )
+            )}
           </CardContent>
         </Card>
 
         {/* CARD 2 */}
-        <Card sx={{ flex: 1, boxShadow: 3, borderRadius: 3 }}>
+        <Card sx={{ flex: 1, boxShadow: 3, borderRadius: 3, width: '100%' }}>
           <CardContent sx={{ p: 3 }}>
             <Typography variant="h6" fontWeight={700} sx={{ mb: 3, color: 'primary.main' }}>
               Στοιχεία ιατρείου
             </Typography>
 
             <Stack spacing={2}>
-              <Field label="Διεύθυνση ιατρείου" value={clinicAddress} />
-              <Field label="Τηλέφωνο εργασίας" value={user.workPhone || "—"} />
-              <Field label="Προσωπικό τηλέφωνο" value={user.personalPhone || "—"} />
+                {editingSection === 'clinic' ? (
+                    <>
+                        <EditableField label="Διεύθυνση" name="clinicAddress" value={formData.clinicAddress} onChange={handleInputChange} isEditing={true} />
+                        <Stack direction="row" spacing={2}>
+                             <EditableField label="Πόλη" name="clinicCity" value={formData.clinicCity} onChange={handleInputChange} isEditing={true} />
+                             <EditableField label="Τ.Κ." name="clinicZip" value={formData.clinicZip} onChange={handleInputChange} isEditing={true} />
+                        </Stack>
+                    </>
+                ) : (
+                    <EditableField label="Διεύθυνση ιατρείου" value={clinicAddress} isEditing={false} />
+                )}
+              
+              <EditableField label="Τηλέφωνο εργασίας" name="workPhone" value={formData.workPhone} onChange={handleInputChange} isEditing={editingSection === 'clinic'} />
+              <EditableField label="Προσωπικό τηλέφωνο" name="personalPhone" value={formData.personalPhone} onChange={handleInputChange} isEditing={editingSection === 'clinic'} />
             </Stack>
 
             <Divider sx={{ my: 3 }} />
 
-            <Button variant="outlined" fullWidth>Επεξεργασία</Button>
+            {editingSection === 'clinic' ? (
+                <Stack direction="row" spacing={2} justifyContent="flex-end">
+                    <Button variant="outlined" color="error" onClick={handleEditCancel}>
+                        Ακύρωση
+                    </Button>
+                    <Button variant="contained" color="success" onClick={handleSave}>
+                        Αποθήκευση
+                    </Button>
+                </Stack>
+            ) : (
+                 editingSection === null && (
+                    <Button variant="outlined" fullWidth onClick={() => handleEditStart('clinic')}>
+                        Επεξεργασία
+                    </Button>
+                )
+            )}
           </CardContent>
         </Card>
       </Stack>
-      <Box sx={{ display: "flex", justifyContent: "flex-end", mt: -14, mb: 17 }}>
+      <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
         <Button 
           variant="contained" 
           color="error"
@@ -276,7 +385,21 @@ export default function VetProfile() {
   );
 }
 
-function Field({ label, value }) {
+function EditableField({ label, value, name, onChange, isEditing }) {
+  if (isEditing) {
+    return (
+        <TextField 
+            label={label}
+            name={name}
+            value={value || ""}
+            onChange={onChange}
+            fullWidth
+            variant="outlined"
+            sx={{ bgcolor: 'white', px: 2, py: 1.5 }}
+        />
+    );
+  }
+  
   return (
     <Box
       sx={{
@@ -284,14 +407,15 @@ function Field({ label, value }) {
         px: 2,
         py: 1.5,
         borderRadius: 2,
-        border: '1px solid #eee'
+        border: '1px solid #eee',
+        width: '100%'
       }}
     >
       <Typography variant="caption" fontWeight={700} color="text.secondary" sx={{ textTransform: 'uppercase', letterSpacing: 0.5 }}>
         {label}
       </Typography>
-      <Typography variant="body1" fontWeight={500} color="text.primary">
-        {value}
+      <Typography variant="body1" fontWeight={500} color="text.primary" sx={{ minHeight: '24px' }}>
+        {value || "—"}
       </Typography>
     </Box>
   );
