@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Box,
   Container,
@@ -26,6 +26,7 @@ import {
   DialogContent,
   DialogContentText,
   DialogActions,
+  CircularProgress,
 } from "@mui/material";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
@@ -37,32 +38,11 @@ import "dayjs/locale/el";
 import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EventAvailableIcon from "@mui/icons-material/EventAvailable";
+import CheckIcon from "@mui/icons-material/Check";
 
 import Navigation from "../../components/Navigation";
 
 dayjs.locale("el");
-
-// --- MOCK DATA ---
-const initialAvailability = [
-  {
-    id: 1,
-    type: "Εξέταση",
-    days: ["Δευτέρα", "Τετάρτη"],
-    timeStart: "09:00",
-    timeEnd: "14:00",
-    dateStart: "01/11/2025",
-    dateEnd: "30/11/2025",
-  },
-  {
-    id: 2,
-    type: "Χειρουργείο",
-    days: ["Παρασκευή"],
-    timeStart: "08:00",
-    timeEnd: "12:00",
-    dateStart: "05/11/2025",
-    dateEnd: "05/11/2025",
-  },
-];
 
 const procedures = [
   "Εξέταση",
@@ -96,18 +76,40 @@ const VetAvailability = () => {
   const [validFrom, setValidFrom] = useState(dayjs());
   const [validTo, setValidTo] = useState(dayjs().add(1, "month"));
 
-  const [availabilityList, setAvailabilityList] = useState(initialAvailability);
+  const [availabilityList, setAvailabilityList] = useState([]);
+  const [loading, setLoading] = useState(true);
+
   const [snackbarOpen, setSnackbarOpen] = useState(false);
   const [errorOpen, setErrorOpen] = useState(false);
 
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [itemToDelete, setItemToDelete] = useState(null);
 
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  useEffect(() => {
+    const fetchAvail = async () => {
+      if (!user) return;
+      try {
+        const res = await fetch(
+          `http://localhost:5000/availabilities?vetId=${user.id}`
+        );
+        const data = await res.json();
+        setAvailabilityList(data.reverse());
+      } catch (e) {
+        console.error(e);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchAvail();
+  }, [user]);
+
   const handleDayChange = (event, newDays) => {
     setSelectedDays(newDays);
   };
 
-  const handleAdd = () => {
+  const handleAdd = async () => {
     if (
       !selectedProcedure ||
       selectedDays.length === 0 ||
@@ -125,25 +127,33 @@ const VetAvailability = () => {
       return;
     }
 
-    if (validTo.isBefore(validFrom)) {
-      alert("Η ημερομηνία λήξης πρέπει να είναι μετά την ημερομηνία έναρξης.");
-      return;
-    }
-
     const newEntry = {
-      id: Date.now(),
-      type: selectedProcedure,
+      vetId: user.id,
+      type: selectedProcedure, // Procedure is back
       days: selectedDays,
       timeStart: startTime.format("HH:mm"),
       timeEnd: endTime.format("HH:mm"),
-      dateStart: validFrom.format("DD/MM/YYYY"),
-      dateEnd: validTo.format("DD/MM/YYYY"),
+      dateStart: validFrom.format("YYYY-MM-DD"), // Saving as ISO for FindVet compatibility
+      dateEnd: validTo.format("YYYY-MM-DD"),
     };
 
-    setAvailabilityList([newEntry, ...availabilityList]);
-    setSelectedProcedure("");
-    setSelectedDays([]);
-    setSnackbarOpen(true);
+    try {
+      const res = await fetch("http://localhost:5000/availabilities", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newEntry),
+      });
+
+      if (res.ok) {
+        const savedEntry = await res.json();
+        setAvailabilityList([savedEntry, ...availabilityList]);
+        setSelectedProcedure("");
+        setSelectedDays([]);
+        setSnackbarOpen(true);
+      }
+    } catch (e) {
+      console.error(e);
+    }
   };
 
   const handleDeleteClick = (id) => {
@@ -151,13 +161,28 @@ const VetAvailability = () => {
     setDeleteConfirmOpen(true);
   };
 
-  const handleConfirmDelete = () => {
-    setAvailabilityList((prev) =>
-      prev.filter((item) => item.id !== itemToDelete)
-    );
+  const handleConfirmDelete = async () => {
+    try {
+      await fetch(`http://localhost:5000/availabilities/${itemToDelete}`, {
+        method: "DELETE",
+      });
+      setAvailabilityList((prev) =>
+        prev.filter((item) => item.id !== itemToDelete)
+      );
+    } catch (e) {
+      console.error(e);
+    }
     setDeleteConfirmOpen(false);
     setItemToDelete(null);
   };
+
+  if (!user) {
+    return (
+      <Box p={3}>
+        <Typography>Παρακαλώ συνδεθείτε.</Typography>
+      </Box>
+    );
+  }
 
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="el">
@@ -173,12 +198,8 @@ const VetAvailability = () => {
         />
 
         <Container maxWidth={false} sx={{ mt: 4, mb: 8, px: 4 }}>
-          {/* TITLE */}
           <Typography variant="h2" sx={{ mb: 1 }}>
             Δήλωση Διαθεσιμότητας
-          </Typography>
-          <Typography color="text.secondary" sx={{ mb: 4 }}>
-            Ορίστε τις ημέρες, ώρες και το διάστημα ισχύος για τα ραντεβού σας.
           </Typography>
 
           <Grid container spacing={4}>
@@ -251,7 +272,7 @@ const VetAvailability = () => {
                       gutterBottom
                       color="text.secondary"
                     >
-                      Επιλογή Ημερών (Επανάληψη)
+                      Επιλογή Ημερών
                     </Typography>
                     <ToggleButtonGroup
                       value={selectedDays}
@@ -266,16 +287,7 @@ const VetAvailability = () => {
                         <ToggleButton
                           key={day.val}
                           value={day.val}
-                          sx={{
-                            flexGrow: 1,
-                            borderRadius: 1,
-                            border: "1px solid rgba(0,0,0,0.12) !important",
-                            "&.Mui-selected, &.Mui-selected:hover": {
-                              bgcolor: "primary.main",
-                              color: "white",
-                              fontWeight: "bold",
-                            },
-                          }}
+                          sx={{ flexGrow: 1, borderRadius: 1 }}
                         >
                           {day.label}
                         </ToggleButton>
@@ -345,89 +357,93 @@ const VetAvailability = () => {
                 </Typography>
                 <Divider sx={{ mb: 3 }} />
 
-                <TableContainer>
-                  <Table sx={{ minWidth: 650 }}>
-                    <TableHead sx={{ bgcolor: "#f9f9f9" }}>
-                      <TableRow>
-                        <TableCell sx={{ fontWeight: "bold" }}>
-                          Ιατρική Πράξη
-                        </TableCell>
-                        <TableCell sx={{ fontWeight: "bold" }}>
-                          Περίοδος Ισχύος
-                        </TableCell>
-                        <TableCell sx={{ fontWeight: "bold" }}>
-                          Ημέρες
-                        </TableCell>
-                        <TableCell sx={{ fontWeight: "bold" }}>Ώρες</TableCell>
-                        <TableCell align="right" sx={{ fontWeight: "bold" }} />
-                      </TableRow>
-                    </TableHead>
-                    <TableBody>
-                      {availabilityList.length === 0 ? (
+                {loading ? (
+                  <Box sx={{ display: "flex", justifyContent: "center" }}>
+                    <CircularProgress />
+                  </Box>
+                ) : (
+                  <TableContainer>
+                    <Table sx={{ minWidth: 650 }}>
+                      <TableHead sx={{ bgcolor: "#f9f9f9" }}>
                         <TableRow>
-                          <TableCell
-                            colSpan={5}
-                            align="center"
-                            sx={{
-                              py: 4,
-                              fontStyle: "italic",
-                              color: "text.secondary",
-                            }}
-                          >
-                            Δεν έχει οριστεί διαθεσιμότητα ακόμα.
+                          <TableCell sx={{ fontWeight: "bold" }}>
+                            Ιατρική Πράξη
                           </TableCell>
+                          <TableCell sx={{ fontWeight: "bold" }}>
+                            Περίοδος
+                          </TableCell>
+                          <TableCell sx={{ fontWeight: "bold" }}>
+                            Ημέρες
+                          </TableCell>
+                          <TableCell sx={{ fontWeight: "bold" }}>
+                            Ώρες
+                          </TableCell>
+                          <TableCell align="right" />
                         </TableRow>
-                      ) : (
-                        availabilityList.map((row) => (
-                          <TableRow key={row.id} hover>
-                            <TableCell>
-                              <Box
-                                sx={{
-                                  display: "inline-block",
-                                  bgcolor: "#e3f2fd",
-                                  color: "#1565c0",
-                                  px: 1.5,
-                                  py: 0.5,
-                                  borderRadius: 2,
-                                  fontWeight: "600",
-                                  fontSize: "0.85rem",
-                                }}
-                              >
-                                {row.type}
-                              </Box>
-                            </TableCell>
-                            <TableCell sx={{ whiteSpace: "nowrap" }}>
-                              {row.dateStart} <br /> έως {row.dateEnd}
-                            </TableCell>
-
+                      </TableHead>
+                      <TableBody>
+                        {availabilityList.length === 0 ? (
+                          <TableRow>
                             <TableCell
+                              colSpan={5}
+                              align="center"
                               sx={{
-                                maxWidth: 200,
-                                whiteSpace: "normal",
-                                wordBreak: "break-word",
+                                py: 4,
+                                fontStyle: "italic",
+                                color: "text.secondary",
                               }}
                             >
-                              {row.days.join(", ")}
-                            </TableCell>
-
-                            <TableCell sx={{ whiteSpace: "nowrap" }}>
-                              {row.timeStart} - {row.timeEnd}
-                            </TableCell>
-                            <TableCell align="right">
-                              <IconButton
-                                color="error"
-                                onClick={() => handleDeleteClick(row.id)}
-                                size="small"
-                              >
-                                <DeleteIcon />
-                              </IconButton>
+                              Δεν έχει οριστεί διαθεσιμότητα ακόμα.
                             </TableCell>
                           </TableRow>
-                        ))
-                      )}
-                    </TableBody>
-                  </Table>
-                </TableContainer>
+                        ) : (
+                          availabilityList.map((row) => (
+                            <TableRow key={row.id} hover>
+                              <TableCell>
+                                <Box
+                                  sx={{
+                                    display: "inline-block",
+                                    bgcolor: "#e3f2fd",
+                                    color: "#1565c0",
+                                    px: 1.5,
+                                    py: 0.5,
+                                    borderRadius: 2,
+                                    fontWeight: "600",
+                                    fontSize: "0.85rem",
+                                  }}
+                                >
+                                  {row.type || "Γενικό"}
+                                </Box>
+                              </TableCell>
+                              <TableCell sx={{ whiteSpace: "nowrap" }}>
+                                {dayjs(row.dateStart).format("DD/MM/YYYY")}{" "}
+                                <br /> έως{" "}
+                                {dayjs(row.dateEnd).format("DD/MM/YYYY")}
+                              </TableCell>
+                              <TableCell
+                                sx={{ maxWidth: 200, wordBreak: "break-word" }}
+                              >
+                                {row.days ? row.days.join(", ") : "-"}
+                              </TableCell>
+                              <TableCell sx={{ whiteSpace: "nowrap" }}>
+                                {row.timeStart} - {row.timeEnd}
+                              </TableCell>
+                              <TableCell align="right">
+                                <IconButton
+                                  color="error"
+                                  onClick={() => handleDeleteClick(row.id)}
+                                  size="small"
+                                >
+                                  <DeleteIcon />
+                                </IconButton>
+                              </TableCell>
+                            </TableRow>
+                          ))
+                        )}
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                )}
               </Paper>
             </Grid>
           </Grid>
