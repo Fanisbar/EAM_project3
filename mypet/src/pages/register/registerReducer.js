@@ -1,4 +1,3 @@
-
 export const initialState = {
   role: null, // "owner" | "vet"
 
@@ -35,14 +34,17 @@ export const initialState = {
 
     clinicAddress: "",
     clinicCity: "",
-    clinicCountry: "",
+    clinicCountry: "Ελλάδα",
     clinicZip: "",
 
     workPhone: "",
     experienceYears: "",
 
-    licenseFile: null,
-    signFile: null,
+    specialties: [],
+    bio: "",
+
+    isVisible: true,
+    image: null,
   },
 };
 
@@ -51,18 +53,12 @@ export const initialState = {
 // ================================
 export function registerReducer(state, action) {
   switch (action.type) {
-    // ----------------
-    // Role
-    // ----------------
     case "SET_ROLE":
       return {
         ...state,
         role: action.payload,
       };
 
-    // ----------------
-    // Account (shared)
-    // ----------------
     case "SET_ACCOUNT":
       return {
         ...state,
@@ -72,9 +68,6 @@ export function registerReducer(state, action) {
         },
       };
 
-    // ----------------
-    // Owner
-    // ----------------
     case "SET_OWNER_DETAILS":
       return {
         ...state,
@@ -84,9 +77,6 @@ export function registerReducer(state, action) {
         },
       };
 
-    // ----------------
-    // Vet
-    // ----------------
     case "SET_VET_DETAILS":
       return {
         ...state,
@@ -96,15 +86,9 @@ export function registerReducer(state, action) {
         },
       };
 
-    // ----------------
-    // Reset (on success / logout)
-    // ----------------
     case "RESET_REGISTER":
       return initialState;
 
-    // ----------------
-    // Default
-    // ----------------
     default:
       return state;
   }
