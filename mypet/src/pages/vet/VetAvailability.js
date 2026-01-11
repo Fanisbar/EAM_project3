@@ -38,7 +38,6 @@ import "dayjs/locale/el";
 import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EventAvailableIcon from "@mui/icons-material/EventAvailable";
-import CheckIcon from "@mui/icons-material/Check";
 
 import Navigation from "../../components/Navigation";
 
@@ -129,11 +128,11 @@ const VetAvailability = () => {
 
     const newEntry = {
       vetId: user.id,
-      type: selectedProcedure, // Procedure is back
+      type: selectedProcedure,
       days: selectedDays,
       timeStart: startTime.format("HH:mm"),
       timeEnd: endTime.format("HH:mm"),
-      dateStart: validFrom.format("YYYY-MM-DD"), // Saving as ISO for FindVet compatibility
+      dateStart: validFrom.format("YYYY-MM-DD"),
       dateEnd: validTo.format("YYYY-MM-DD"),
     };
 
@@ -201,9 +200,11 @@ const VetAvailability = () => {
           <Typography variant="h2" sx={{ mb: 1 }}>
             Δήλωση Διαθεσιμότητας
           </Typography>
+          <Typography color="text.secondary" sx={{ mb: 4 }}>
+            Ορίστε τις ημέρες, ώρες και το διάστημα ισχύος για τα ραντεβού σας.
+          </Typography>
 
           <Grid container spacing={4}>
-            {/* LEFT COLUMN: FORM */}
             <Grid item xs={12} md={4}>
               <Paper
                 sx={{
@@ -336,7 +337,6 @@ const VetAvailability = () => {
               </Paper>
             </Grid>
 
-            {/* RIGHT COLUMN: LIST */}
             <Grid item xs={12} md={8}>
               <Paper
                 sx={{
@@ -416,9 +416,7 @@ const VetAvailability = () => {
                                 </Box>
                               </TableCell>
                               <TableCell sx={{ whiteSpace: "nowrap" }}>
-                                {dayjs(row.dateStart).format("DD/MM/YYYY")}{" "}
-                                <br /> έως{" "}
-                                {dayjs(row.dateEnd).format("DD/MM/YYYY")}
+                                {row.dateStart} <br /> έως {row.dateEnd}
                               </TableCell>
                               <TableCell
                                 sx={{ maxWidth: 200, wordBreak: "break-word" }}
@@ -448,7 +446,6 @@ const VetAvailability = () => {
             </Grid>
           </Grid>
 
-          {/* DELETE DIALOG */}
           <Dialog
             open={deleteConfirmOpen}
             onClose={() => setDeleteConfirmOpen(false)}

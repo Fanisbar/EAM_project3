@@ -15,9 +15,6 @@ const navItems = [
 ];
 
 function OwnerLayout() {
-  const user = JSON.parse(localStorage.getItem("user"));
-  const showSidebar = user && user.role === "owner";
-
   return (
     <>
       <Header />
@@ -38,54 +35,30 @@ function OwnerLayout() {
           minHeight: "calc(100vh - 76px)",
         }}
       >
-        {showSidebar && (
-          <Drawer
-            variant="permanent"
-            sx={{
+        {/* SIDEBAR */}
+        <Drawer
+          variant="permanent"
+          sx={{
+            width: drawerWidth,
+            flexShrink: 0,
+            "& .MuiDrawer-paper": {
               width: drawerWidth,
-              flexShrink: 0,
-              "& .MuiDrawer-paper": {
-                width: drawerWidth,
-                position: "relative",
-                bgcolor: "#D9D9D9",
-                borderRight: "none",
-                display: "flex",
-                flexDirection: "column",
-              },
-            }}
-          >
-            <Box sx={{ flex: 1 }}>
-              <List disablePadding>
-                {navItems.map((item) => (
-                  <ListItemButton
-                    key={item.to}
-                    component={NavLink}
-                    to={item.to}
-                    end={item.end}
-                    sx={{
-                      px: 2,
-                      py: 2,
-                      borderLeft: "4px solid transparent",
-                      "&.active": {
-                        bgcolor: "#e6f0ff",
-                        borderLeftColor: "primary.main",
-                        color: "primary.main",
-                        fontWeight: 600,
-                      },
-                      "&:hover": { bgcolor: "#e6f0ff" },
-                    }}
-                  >
-                    <ListItemText primary={item.label} />
-                  </ListItemButton>
-                ))}
-              </List>
-            </Box>
-
-            <Box sx={{ pb: 2 }}>
-              <List disablePadding>
+              position: "relative",
+              bgcolor: "#D9D9D9",
+              borderRight: "none",
+              display: "flex",
+              flexDirection: "column",
+            },
+          }}
+        >
+          <Box sx={{ flex: 1 }}>
+            <List disablePadding>
+              {navItems.map((item) => (
                 <ListItemButton
+                  key={item.to}
                   component={NavLink}
-                  to="/owner/help"
+                  to={item.to}
+                  end={item.end}
                   sx={{
                     px: 2,
                     py: 2,
@@ -99,12 +72,35 @@ function OwnerLayout() {
                     "&:hover": { bgcolor: "#e6f0ff" },
                   }}
                 >
-                  <ListItemText primary="Βοήθεια" />
+                  <ListItemText primary={item.label} />
                 </ListItemButton>
-              </List>
-            </Box>
-          </Drawer>
-        )}
+              ))}
+            </List>
+          </Box>
+
+          <Box sx={{ pb: 2 }}>
+            <List disablePadding>
+              <ListItemButton
+                component={NavLink}
+                to="/owner/help"
+                sx={{
+                  px: 2,
+                  py: 2,
+                  borderLeft: "4px solid transparent",
+                  "&.active": {
+                    bgcolor: "#e6f0ff",
+                    borderLeftColor: "primary.main",
+                    color: "primary.main",
+                    fontWeight: 600,
+                  },
+                  "&:hover": { bgcolor: "#e6f0ff" },
+                }}
+              >
+                <ListItemText primary="Βοήθεια" />
+              </ListItemButton>
+            </List>
+          </Box>
+        </Drawer>
 
         {/* CONTENT */}
         <Box
