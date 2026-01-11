@@ -29,7 +29,6 @@ import {
   IconButton,
   CircularProgress,
   InputBase,
-  Tooltip,
 } from "@mui/material";
 import { useNavigate, useLocation } from "react-router-dom";
 import dayjs from "dayjs";
@@ -68,12 +67,10 @@ const FindVet = () => {
 
   const isPublic = !location.pathname.startsWith("/owner");
 
-  // --- STATE ---
   const [vets, setVets] = useState([]);
   const [loading, setLoading] = useState(true);
   const [availableLocations, setAvailableLocations] = useState([]);
 
-  // Filters State
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedArea, setSelectedArea] = useState("Όλες οι περιοχές");
   const [selectedServices, setSelectedServices] = useState([
@@ -83,14 +80,12 @@ const FindVet = () => {
   const [minExperience, setMinExperience] = useState("");
   const [availabilityFilter, setAvailabilityFilter] = useState("any");
 
-  // UI State
   const [expandedBioId, setExpandedBioId] = useState(null);
   const [reviewsOpen, setReviewsOpen] = useState(false);
   const [selectedVetForReviews, setSelectedVetForReviews] = useState(null);
   const [slotsOpen, setSlotsOpen] = useState(false);
   const [selectedVetForSlots, setSelectedVetForSlots] = useState(null);
 
-  // --- FETCH DATA ---
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
@@ -104,7 +99,6 @@ const FindVet = () => {
         const reviewsRes = await fetch("http://localhost:5000/reviews");
         const allReviews = await reviewsRes.json();
 
-        // Extract cities
         const cities = [
           ...new Set(vetsData.map((v) => v.clinicCity).filter(Boolean)),
         ];
@@ -139,10 +133,13 @@ const FindVet = () => {
                 } catch (e) {}
 
                 return {
-                  ...r,
-                  user: userName,
-                  text: r.comment,
-                  dateFormatted: dayjs(r.date).format("DD/MM/YYYY"),
+                  ...vet,
+                  name: `${vet.firstName} ${vet.lastName}`,
+                  area: vet.clinicCity || "Αθήνα",
+                  price: "30€",
+
+                  rating: avgRating,
+                  reviewsCount: myReviews.length,
                 };
               })
             );
@@ -156,6 +153,7 @@ const FindVet = () => {
                 vet.clinicAddress || ""
               }`,
               area: vet.clinicCity || "Αθήνα",
+              price: vet.price || "30€",
               rating: avgRating,
               reviewsCount: myReviews.length,
               reviewsList: enrichedReviews,
@@ -181,7 +179,6 @@ const FindVet = () => {
     fetchData();
   }, []);
 
-  // Helpers outside component or static could be better, but keep here for simplicity
   const calculateQuickSlots = (availabilities) => {
     let slots = [];
     const today = dayjs();
@@ -300,7 +297,6 @@ const FindVet = () => {
     }
   };
 
-  // --- FILTERING LOGIC (USE MEMO) ---
   const filteredVets = useMemo(() => {
     return vets.filter((vet) => {
       const matchesSearch =
@@ -376,6 +372,14 @@ const FindVet = () => {
     availabilityFilter,
   ]);
 
+  const hasActiveFilters =
+    searchTerm !== "" ||
+    selectedArea !== "Όλες οι περιοχές" ||
+    !selectedServices.includes("Όλες οι υπηρεσίες") ||
+    minRating !== 0 ||
+    minExperience !== "" ||
+    availabilityFilter !== "any";
+
   const chipSelectSx = {
     borderRadius: "24px",
     bgcolor: "white",
@@ -438,19 +442,6 @@ const FindVet = () => {
           alignItems="center"
           sx={{ mb: 4, overflowX: "auto", pb: 1, width: "100%" }}
         >
-          <Tooltip title="Καθαρισμός Φίλτρων">
-            <IconButton
-              onClick={handleClearFilters}
-              sx={{
-                bgcolor: "#ffcdd2",
-                color: "#c62828",
-                "&:hover": { bgcolor: "#ef9a9a" },
-              }}
-            >
-              <FilterAltOffIcon />
-            </IconButton>
-          </Tooltip>
-
           <FormControl size="small">
             <Select
               value={selectedArea}
@@ -570,7 +561,30 @@ const FindVet = () => {
           </FormControl>
 
           <Box sx={{ flexGrow: 1 }} />
-          {/* MAP BUTTON REMOVED */}
+          <Button
+            variant="outlined"
+            onClick={handleClearFilters}
+            startIcon={<FilterAltOffIcon />}
+            disabled={!hasActiveFilters}
+            sx={{
+              borderRadius: "24px",
+              height: 40,
+              textTransform: "none",
+              borderColor: hasActiveFilters ? "#d32f2f" : "#e0e0e0",
+              color: hasActiveFilters ? "#d32f2f" : "#bdbdbd",
+              bgcolor: "white",
+              px: 3,
+              fontWeight: "bold",
+              minWidth: "150px",
+              "&:hover": {
+                borderColor: hasActiveFilters ? "#b71c1c" : "#e0e0e0",
+                bgcolor: hasActiveFilters ? "#ffebee" : "white",
+                color: hasActiveFilters ? "#b71c1c" : "#bdbdbd",
+              },
+            }}
+          >
+            Καθαρισμός
+          </Button>
         </Stack>
 
         {loading ? (
@@ -594,7 +608,6 @@ const FindVet = () => {
                 </Button>
               </Box>
             ) : (
-              // SLICE TO FIRST 20 ITEMS TO PREVENT LAG
               filteredVets.slice(0, 20).map((vet) => (
                 <Card
                   key={vet.id}
@@ -696,13 +709,35 @@ const FindVet = () => {
                           </Typography>
                         </Stack>
 
+                        {/* --- ΕΜΠΕΙΡΙΑ & ΚΟΣΤΟΣ --- */}
                         <Typography
                           variant="body2"
                           color="text.secondary"
-                          sx={{ mt: 1, mb: 2 }}
+                          sx={{ mt: 1 }}
                         >
                           Εμπειρία: {vet.experienceYears} έτη
                         </Typography>
+
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 1,
+                            mb: 2,
+                            mt: 0.5,
+                          }}
+                        >
+                          <Typography variant="body2" color="text.secondary">
+                            Κόστος από:
+                          </Typography>
+                          <Typography
+                            variant="subtitle1"
+                            fontWeight="bold"
+                            color="#2e7d32"
+                          >
+                            {vet.price}
+                          </Typography>
+                        </Box>
 
                         <Stack
                           direction="row"
@@ -1028,7 +1063,6 @@ const FindVet = () => {
                 ))}
               </Grid>
             ) : (
-              // NO SLOTS MESSAGE
               <Box
                 sx={{
                   display: "flex",

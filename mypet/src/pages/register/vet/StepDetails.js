@@ -121,7 +121,6 @@ function StepDetailsVet() {
     if (!form.workPhone.trim())
       newErrors.workPhone = "Το επαγγελματικό τηλέφωνο είναι υποχρεωτικό";
 
-    // Validation για Προϋπηρεσία
     if (
       form.experienceYears === "" ||
       form.experienceYears === null ||
@@ -134,7 +133,6 @@ function StepDetailsVet() {
 
     if (form.specialties.length === 0)
       newErrors.specialties = "Επιλέξτε τουλάχιστον μία ειδικότητα";
-    if (!form.bio.trim()) newErrors.bio = "Η λεζάντα είναι υποχρεωτική";
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -395,15 +393,14 @@ function StepDetailsVet() {
           )}
         </div>
 
-        {/* Λεζάντα */}
         <label style={{ marginTop: "1.5rem", display: "block" }}>
           <span
             style={{
               fontWeight: "bold",
-              color: errors.bio ? "#d32f2f" : "inherit",
+              color: "inherit",
             }}
           >
-            Λεζάντα / Σύντομο Βιογραφικό *
+            Λεζάντα / Σύντομο Βιογραφικό (Προαιρετικό)
           </span>
           <textarea
             name="bio"
@@ -415,14 +412,13 @@ function StepDetailsVet() {
               width: "100%",
               padding: "10px",
               borderRadius: "4px",
-              border: `1px solid ${errors.bio ? "#d32f2f" : "#ccc"}`,
-              backgroundColor: errors.bio ? "#fff8f8" : "white",
+              border: `1px solid #ccc`,
+              backgroundColor: "white",
               marginTop: "5px",
               fontFamily: "inherit",
               resize: "vertical",
             }}
           />
-          {errors.bio && <span style={errorTextStyle}>{errors.bio}</span>}
         </label>
 
         {/* Checkbox Εμφάνισης */}

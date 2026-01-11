@@ -35,7 +35,7 @@ const BookAppointment = () => {
   const { vet, slot } = initialState.vet
     ? initialState
     : {
-        vet: { id: "unknown", name: "Άγνωστος", address: "-", price: "-" },
+        vet: { id: "unknown", name: "Άγνωστος", address: "-", price: "30€" },
         slot: { day: "-", time: "-", date: null },
       };
 
@@ -711,7 +711,7 @@ const BookAppointment = () => {
               >
                 <Typography sx={{ fontSize: "1.1rem" }}>Κόστος από:</Typography>
                 <Typography variant="h4" fontWeight="bold">
-                  {vet.price}
+                  {vet.price || "30€"}
                 </Typography>
               </Box>
 
