@@ -16,10 +16,14 @@ import {
   Radio,
   Avatar,
   MenuItem,
+  DialogContentText
 } from "@mui/material";
+import { useNavigate } from "react-router-dom";
 import Navigation from "../../components/Navigation.js";
 
 export default function OwnerEventReport() {
+  const navigate = useNavigate();
+
   const ownerId = localStorage.getItem("userId");
 
   const [status, setStatus] = useState("draft");
@@ -37,6 +41,8 @@ export default function OwnerEventReport() {
   });
 
   const [pets, setPets] = useState([]);
+
+  const [openSuccessDialog, setOpenSuccessDialog] = useState(false);
 
   useEffect(() => {
     fetch(`http://localhost:5000/pets?ownerId=${ownerId}`)
@@ -86,9 +92,14 @@ export default function OwnerEventReport() {
   };
 
   const handleFinalSubmit = async () => {
-    await submitOwnerReport("submitted");
     setConfirmOpen(false);
     setStatus("submitted");
+    setOpenSuccessDialog(true);
+  };
+
+  const handleGoHome = () => {
+    setOpenSuccessDialog(false);
+    navigate("/owner");
   };
 
   return (
@@ -263,18 +274,84 @@ export default function OwnerEventReport() {
         </Stack>
       </Paper>
 
-      <Dialog open={confirmOpen} onClose={() => setConfirmOpen(false)}>
-        <DialogTitle>Οριστική υποβολή</DialogTitle>
+      {/* CONFIRM DIALOG */}
+      <Dialog 
+        open={confirmOpen} 
+        onClose={() => setConfirmOpen(false)}
+        PaperProps={{ sx: { borderRadius: 3, padding: 1 } }}
+      >
+        <DialogTitle sx={{ fontWeight: 'bold', fontSize: '1.5rem' }}>
+          Οριστική υποβολή
+        </DialogTitle>
         <DialogContent>
-          Δεν θα μπορείτε να επεξεργαστείτε τη δήλωση.
+          <DialogContentText>
+            Δεν θα μπορείτε να επεξεργαστείτε τη δήλωση μετά την υποβολή.<br/>
+            Είστε σίγουρος/η;
+          </DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setConfirmOpen(false)}>Ακύρωση</Button>
-          <Button variant="contained" onClick={handleFinalSubmit}>
+          <Button onClick={() => setConfirmOpen(false)}>
+            Ακύρωση
+          </Button>
+          <Button variant="contained" color="secondary" onClick={handleFinalSubmit}>
             Επιβεβαίωση
           </Button>
         </DialogActions>
       </Dialog>
+
+      {/* SUCCESS DIALOG */}
+      <Dialog
+        open={openSuccessDialog}
+        onClose={() => setOpenSuccessDialog(false)}
+        slotProps={{
+            backdrop: {
+              sx: {
+                backgroundColor: 'rgba(0, 0, 0, 0.4)',
+                backdropFilter: 'blur(4px)',
+              },
+            },
+        }}
+        PaperProps={{
+            sx: {
+                borderRadius: 3,
+                padding: 1,
+                boxShadow: '0 8px 32px rgba(0,0,0,0.2)',
+                minWidth: '400px'
+            }
+        }}
+      >
+        <DialogTitle sx={{ fontWeight: 'bold', color: 'success.main', textAlign: 'center', fontSize: '1.5rem' }}>
+          Επιτυχής Υποβολή!
+        </DialogTitle>
+        
+        <DialogContent>
+          <DialogContentText sx={{ color: 'text.primary', textAlign: 'center', fontSize: '1.1rem', py: 2 }}>
+            Η δήλωσή σας καταχωρήθηκε επιτυχώς.<br />
+            Ευχαριστούμε για την ενημέρωση.
+          </DialogContentText>
+        </DialogContent>
+        
+        <DialogActions sx={{ p: 2, justifyContent: 'center', gap: 2 }}>
+          <Button 
+            onClick={() => setOpenSuccessDialog(false)} 
+            variant="outlined" 
+            color="primary"
+            sx={{ borderRadius: 2, px: 3 }}
+          >
+            Κλείσιμο
+          </Button>
+
+          <Button 
+            onClick={handleGoHome} 
+            variant="contained" 
+            color="secondary"
+            sx={{ borderRadius: 2, px: 3, color: 'white' }}
+          >
+            Επιστροφή
+          </Button>
+        </DialogActions>
+      </Dialog>
+
     </Box>
   );
 }

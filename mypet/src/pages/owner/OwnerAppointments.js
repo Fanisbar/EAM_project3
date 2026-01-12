@@ -642,7 +642,7 @@ const OwnerAppointments = () => {
                               : "Αξιολογήστε την επίσκεψη"}
                           </Typography>
                           <Rating
-                            value={app.reviewRating || 0}
+                            value={app.hasReview ? (app.reviewRating || 0) : (app.tempRating || 0)}
                             readOnly={app.hasReview}
                             size="large"
                             onChange={(e, val) => {
