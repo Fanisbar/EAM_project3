@@ -69,13 +69,6 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
 
-Απορίες για feedback:
-
-1. Πως να γράψουμε/βάλουμε τις δύο λειτουργίες:
-   βρήκες κατοικίδιο και θες να το κρατήσεις? -> ψάχνεις κτηνίατρο
-   βρήκες κατοικίδιο και δεν θες να το κρατήσεις? -> ενημερώνεις την πλατφόρμα/τον ιδιοκτήτη
-
-2. Απολεσθέντα ή χαμμένα
 
 ## Αρχεία
 

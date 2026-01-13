@@ -21,14 +21,14 @@ import theme from "../theme.js";
 
 const navigationMenu = [
   {
-    label: "Κτηνίατροι",
-    path: "/vet",
-    isButton: true
-  },
-  {
     label: "Ιδιοκτήτες",
     path: "/owner",
-    isButton: true
+    isButton: true,
+  },
+  {
+    label: "Κτηνίατροι",
+    path: "/vet",
+    isButton: true,
   },
   {
     label: "Χαμένα κατοικίδια",
@@ -229,10 +229,15 @@ export default function Header() {
                 open={Boolean(userMenuAnchor)}
                 onClose={handleCloseUserMenu}
                 PaperProps={{
-                  sx: { bgcolor: theme.palette.primary.main, color: 'white' }}}
+                  sx: { bgcolor: theme.palette.primary.main, color: "white" },
+                }}
               >
-                <MenuItem className="dropdown-item" onClick={handleProfile}>Προφίλ</MenuItem>
-                <MenuItem className="dropdown-item" onClick={handleLogout}>Αποσύνδεση</MenuItem>
+                <MenuItem className="dropdown-item" onClick={handleProfile}>
+                  Προφίλ
+                </MenuItem>
+                <MenuItem className="dropdown-item" onClick={handleLogout}>
+                  Αποσύνδεση
+                </MenuItem>
               </Menu>
             </>
           )}

@@ -2,94 +2,83 @@
   "users": [
     {
       "id": "vet_sotiris",
-      "email": "sotiris@mypet.gr",
-      "password": "123",
-      "role": "vet",
       "firstName": "Σωτήρης",
       "lastName": "Χαϊδοχέρης",
+      "role": "vet",
+      "email": "sotiris@mypet.gr",
+      "password": "123",
       "afm": "099887766",
       "personalPhone": "6944556677",
       "workPhone": "2105710000",
       "clinicAddress": "Λεωφ. Πατησίων 128",
       "clinicCity": "Περιστέρι",
       "clinicZip": "12145",
-      "clinicCountry": "Ελλάδα",
       "experienceYears": "12",
-      "specialty": "Παθολόγος - Χειρουργός"
+      "specialty": "Παθολόγος - Χειρουργός",
+      "bio": "Εξειδίκευση στη χειρουργική μικρών ζώων. Συνεργάτης του Πανεπιστημίου Θεσσαλίας.",
+      "image": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=300&q=80"
     },
     {
       "id": "vet_naya",
-      "email": "naya@mypet.gr",
-      "password": "123",
-      "role": "vet",
       "firstName": "Νάγια",
       "lastName": "Γαβγιανού",
+      "role": "vet",
+      "email": "naya@mypet.gr",
+      "password": "123",
       "afm": "123456789",
       "personalPhone": "6911223344",
       "workPhone": "2103344556",
       "clinicAddress": "Ερμού 55",
       "clinicCity": "Κέντρο",
       "clinicZip": "10563",
-      "clinicCountry": "Ελλάδα",
       "experienceYears": "8",
-      "specialty": "Δερματολόγος"
+      "specialty": "Δερματολόγος",
+      "bio": "Δερματολογικά περιστατικά και αλλεργίες. Σύγχρονος εξοπλισμός.",
+      "image": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=300&q=80"
     },
     {
       "id": "vet_nikos",
-      "email": "nikos@mypet.gr",
-      "password": "123",
-      "role": "vet",
       "firstName": "Νίκος",
       "lastName": "Παπαδόπουλος",
+      "role": "vet",
+      "email": "nikos@mypet.gr",
+      "password": "123",
       "afm": "987654321",
       "personalPhone": "6999887766",
       "workPhone": "2310123456",
       "clinicAddress": "Τσιμισκή 42",
       "clinicCity": "Θεσσαλονίκη",
       "clinicZip": "54623",
-      "clinicCountry": "Ελλάδα",
       "experienceYears": "15",
-      "specialty": "Χειρουργός"
+      "specialty": "Χειρουργός",
+      "bio": "Χειρουργική μαλακών μορίων και ορθοπεδική.",
+      "image": "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=300&q=80"
     },
     {
       "id": "vet1",
-      "email": "vet@email.com",
-      "password": "12345",
-      "role": "vet",
       "firstName": "Ανδρέας",
       "lastName": "Παπαδόπουλος",
+      "role": "vet",
+      "email": "vet@email.com",
+      "password": "12345",
       "afm": "090000001",
+      "personalPhone": "6900000001",
+      "workPhone": "2100000001",
       "clinicAddress": "Λεωφ. Κηφισίας 10",
       "clinicCity": "Αθήνα",
       "clinicZip": "11526",
-      "personalPhone": "6900000001",
-      "workPhone": "2100000001",
-      "experienceYears": "15",
-      "specialty": "Χειρουργός"
-    },
-    {
-      "id": "vet2",
-      "email": "vet2@email.com",
-      "password": "123",
-      "role": "vet",
-      "firstName": "Ελένη",
-      "lastName": "Δημητρίου",
-      "afm": "090000002",
-      "clinicAddress": "Τσιμισκή 45",
-      "clinicCity": "Θεσσαλονίκη",
-      "clinicZip": "54623",
-      "personalPhone": "6900000002",
-      "workPhone": "2310000002",
-      "experienceYears": "8",
-      "specialty": "Παθολόγος"
+      "experienceYears": "5",
+      "specialty": "Παθολόγος",
+      "bio": "24ωρη εξυπηρέτηση για επείγοντα περιστατικά.",
+      "image": "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=300&q=80"
     },
     {
       "id": "owner1",
-      "email": "owner@email.com",
-      "password": "12345",
-      "role": "owner",
       "firstName": "Μαρία",
       "lastName": "Γεωργίου",
+      "role": "owner",
+      "email": "owner@email.com",
+      "password": "12345",
       "phone": "6906775412",
       "address": "Πανεπιστημίου 5",
       "city": "Αθήνα",
@@ -98,11 +87,11 @@
     },
     {
       "id": "owner2",
-      "email": "giannis@email.com",
-      "password": "123",
-      "role": "owner",
       "firstName": "Γιάννης",
       "lastName": "Οικονόμου",
+      "role": "owner",
+      "email": "giannis@email.com",
+      "password": "123",
       "phone": "6988888888",
       "address": "Εγνατία 10",
       "city": "Θεσσαλονίκη",
@@ -111,11 +100,11 @@
     },
     {
       "id": "owner3",
-      "email": "eleni@email.com",
-      "password": "123",
-      "role": "owner",
       "firstName": "Ελένη",
       "lastName": "Δήμου",
+      "role": "owner",
+      "email": "eleni@email.com",
+      "password": "123",
       "phone": "6977777777",
       "address": "Μεταξά 20",
       "city": "Γλυφάδα",
@@ -123,7 +112,6 @@
       "afm": "990011223"
     }
   ],
-
   "pets": [
     {
       "id": "p1",
@@ -196,85 +184,231 @@
       "image": "https://images.unsplash.com/photo-1537151608828-ea2b11777ee8"
     }
   ],
-  
+  "availabilities": [
+    {
+      "id": "avail_1",
+      "vetId": "vet_sotiris",
+      "type": "Εξέταση",
+      "days": [
+        "Δευτέρα",
+        "Τετάρτη",
+        "Παρασκευή"
+      ],
+      "timeStart": "09:00",
+      "timeEnd": "14:00",
+      "dateStart": "2026-01-01",
+      "dateEnd": "2026-12-31"
+    },
+    {
+      "id": "avail_2",
+      "vetId": "vet_sotiris",
+      "type": "Χειρουργείο",
+      "days": [
+        "Τρίτη",
+        "Πέμπτη"
+      ],
+      "timeStart": "17:00",
+      "timeEnd": "21:00",
+      "dateStart": "2026-01-01",
+      "dateEnd": "2026-12-31"
+    },
+    {
+      "id": "avail_3",
+      "vetId": "vet_naya",
+      "type": "Δερματολογικό",
+      "days": [
+        "Τρίτη",
+        "Πέμπτη",
+        "Σάββατο"
+      ],
+      "timeStart": "10:00",
+      "timeEnd": "15:00",
+      "dateStart": "2026-01-01",
+      "dateEnd": "2026-12-31"
+    },
+    {
+      "id": "avail_4",
+      "vetId": "vet_nikos",
+      "type": "Χειρουργείο",
+      "days": [
+        "Δευτέρα",
+        "Παρασκευή"
+      ],
+      "timeStart": "08:00",
+      "timeEnd": "16:00",
+      "dateStart": "2026-01-01",
+      "dateEnd": "2026-12-31"
+    },
+    {
+      "id": "av1",
+      "vetId": "vet1",
+      "type": "Εξέταση",
+      "days": [
+        "Δευτέρα",
+        "Τετάρτη",
+        "Παρασκευή"
+      ],
+      "timeStart": "09:00",
+      "timeEnd": "17:00",
+      "dateStart": "2026-01-01",
+      "dateEnd": "2026-12-31"
+    },
+    {
+      "id": "av2",
+      "vetId": "vet1",
+      "type": "Εμβολιασμός",
+      "days": [
+        "Τρίτη",
+        "Πέμπτη"
+      ],
+      "timeStart": "09:00",
+      "timeEnd": "14:00",
+      "dateStart": "2026-01-01",
+      "dateEnd": "2026-12-31"
+    }
+  ],
+  "appointments": [
+    {
+      "id": "old_1",
+      "vetId": "vet_sotiris",
+      "ownerId": "owner1",
+      "petId": "p1",
+      "date": "2025-11-15",
+      "time": "10:00",
+      "type": "Εξέταση",
+      "reason": "Ετήσιος έλεγχος",
+      "status": "completed",
+      "notes": "Ολοκληρώθηκε με επιτυχία",
+      "createdAt": "2025-11-01T10:00:00.000Z"
+    },
+    {
+      "id": "old_2",
+      "vetId": "vet_sotiris",
+      "ownerId": "owner1",
+      "petId": "p1",
+      "date": "2024-11-15",
+      "time": "10:00",
+      "type": "Εξέταση",
+      "reason": "Ετήσιος έλεγχος",
+      "status": "completed",
+      "notes": "Ολοκληρώθηκε με επιτυχία",
+      "createdAt": "2024-11-01T10:00:00.000Z"
+    },
+    {
+      "id": "upcoming_1",
+      "vetId": "vet_sotiris",
+      "ownerId": "owner1",
+      "petId": "p1",
+      "date": "2026-02-01",
+      "time": "09:00",
+      "type": "Εξέταση",
+      "reason": "Προληπτικός έλεγχος",
+      "status": "confirmed",
+      "createdAt": "2026-01-10T09:00:00.000Z"
+    },
+    {
+      "id": "app1",
+      "vetId": "vet1",
+      "ownerId": "owner1",
+      "petId": "p1",
+      "date": "2026-02-20",
+      "time": "10:00",
+      "type": "Εξέταση",
+      "reason": "Γενικός έλεγχος",
+      "status": "pending",
+      "createdAt": "2026-01-12T10:00:00.000Z"
+    },
+    {
+      "id": "app2",
+      "vetId": "vet1",
+      "ownerId": "owner1",
+      "petId": "p3",
+      "date": "2026-01-15",
+      "time": "11:00",
+      "type": "Εμβολιασμός",
+      "reason": "Ετήσιο εμβόλιο",
+      "status": "confirmed",
+      "createdAt": "2026-01-05T11:00:00.000Z"
+    },
+    {
+      "id": "app3",
+      "vetId": "vet_nikos",
+      "ownerId": "owner2",
+      "petId": "p2",
+      "date": "2026-01-18",
+      "time": "17:00",
+      "type": "Χειρουργείο",
+      "reason": "Έλεγχος τραύματος",
+      "status": "cancelled",
+      "createdAt": "2026-01-08T17:00:00.000Z"
+    },
+    {
+      "id": "guest_1",
+      "vetId": "vet_naya",
+      "ownerId": null,
+      "guestDetails": {
+        "fullName": "Γιώργος Ξένος",
+        "phone": "6900000099",
+        "email": "guest@email.com",
+        "afm": "999888777"
+      },
+      "petId": null,
+      "guestPetDetails": {
+        "name": "Αδέσποτο",
+        "type": "Γάτα",
+        "gender": "unknown"
+      },
+      "date": "2026-01-25",
+      "time": "12:00",
+      "type": "Δερματολογικό",
+      "reason": "Δερματικό πρόβλημα",
+      "status": "pending",
+      "createdAt": "2026-01-11T12:00:00.000Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev_1",
+      "appointmentId": "old_1",
+      "vetId": "vet_sotiris",
+      "ownerId": "owner1",
+      "rating": 5,
+      "comment": "Εξαιρετικός γιατρός, πολύ φιλικός με τον Ρεξ!",
+      "date": "2025-11-16",
+      "reply": "Ευχαριστώ πολύ Μαρία! Χαρά μας να βοηθάμε."
+    },
+    {
+      "id": "rev1",
+      "vetId": "vet1",
+      "ownerId": "owner1",
+      "rating": 4,
+      "comment": "Πολύ καλός, αλλά λίγο καθυστέρηση στο ραντεβού.",
+      "date": "2025-12-20",
+      "reply": "Συγγνώμη για την αναμονή, ήταν έκτακτο περιστατικό."
+    },
+    {
+      "id": "834a",
+      "appointmentId": "old_2",
+      "vetId": "vet_sotiris",
+      "ownerId": "owner1",
+      "rating": 4,
+      "comment": "dvsgvrbb",
+      "date": "2026-01-12",
+      "reply": ""
+    }
+  ],
   "medical_records": [
     {
-      "id": "mr_1001",
+      "id": "mr_1",
       "petId": "p1",
-      "vetId": "vet1",
-      "date": "2024-03-15",
+      "vetId": "vet_sotiris",
+      "date": "2025-11-15",
       "type": "Εμβολιασμός",
       "description": "Nobivac DHPPi",
       "notes": "Ετήσιος εμβολιασμός. Καλή γενική κατάσταση.",
       "status": "submitted"
-    },
-    {
-      "id": "mr_1002",
-      "petId": "p1",
-      "vetId": "vet1",
-      "date": "2023-03-10",
-      "type": "Γενικός έλεγχος",
-      "description": "Προληπτικός έλεγχος",
-      "notes": "Χωρίς παθολογικά ευρήματα.",
-      "status": "submitted"
-    },
-    {
-      "id": "mr_1003",
-      "petId": "p3",
-      "vetId": "vet1",
-      "date": "2024-06-12",
-      "type": "Εμβολιασμός",
-      "description": "Purevax RCP",
-      "notes": "Εμβόλιο σε καλή ανοσολογική κατάσταση.",
-      "status": "submitted"
-    },
-    {
-      "id": "mr_1004",
-      "petId": "p3",
-      "vetId": "vet1",
-      "date": "2023-06-05",
-      "type": "Γενικός έλεγχος",
-      "description": "Ετήσιος έλεγχος υγείας",
-      "notes": "Φυσιολογικά ζωτικά σημεία.",
-      "status": "submitted"
-    },
-    {
-      "id": "mr_1005",
-      "petId": "p4",
-      "vetId": "vet1",
-      "date": "2024-01-20",
-      "type": "Εμβολιασμός",
-      "description": "Εμβόλιο μυξωμάτωσης",
-      "notes": "Συστάθηκε επανάληψη σε 12 μήνες.",
-      "status": "submitted"
-    },
-    {
-      "id": "mr_1767863313829",
-      "petId": "p1",
-      "vetId": "vet1",
-      "date": "2026-01-20",
-      "type": "Εμβολιασμός",
-      "description": "Εμβολιασμός",
-      "notes": "testing action",
-      "status": "submitted",
-      "createdAt": "2026-01-08T09:08:33.829Z"
-    },
-    {
-      "id": "mr_1767863339454",
-      "petId": "p1",
-      "vetId": "vet1",
-      "date": "2026-01-21",
-      "type": "Χειρουργείο",
-      "description": "Χειρουργείο",
-      "notes": "test test",
-      "status": "submitted",
-      "createdAt": "2026-01-08T09:08:59.454Z"
     }
   ],
-  "owner_reports": [],
-  "appointments": [],
-  "reviews": [],
-  "availabilities": [],
   "loss_reports": [],
   "found_reports": []
 }

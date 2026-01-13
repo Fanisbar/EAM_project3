@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 import {
   Box,
   Typography,
@@ -19,45 +19,71 @@ import {
   DialogActions,
   Snackbar,
   Alert,
+  CircularProgress,
 } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
 import ForumIcon from "@mui/icons-material/Forum";
 import Navigation from "../../components/Navigation";
 
-// --- MOCK DATA ---
-const ownerReviews = [
-  {
-    id: 1,
-    vetName: "Ανδρέας Παπαδόπουλος",
-    date: new Date("2025-10-10"),
-    rating: 5,
-    comment: "Ο κτηνίατρος ήταν εξαιρετικός! Πολύ φιλικός και προσεκτικός.",
-    reply: "Ευχαριστούμε Μαρία! Χαιρόμαστε που όλα πήγαν καλά.",
-  },
-  {
-    id: 2,
-    vetName: "Ελένη Κωνσταντίνου",
-    date: new Date("2025-09-25"),
-    rating: 4,
-    comment: "Καλή εξυπηρέτηση, αλλά υπήρξε καθυστέρηση στο ραντεβού μας.",
-    reply: null,
-  },
-  {
-    id: 3,
-    vetName: "Νικόλαος Στεφανίδης",
-    date: new Date("2025-09-10"),
-    rating: 3,
-    comment: "Μέτρια εμπειρία, η καθυστέρηση ήταν σημαντική.",
-    reply: "Λυπούμαστε για την καθυστέρηση, θα το προσέξουμε.",
-  },
-];
-
 export default function OwnerReviews() {
-  const [reviews, setReviews] = useState(ownerReviews);
+  const [reviews, setReviews] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState("newest");
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
   const [successOpen, setSuccessOpen] = useState(false);
+
+  const user = useMemo(() => JSON.parse(localStorage.getItem("user")), []);
+  const userId = user ? user.id : null;
+
+  // 2. FETCH DATA
+  const fetchReviews = useCallback(async () => {
+    if (!userId) return;
+
+    try {
+      const res = await fetch(
+        `http://localhost:5000/reviews?ownerId=${userId}`
+      );
+      const data = await res.json();
+
+      const enrichedReviews = await Promise.all(
+        data.map(async (review) => {
+          let vetName = "Άγνωστος Γιατρός";
+          let vetImage = "";
+
+          try {
+            const vetRes = await fetch(
+              `http://localhost:5000/users/${review.vetId}`
+            );
+            if (vetRes.ok) {
+              const vetData = await vetRes.json();
+              vetName = `${vetData.firstName} ${vetData.lastName}`;
+              vetImage = vetData.image || "";
+            }
+          } catch (error) {
+            console.error("Error fetching vet details:", error);
+          }
+
+          return {
+            ...review,
+            vetName,
+            vetImage,
+            dateObj: new Date(review.date),
+          };
+        })
+      );
+
+      setReviews(enrichedReviews);
+    } catch (error) {
+      console.error("Error fetching reviews:", error);
+    } finally {
+      setLoading(false);
+    }
+  }, [userId]);
+
+  useEffect(() => {
+    fetchReviews();
+  }, [fetchReviews]);
 
   // --- ACTIONS ---
   const handleDeleteClick = (id) => {
@@ -65,34 +91,52 @@ export default function OwnerReviews() {
     setConfirmOpen(true);
   };
 
-  const handleConfirmDelete = () => {
-    setReviews((prev) => prev.filter((r) => r.id !== selectedId));
-    setConfirmOpen(false);
-    setSelectedId(null);
-    setSuccessOpen(true);
+  const handleConfirmDelete = async () => {
+    try {
+      await fetch(`http://localhost:5000/reviews/${selectedId}`, {
+        method: "DELETE",
+      });
+      setReviews((prev) => prev.filter((r) => r.id !== selectedId));
+      setSuccessOpen(true);
+    } catch (error) {
+      console.error("Error deleting review:", error);
+    } finally {
+      setConfirmOpen(false);
+      setSelectedId(null);
+    }
   };
 
   // --- SORTING ---
-  const sortedReviews = [...reviews].sort((a, b) => {
-    switch (filter) {
-      case "oldest":
-        return a.date - b.date;
-      case "highest":
-        return b.rating - a.rating;
-      case "lowest":
-        return a.rating - b.rating;
-      default:
-        return b.date - a.date;
-    }
-  });
+  const sortedReviews = useMemo(() => {
+    return [...reviews].sort((a, b) => {
+      switch (filter) {
+        case "oldest":
+          return a.dateObj - b.dateObj;
+        case "highest":
+          return b.rating - a.rating;
+        case "lowest":
+          return a.rating - b.rating;
+        default:
+          return b.dateObj - a.dateObj;
+      }
+    });
+  }, [reviews, filter]);
 
-  // Calculate Average just for display (optional)
-  const averageRating =
-    reviews.length > 0
+  const averageRating = useMemo(() => {
+    return reviews.length > 0
       ? (
-          reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
+          reviews.reduce((sum, r) => sum + Number(r.rating), 0) / reviews.length
         ).toFixed(1)
       : "0.0";
+  }, [reviews]);
+
+  if (!user) {
+    return (
+      <Box p={3}>
+        <Typography>Παρακαλώ συνδεθείτε.</Typography>
+      </Box>
+    );
+  }
 
   return (
     <Box>
@@ -106,14 +150,12 @@ export default function OwnerReviews() {
         ]}
       />
 
-      {/* TITLE */}
       <Typography variant="h2" sx={{ mb: 3 }}>
         Οι Αξιολογήσεις Μου
       </Typography>
 
-      {/* MAIN CONTENT WRAPPER  */}
       <Paper sx={{ p: 3 }}>
-        {/* HEADER TOOLBAR: Stats & Filter */}
+        {/* HEADER TOOLBAR */}
         <Stack
           direction="row"
           justifyContent="space-between"
@@ -162,109 +204,123 @@ export default function OwnerReviews() {
           </TextField>
         </Stack>
 
-        {/* REVIEW LIST - FULL WIDTH CARDS */}
-        <Stack spacing={3}>
-          {sortedReviews.length === 0 ? (
-            <Typography align="center" color="text.secondary" sx={{ py: 5 }}>
-              Δεν έχετε αφήσει καμία αξιολόγηση ακόμα.
-            </Typography>
-          ) : (
-            sortedReviews.map((review) => (
-              <Card
-                key={review.id}
-                variant="outlined" // Using outlined inside Paper looks cleaner
-                sx={{
-                  p: 3,
-                  // No specific height, lets content grow naturally
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 2,
-                }}
-              >
-                {/* HEADER ROW: Avatar/Name Left, Delete Right */}
-                <Box
+        {/* REVIEW LIST */}
+        {loading ? (
+          <Box sx={{ display: "flex", justifyContent: "center", p: 4 }}>
+            <CircularProgress />
+          </Box>
+        ) : (
+          <Stack spacing={3}>
+            {sortedReviews.length === 0 ? (
+              <Typography align="center" color="text.secondary" sx={{ py: 5 }}>
+                Δεν έχετε αφήσει καμία αξιολόγηση ακόμα.
+              </Typography>
+            ) : (
+              sortedReviews.map((review) => (
+                <Card
+                  key={review.id}
+                  variant="outlined"
                   sx={{
+                    p: 3,
                     display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "flex-start",
+                    flexDirection: "column",
+                    gap: 2,
                   }}
                 >
-                  <Box sx={{ display: "flex", gap: 2 }}>
-                    <Avatar sx={{ bgcolor: "#1e2b5d", width: 48, height: 48 }}>
-                      {review.vetName.charAt(0)}
-                    </Avatar>
-                    <Box>
-                      <Typography
-                        variant="h6"
-                        sx={{ fontSize: "1.1rem", fontWeight: "bold" }}
+                  {/* HEADER ROW */}
+                  <Box
+                    sx={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "flex-start",
+                    }}
+                  >
+                    <Box sx={{ display: "flex", gap: 2 }}>
+                      <Avatar
+                        src={review.vetImage}
+                        alt={review.vetName}
+                        sx={{ bgcolor: "#1e2b5d", width: 48, height: 48 }}
                       >
-                        {review.vetName}
-                      </Typography>
-                      <Box
-                        sx={{ display: "flex", alignItems: "center", gap: 1 }}
-                      >
-                        <Rating value={review.rating} readOnly size="small" />
-                        <Typography variant="caption" color="text.secondary">
-                          {review.date.toLocaleDateString("el-GR")}
+                        {review.vetName.charAt(0)}
+                      </Avatar>
+                      <Box>
+                        <Typography
+                          variant="h6"
+                          sx={{ fontSize: "1.1rem", fontWeight: "bold" }}
+                        >
+                          {review.vetName}
                         </Typography>
+                        <Box
+                          sx={{ display: "flex", alignItems: "center", gap: 1 }}
+                        >
+                          <Rating
+                            value={Number(review.rating)}
+                            readOnly
+                            size="small"
+                          />
+                          <Typography variant="caption" color="text.secondary">
+                            {review.dateObj.toLocaleDateString("el-GR")}
+                          </Typography>
+                        </Box>
                       </Box>
                     </Box>
+
+                    <IconButton
+                      color="error"
+                      onClick={() => handleDeleteClick(review.id)}
+                      size="small"
+                    >
+                      <DeleteIcon />
+                    </IconButton>
                   </Box>
 
-                  <IconButton
-                    color="error"
-                    onClick={() => handleDeleteClick(review.id)}
-                    size="small"
+                  <Typography
+                    sx={{ fontStyle: "italic", color: "#333", pl: 1 }}
                   >
-                    <DeleteIcon />
-                  </IconButton>
-                </Box>
+                    "{review.comment}"
+                  </Typography>
 
-                {/* CONTENT */}
-                <Typography sx={{ fontStyle: "italic", color: "#333", pl: 1 }}>
-                  "{review.comment}"
-                </Typography>
-
-                {/* REPLY SECTION */}
-                <Divider />
-                <Box
-                  sx={{
-                    display: "flex",
-                    gap: 2,
-                    alignItems: "flex-start",
-                    pt: 1,
-                  }}
-                >
-                  <ForumIcon color="action" sx={{ mt: 0.5 }} />
-                  <Box sx={{ width: "100%" }}>
-                    {review.reply ? (
-                      <>
+                  {/* REPLY SECTION */}
+                  <Divider />
+                  <Box
+                    sx={{
+                      display: "flex",
+                      gap: 2,
+                      alignItems: "flex-start",
+                      pt: 1,
+                    }}
+                  >
+                    <ForumIcon color="action" sx={{ mt: 0.5 }} />
+                    <Box sx={{ width: "100%" }}>
+                      {review.reply ? (
+                        <>
+                          <Typography
+                            variant="caption"
+                            fontWeight="bold"
+                            color="primary"
+                          >
+                            Απάντηση Κτηνιάτρου:
+                          </Typography>
+                          <Typography variant="body2" sx={{ mt: 0.5 }}>
+                            {review.reply}
+                          </Typography>
+                        </>
+                      ) : (
                         <Typography
-                          variant="caption"
-                          fontWeight="bold"
-                          color="primary"
+                          variant="body2"
+                          color="text.secondary"
+                          sx={{ fontStyle: "italic", mt: 0.5 }}
                         >
-                          Απάντηση Κτηνιάτρου:
+                          Δεν υπάρχει απάντηση ακόμα.
                         </Typography>
-                        <Typography variant="body2" sx={{ mt: 0.5 }}>
-                          {review.reply}
-                        </Typography>
-                      </>
-                    ) : (
-                      <Typography
-                        variant="body2"
-                        color="text.secondary"
-                        sx={{ fontStyle: "italic", mt: 0.5 }}
-                      >
-                        Δεν υπάρχει απάντηση ακόμα.
-                      </Typography>
-                    )}
+                      )}
+                    </Box>
                   </Box>
-                </Box>
-              </Card>
-            ))
-          )}
-        </Stack>
+                </Card>
+              ))
+            )}
+          </Stack>
+        )}
       </Paper>
 
       {/* DIALOGS */}

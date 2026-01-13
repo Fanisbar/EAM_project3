@@ -14,10 +14,18 @@ import {
   Avatar,
   Alert,
   Divider,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogContentText,
+  DialogActions
 } from "@mui/material";
+import { useNavigate } from "react-router-dom";
 import Navigation from "../../components/Navigation";
 
 export default function VetMedicalProcedure() {
+  const navigate = useNavigate();
+
   const vetId = localStorage.getItem("userId");
 
   const [form, setForm] = useState({
@@ -32,6 +40,8 @@ export default function VetMedicalProcedure() {
   const [drafts, setDrafts] = useState([]);
   const [successMessage, setSuccessMessage] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const [openSuccessDialog, setOpenSuccessDialog] = useState(false);
 
   useEffect(() => {
     fetch("http://localhost:5000/pets")
@@ -88,23 +98,33 @@ export default function VetMedicalProcedure() {
       createdAt: new Date().toISOString(),
     };
 
-    await fetch("http://localhost:5000/medical_records", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
+    try {
+      const res = await fetch("http://localhost:5000/medical_records", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
 
-    setSuccessMessage(
-      status === "draft"
-        ? "Η ιατρική πράξη αποθηκεύτηκε προσωρινά."
-        : "Η ιατρική πράξη καταχωρίστηκε επιτυχώς."
-    );
+      if (res.ok) {
+        setOpenSuccessDialog(true);
+        
+        setForm({ procedureType: "", petId: "", date: "", notes: "" });
+        setSearch("");
+        loadDrafts();
+      } else {
+        alert("Σφάλμα κατά την αποθήκευση.");
+      }
+    } catch (error) {
+      console.error(error);
+      alert("Σφάλμα σύνδεσης.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    handleClear();
-    loadDrafts();
-    setLoading(false);
-
-    setTimeout(() => setSuccessMessage(""), 4000);
+  const handleGoToMedical = () => {
+    setOpenSuccessDialog(false);
+    navigate("/vet/medical-records");
   };
 
   const editDraft = (draft) => {
@@ -305,6 +325,60 @@ export default function VetMedicalProcedure() {
           </Stack>
         )}
       </Paper>
+
+      <Dialog
+        open={openSuccessDialog}
+        onClose={() => setOpenSuccessDialog(false)}
+        slotProps={{
+            backdrop: {
+              sx: {
+                backgroundColor: 'rgba(0, 0, 0, 0.4)',
+                backdropFilter: 'blur(4px)',
+              },
+            },
+        }}
+        PaperProps={{
+            sx: {
+                borderRadius: 3,
+                padding: 1,
+                boxShadow: '0 8px 32px rgba(0,0,0,0.2)',
+                minWidth: '400px'
+            }
+        }}
+      >
+        <DialogTitle sx={{ fontWeight: 'bold', color: 'success.main', textAlign: 'center', fontSize: '1.5rem' }}>
+          Επιτυχής Καταχώριση!
+        </DialogTitle>
+        
+        <DialogContent>
+          <DialogContentText sx={{ color: 'text.primary', textAlign: 'center', fontSize: '1.1rem', py: 2 }}>
+            Η ιατρική πράξη καταχωρήθηκε επιτυχώς.
+            <br />
+            Το ιστορικό του ζώου ενημερώθηκε.
+          </DialogContentText>
+        </DialogContent>
+        
+        <DialogActions sx={{ p: 2, justifyContent: 'center', gap: 2 }}>
+          <Button 
+            onClick={() => setOpenSuccessDialog(false)} 
+            variant="outlined" 
+            color="primary"
+            sx={{ borderRadius: 2, px: 3 }}
+          >
+            Κλείσιμο
+          </Button>
+
+          <Button 
+            onClick={handleGoToMedical} 
+            variant="contained" 
+            color="secondary"
+            sx={{ borderRadius: 2, px: 3, color: 'white' }}
+          >
+            Ιατρικά ζώων
+          </Button>
+        </DialogActions>
+      </Dialog>
+
     </Box>
   );
 }

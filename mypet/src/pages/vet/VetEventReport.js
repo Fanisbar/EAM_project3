@@ -14,12 +14,14 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
+  DialogContentText
 } from "@mui/material";
-import { Link as RouterLink } from "react-router-dom";
+import { Link as RouterLink, useNavigate } from "react-router-dom";
 import Navigation from "../../components/Navigation";
 
 export default function VetEventReport() {
-  // κατάσταση φόρμας: draft | submitted
+  const navigate = useNavigate();
+
   const [status, setStatus] = useState("draft");
   const isReadOnly = status === "submitted";
 
@@ -38,6 +40,8 @@ export default function VetEventReport() {
     description: "",
   });
 
+  const [openSuccessDialog, setOpenSuccessDialog] = useState(false);
+
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
@@ -45,6 +49,13 @@ export default function VetEventReport() {
   const handleSubmitFinal = () => {
     setConfirmOpen(false);
     setStatus("submitted");
+    
+    setOpenSuccessDialog(true);
+  };
+
+  const handleGoToMedical = () => {
+    setOpenSuccessDialog(false);
+    navigate("/vet/medical-records");
   };
 
   return (
@@ -257,8 +268,29 @@ export default function VetEventReport() {
       </Paper>
 
       {/* CONFIRM DIALOG */}
-      <Dialog open={confirmOpen} onClose={() => setConfirmOpen(false)}>
-        <DialogTitle>Οριστική υποβολή</DialogTitle>
+      <Dialog
+        open={confirmOpen}
+        onClose={() => setConfirmOpen(false)}
+        slotProps={{
+            backdrop: {
+              sx: {
+                backgroundColor: 'rgba(0, 0, 0, 0.4)',
+                backdropFilter: 'blur(4px)',
+              },
+            },
+        }}
+        PaperProps={{
+            sx: {
+                borderRadius: 3,
+                padding: 1,
+                boxShadow: '0 8px 32px rgba(0,0,0,0.2)',
+                minWidth: '400px'
+            }
+        }}
+      >
+        <DialogTitle sx={{ fontWeight: 'bold', fontSize: '1.5rem' }}>
+          Οριστική υποβολή
+        </DialogTitle>
         <DialogContent>
           Μετά την οριστική υποβολή δεν θα μπορείτε να επεξεργαστείτε τα στοιχεία.
           Είστε σίγουρος/η;
@@ -274,6 +306,62 @@ export default function VetEventReport() {
           </Button>
         </DialogActions>
       </Dialog>
+      
+      {/* SUCCESS DIALOG */}
+      <Dialog
+        open={openSuccessDialog}
+        onClose={() => setOpenSuccessDialog(false)}
+        slotProps={{
+            backdrop: {
+              sx: {
+                backgroundColor: 'rgba(0, 0, 0, 0.4)',
+                backdropFilter: 'blur(4px)',
+              },
+            },
+        }}
+        PaperProps={{
+            sx: {
+                borderRadius: 3,
+                padding: 1,
+                boxShadow: '0 8px 32px rgba(0,0,0,0.2)',
+                minWidth: '400px'
+            }
+        }}
+      >
+        <DialogTitle sx={{ fontWeight: 'bold', color: 'success.main', textAlign: 'center', fontSize: '1.5rem' }}>
+          Επιτυχής Υποβολή!
+        </DialogTitle>
+        
+        <DialogContent>
+          <DialogContentText sx={{ color: 'text.primary', textAlign: 'center', fontSize: '1.1rem', py: 2 }}>
+            <Typography sx={{ fontSize: "17px" }}>
+              Η δήλωση συμβάντος υποβλήθηκε οριστικά.<br />
+              Τα στοιχεία ενημερώθηκαν επιτυχώς.
+            </Typography>
+          </DialogContentText>
+        </DialogContent>
+        
+        <DialogActions sx={{ p: 2, justifyContent: 'center', gap: 2 }}>
+          <Button 
+            onClick={() => setOpenSuccessDialog(false)} 
+            variant="outlined" 
+            color="primary"
+            sx={{ borderRadius: 2, px: 3 }}
+          >
+            Κλείσιμο
+          </Button>
+
+          <Button 
+            onClick={handleGoToMedical} 
+            variant="contained" 
+            color="secondary"
+            sx={{ borderRadius: 2, px: 3, color: 'white' }}
+          >
+            Ιατρικά ζώων
+          </Button>
+        </DialogActions>
+      </Dialog>
+
     </Box>
   );
 }

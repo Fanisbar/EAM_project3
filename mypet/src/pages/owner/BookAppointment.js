@@ -15,10 +15,8 @@ import {
   Radio,
   TextField,
   MenuItem,
-  Checkbox,
   CircularProgress,
   Alert,
-  Snackbar,
 } from "@mui/material";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import EditIcon from "@mui/icons-material/Edit";
@@ -28,20 +26,17 @@ import Header from "../../components/Header";
 const BookAppointment = () => {
   const location = useLocation();
 
-  // --- 1. INITIALIZATION ---
   const initialState = location.state || {};
-
   const storedUser = localStorage.getItem("user");
   const currentUser = storedUser ? JSON.parse(storedUser) : null;
   const isGuest = !currentUser;
-
   const isPublic = !location.pathname.startsWith("/owner");
 
   const { vet, slot } = initialState.vet
     ? initialState
     : {
-        vet: { id: "unknown", name: "Άγνωστος", address: "-", price: "-" },
-        slot: { day: "-", time: "-" },
+        vet: { id: "unknown", name: "Άγνωστος", address: "-", price: "30€" },
+        slot: { day: "-", time: "-", date: null },
       };
 
   const [bookingSuccess, setBookingSuccess] = useState(false);
@@ -49,7 +44,6 @@ const BookAppointment = () => {
   const [loadingPets, setLoadingPets] = useState(false);
   const [errorMsg, setErrorMsg] = useState(null);
 
-  // --- 2. FORM STATE ---
   const [contactDetails, setContactDetails] = useState({
     fullName: "",
     phone: "",
@@ -59,10 +53,8 @@ const BookAppointment = () => {
 
   const [isEditingContact, setIsEditingContact] = useState(false);
 
-  // Pets
   const [myPets, setMyPets] = useState([]);
   const [selectedPetValue, setSelectedPetValue] = useState("other");
-
   const [newPetDetails, setNewPetDetails] = useState({
     type: "",
     gender: "",
@@ -70,6 +62,7 @@ const BookAppointment = () => {
   });
 
   const [visitType, setVisitType] = useState("Εξέταση");
+  const [notes, setNotes] = useState("");
   const [errors, setErrors] = useState({});
 
   useEffect(() => {
@@ -94,7 +87,7 @@ const BookAppointment = () => {
             setSelectedPetValue(data[0].id);
           }
         } catch (err) {
-          console.error("Failed to fetch pets", err);
+          console.error(err);
         } finally {
           setLoadingPets(false);
         }
@@ -104,7 +97,6 @@ const BookAppointment = () => {
     }
   }, []);
 
-  // --- 4. VALIDATION ---
   const validateForm = () => {
     let tempErrors = {};
     let isValid = true;
@@ -144,19 +136,19 @@ const BookAppointment = () => {
     return isValid;
   };
 
-  const getRealDate = (dayStr) => {
+  const getAppointmentDate = () => {
+    if (slot.date) return slot.date;
     const today = new Date();
-    if (dayStr === "Σήμερα") {
+    if (slot.day === "Σήμερα") {
       return today.toISOString().split("T")[0];
-    } else if (dayStr === "Αύριο") {
+    } else if (slot.day === "Αύριο") {
       const tomorrow = new Date(today);
       tomorrow.setDate(tomorrow.getDate() + 1);
       return tomorrow.toISOString().split("T")[0];
     }
-    return dayStr;
+    return slot.day;
   };
 
-  // --- 5. SUBMISSION HANDLER ---
   const handleConfirm = async () => {
     if (!validateForm()) {
       window.scrollTo(0, 0);
@@ -167,38 +159,23 @@ const BookAppointment = () => {
     setErrorMsg(null);
 
     try {
-      let finalPetId = selectedPetValue;
-      let finalPetDetails = null; // Χρήσιμο αν είναι guest
+      let finalPetId = null;
+      let finalPetDetails = null;
 
-      // Α. ΔΙΑΧΕΙΡΙΣΗ ΚΑΤΟΙΚΙΔΙΟΥ
-      if (isGuest) {
-        finalPetDetails = newPetDetails;
+      if (selectedPetValue === "other" || isGuest) {
         finalPetId = null;
+        finalPetDetails = {
+          name: newPetDetails.name,
+          type: newPetDetails.type,
+          gender: newPetDetails.gender || "unknown",
+        };
       } else {
-        if (selectedPetValue === "other") {
-          const newPetPayload = {
-            ownerId: currentUser.id,
-            name: newPetDetails.name,
-            type: newPetDetails.type,
-            gender: newPetDetails.gender || "unknown",
-            microchip: "",
-            image: "",
-          };
-
-          const petRes = await fetch("http://localhost:5000/pets", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(newPetPayload),
-          });
-
-          if (!petRes.ok) throw new Error("Αποτυχία δημιουργίας κατοικιδίου");
-          const createdPet = await petRes.json();
-          finalPetId = createdPet.id;
-        }
+        finalPetId = selectedPetValue;
+        finalPetDetails = null;
       }
 
-      // Β. ΔΗΜΙΟΥΡΓΙΑ ΡΑΝΤΕΒΟΥ
       const appointmentPayload = {
+        id: Date.now().toString(),
         vetId: vet.id || "1",
         ownerId: isGuest ? null : currentUser.id,
 
@@ -214,11 +191,11 @@ const BookAppointment = () => {
         petId: finalPetId,
         guestPetDetails: finalPetDetails,
 
-        date: getRealDate(slot.day),
+        date: getAppointmentDate(),
         time: slot.time,
         type: visitType,
+        reason: notes,
         status: "pending",
-        notes: "",
         createdAt: new Date().toISOString(),
       };
 
@@ -240,7 +217,6 @@ const BookAppointment = () => {
     }
   };
 
-  // --- SUCCESS SCREEN ---
   if (bookingSuccess) {
     return (
       <Box sx={{ paddingTop: isPublic ? "76px" : 0 }}>
@@ -280,7 +256,6 @@ const BookAppointment = () => {
     );
   }
 
-  // --- FORM SCREEN ---
   return (
     <Box sx={{ paddingTop: isPublic ? "76px" : 0 }}>
       {isPublic && <Header />}
@@ -310,7 +285,6 @@ const BookAppointment = () => {
 
         <Grid container spacing={4} alignItems="flex-start">
           <Grid item xs={12} md={8}>
-            {/* --- ΚΟΥΤΙ 1: ΣΤΟΙΧΕΙΑ --- */}
             <Paper
               sx={{ p: 4, borderRadius: 3, border: "1px solid #e0e0e0", mb: 3 }}
             >
@@ -334,7 +308,6 @@ const BookAppointment = () => {
               </Typography>
 
               {!isGuest && !isEditingContact ? (
-                // VIEW MODE OWNER
                 <Paper
                   variant="outlined"
                   sx={{
@@ -368,7 +341,6 @@ const BookAppointment = () => {
                   </Button>
                 </Paper>
               ) : (
-                // EDIT MODE
                 <Grid container spacing={2} sx={{ mt: 1 }}>
                   <Grid item xs={12} sm={6}>
                     <TextField
@@ -450,7 +422,6 @@ const BookAppointment = () => {
               )}
             </Paper>
 
-            {/* --- ΚΟΥΤΙ 2: ΕΠΙΛΟΓΗ ΖΩΟΥ --- */}
             <Paper
               sx={{ p: 4, borderRadius: 3, border: "1px solid #e0e0e0", mb: 3 }}
             >
@@ -620,7 +591,6 @@ const BookAppointment = () => {
               )}
             </Paper>
 
-            {/* --- ΚΟΥΤΙ 3: ΛΕΠΤΟΜΕΡΕΙΕΣ --- */}
             <Paper sx={{ p: 4, borderRadius: 3, border: "1px solid #e0e0e0" }}>
               <Typography
                 variant="h6"
@@ -661,6 +631,8 @@ const BookAppointment = () => {
                 rows={3}
                 label="Σημειώσεις για τον γιατρό"
                 placeholder="Γράψτε εδώ..."
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
                 sx={{ mb: 2 }}
               />
             </Paper>
@@ -739,7 +711,7 @@ const BookAppointment = () => {
               >
                 <Typography sx={{ fontSize: "1.1rem" }}>Κόστος από:</Typography>
                 <Typography variant="h4" fontWeight="bold">
-                  {vet.price}
+                  {vet.price || "30€"}
                 </Typography>
               </Box>
 

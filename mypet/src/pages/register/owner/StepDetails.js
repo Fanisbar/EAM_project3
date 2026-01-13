@@ -26,7 +26,7 @@ function StepDetails() {
   };
 
   const validate = () => {
-    if (!form.firstName || !form.lastName || !form.phone) {
+    if (!form.firstName || !form.lastName || !form.phone || !form.afm) {
       return "Συμπληρώστε τα υποχρεωτικά πεδία.";
     }
     if (!/^\+?\d{9,15}$/.test(form.phone)) {
@@ -90,7 +90,7 @@ function StepDetails() {
         </label>
 
         <label>
-          ΑΦΜ
+          ΑΦΜ *
           <input
             name="afm"
             value={form.afm}
