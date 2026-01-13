@@ -133,13 +133,12 @@ const FindVet = () => {
                 } catch (e) {}
 
                 return {
-                  ...vet,
-                  name: `${vet.firstName} ${vet.lastName}`,
-                  area: vet.clinicCity || "Αθήνα",
-                  price: "30€",
-
-                  rating: avgRating,
-                  reviewsCount: myReviews.length,
+                  id: r.id,
+                  user: userName,
+                  rating: r.rating,
+                  text: r.comment,
+                  dateFormatted: dayjs(r.date).format("DD/MM/YYYY"),
+                  reply: r.reply || "",
                 };
               })
             );
