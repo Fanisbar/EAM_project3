@@ -183,3 +183,19 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/t
   - ανακατευθύνει στο `/login`
 
 Κλείνει οριστικά το wizard.
+
+
+
+
+
+how to run(2 terminals):
+- (website, front-end)    npm start
+- (json-server, back end)    npx json-server --watch db.json --port 5000
+
+dependencies:
+
+npm install json-server  (!!στο directory mypet!!)
+npm install @mui/material @emotion/react @emotion/styled
+npm install @mui/icons-material
+npm install @mui/x-date-pickers dayjs
+npm install react-router-dom
