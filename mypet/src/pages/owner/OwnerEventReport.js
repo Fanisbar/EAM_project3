@@ -91,11 +91,12 @@ export default function OwnerEventReport() {
     });
   };
 
-  const handleFinalSubmit = async () => {
-    setConfirmOpen(false);
-    setStatus("submitted");
-    setOpenSuccessDialog(true);
-  };
+const handleFinalSubmit = async () => {
+  await submitOwnerReport("submitted");
+  setConfirmOpen(false);
+  setStatus("submitted");
+  setOpenSuccessDialog(true);
+};
 
   const handleGoHome = () => {
     setOpenSuccessDialog(false);

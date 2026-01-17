@@ -3,7 +3,6 @@ import {
   Box,
   Typography,
   Button,
-  TextField,
   Stack,
   Paper,
   Table,
@@ -25,22 +24,44 @@ export default function OwnerReportsHistory() {
   const [pets, setPets] = useState([]);
   const [selectedPet, setSelectedPet] = useState("");
   const [reports, setReports] = useState([]);
+  const [loadingReports, setLoadingReports] = useState(true);
 
   useEffect(() => {
     fetch(`http://localhost:5000/pets?ownerId=${ownerId}`)
-      .then((res) => res.json())
+      .then(async (res) => {
+        if (!res.ok) throw new Error("Failed to fetch pets");
+        return res.json();
+      })
       .then((data) => {
         setPets(data);
         if (data.length > 0) {
           setSelectedPet(data[0].id);
         }
-      });
+      })
+      .catch(() => setPets([]));
   }, [ownerId]);
 
   useEffect(() => {
+    setLoadingReports(true);
+
     fetch(`http://localhost:5000/owner_reports?ownerId=${ownerId}`)
-      .then((res) => res.json())
-      .then((data) => setReports(data));
+      .then(async (res) => {
+        if (!res.ok) throw new Error("Failed to fetch reports");
+
+        const text = await res.text();
+        if (!text) return [];
+
+        return JSON.parse(text);
+      })
+      .then((data) => {
+        setReports(Array.isArray(data) ? data : []);
+      })
+      .catch(() => {
+        setReports([]);
+      })
+      .finally(() => {
+        setLoadingReports(false);
+      });
   }, [ownerId]);
 
   const filteredReports = reports.filter(
@@ -136,7 +157,15 @@ export default function OwnerReportsHistory() {
             </TableHead>
 
             <TableBody>
-              {filteredReports.length === 0 ? (
+              {loadingReports ? (
+                <TableRow>
+                  <TableCell colSpan={4}>
+                    <Typography color="text.secondary">
+                      Φόρτωση δεδομένων...
+                    </Typography>
+                  </TableCell>
+                </TableRow>
+              ) : filteredReports.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={4}>
                     <Typography color="text.secondary">
