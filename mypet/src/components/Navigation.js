@@ -20,7 +20,7 @@ function Navigation({ backLabel, backPath, crumbs }) {
             {/* Κουμπί Επιστροφής */}
             <Button 
                 startIcon={<ArrowBackIcon sx={{ fontSize: 18 }} />}
-                onClick={() => navigate(backPath)}
+                onClick={() => navigate(-1)}
                 sx={{
                     backgroundColor: '#d5d5d5ff',
                     color: '#000',

@@ -459,7 +459,7 @@ function AllLostPets() {
                                         variant="contained"
                                         bgcolor='theme.palette.primary.main'
                                         fullWidth={false}
-                                        onClick={() => console.log('Details for', row.name)}
+                                        onClick={() => navigate("/report_found")}
                                         sx={{ borderRadius: 20, textTransform: 'none', px: 3 }}
                                     >
                                         Δηλώστε το

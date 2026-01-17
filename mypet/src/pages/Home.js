@@ -269,7 +269,9 @@ function Home() {
               fontSize: isMobile ? "24px" : "32px",
               fontWeight: 700,
               color: "#333",
+              cursor: "pointer"
             }}
+            onClick={() => navigate("/all_lost_pets")}
           >
             Χαμένα Κατοικίδια
           </Typography>

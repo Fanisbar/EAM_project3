@@ -91,7 +91,7 @@ function ReportFound() {
             <Header />
             <div style={{ paddingTop: '76px', paddingBottom: '20px' }} width='100vw' >
                 <Navigation
-                    backLabel="Επιστροφή στην Αρχική"
+                    backLabel="Επιστροφή"
                     backPath="/"
                     crumbs={[{ label: "Αρχική", path: "/" }, { label: "Δήλωση εύρεσης" }]}
                 />
