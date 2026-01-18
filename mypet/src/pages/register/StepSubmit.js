@@ -10,42 +10,53 @@ export default function StepSubmit() {
 
     if (state.role === "owner") {
       payload = {
+        ...state.owner,
         role: "owner",
         email: state.account.email,
         password: state.account.password,
-        ...state.owner,
       };
     }
 
     if (state.role === "vet") {
       payload = {
+        ...state.vet,
         role: "vet",
         email: state.account.email,
         password: state.account.password,
-        ...state.vet,
       };
     }
 
-    const res = await fetch("http://localhost:5000/users", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
+    try {
+      const res = await fetch("http://localhost:5000/users", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
 
-    if (!res.ok) {
-      alert("Η εγγραφή απέτυχε");
-      return;
+      if (!res.ok) {
+        alert("Η εγγραφή απέτυχε");
+        return;
+      }
+
+      const savedUser = await res.json();
+
+      // TEMP login
+      localStorage.setItem("user", JSON.stringify(savedUser));
+      localStorage.setItem("userId", savedUser.id);
+
+      // reset register state
+      dispatch({ type: "RESET_REGISTER" });
+
+      if (savedUser.role === "owner") {
+        navigate("/owner");
+      } else {
+        navigate("/vet");
+      }
+
+    } catch (error) {
+      console.error(error);
+      alert("Σφάλμα σύνδεσης");
     }
-
-    const savedUser = await res.json();
-
-    // TEMP login
-    localStorage.setItem("user", JSON.stringify(savedUser));
-
-    // reset register state
-    dispatch({ type: "RESET_REGISTER" });
-
-    navigate(state.role === "owner" ? "/owner" : "/vet");
   };
 
   return (

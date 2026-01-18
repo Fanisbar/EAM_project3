@@ -11,18 +11,28 @@ function StepSuccess() {
     dispatch({ type: "RESET_REGISTER" });
     const storedUser = localStorage.getItem("user");
     const user = storedUser ? JSON.parse(storedUser) : null;
-    if (user.role === "owner"){
-      navigate("/owner");
-    }
-    else if (user.role === "vet"){
-      navigate("/vet");
+
+    if (user) {
+      if (user.id) {
+        localStorage.setItem("userId", user.id);
+      }
+
+      if (user.role === "owner") {
+        navigate("/owner");
+      }
+      else if (user.role === "vet") {
+        navigate("/vet");
+      }
+      else {
+        navigate("/login");
+      }
     }
     else {
       navigate("/login");
     }
   };
   const storedUser = localStorage.getItem("user");
-  const user = storedUser ? JSON.parse(storedUser) : null;
+  const user = storedUser ? JSON.parse(storedUser) : { role: "user" };
   return (
     <div className="step-success">
       <div className="success-icon">✓</div>
