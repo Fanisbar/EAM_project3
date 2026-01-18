@@ -7,6 +7,11 @@ import {
   TextField,
   Button,
   MenuItem,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogContentText,
+  DialogActions,
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
@@ -27,6 +32,9 @@ function Contact() {
 
   // State για τα μηνύματα λάθους
   const [errors, setErrors] = useState({});
+
+  // State για το Dialog Επιτυχίας
+  const [openSuccessDialog, setOpenSuccessDialog] = useState(false);
 
   // Συνάρτηση ελέγχου 
   const validate = () => {
@@ -67,9 +75,15 @@ function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (validate()) {
-      console.log("Φόρμα εστάλη επιτυχώς:", formData);
-      alert("Το μήνυμά σας εστάλη! Θα επικοινωνήσουμε μαζί σας σύντομα.");
+      console.log("Form Data Submitted:", formData);
+      setOpenSuccessDialog(true);
     }
+  };
+
+  // Κλείσιμο Dialog και επιστροφή
+  const handleCloseDialog = () => {
+    setOpenSuccessDialog(false);
+    navigate("/");
   };
 
   return (
@@ -337,6 +351,50 @@ function Contact() {
           </Grid>
         </Grid>
       </Container>
+
+      {/* SUCCESS DIALOG */}
+      <Dialog
+        open={openSuccessDialog}
+        onClose={handleCloseDialog}
+        slotProps={{
+            backdrop: {
+              sx: {
+                backgroundColor: 'rgba(0, 0, 0, 0.4)',
+                backdropFilter: 'blur(4px)',
+              },
+            },
+        }}
+        PaperProps={{
+            sx: {
+                borderRadius: 3,
+                padding: 1,
+                boxShadow: '0 8px 32px rgba(0,0,0,0.2)',
+                minWidth: '350px'
+            }
+        }}
+      >
+        <DialogTitle sx={{ fontWeight: 'bold', color: 'success.main', textAlign: 'center', fontSize: '1.5rem' }}>
+          Επιτυχής Αποστολή!
+        </DialogTitle>
+        
+        <DialogContent>
+          <DialogContentText sx={{ color: 'text.primary', textAlign: 'center', fontSize: '1.1rem', py: 2 }}>
+            Το μήνυμά σας εστάλη! Θα επικοινωνήσουμε μαζί σας σύντομα.
+          </DialogContentText>
+        </DialogContent>
+        
+        <DialogActions sx={{ p: 2, justifyContent: 'center' }}>
+          <Button 
+            onClick={handleCloseDialog} 
+            variant="contained" 
+            color="primary"
+            sx={{ borderRadius: 2, px: 4 }}
+          >
+            Επιστροφή στην Αρχική
+          </Button>
+        </DialogActions>
+      </Dialog>
+
     </Box>
   );
 }
