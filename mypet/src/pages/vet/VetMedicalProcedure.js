@@ -42,6 +42,8 @@ export default function VetMedicalProcedure() {
   const [loading, setLoading] = useState(false);
 
   const [openSuccessDialog, setOpenSuccessDialog] = useState(false);
+  const [isDraft, setIsDraft] = useState(false);
+  const [editingId, setEditingId] = useState(null);
 
   useEffect(() => {
     fetch("http://localhost:5000/pets")
@@ -72,6 +74,7 @@ export default function VetMedicalProcedure() {
   };
 
   const handleClear = () => {
+    setEditingId(null);
     setForm({
       procedureType: "",
       petId: "",
@@ -86,6 +89,8 @@ export default function VetMedicalProcedure() {
 
     setLoading(true);
 
+    const recordId = editingId || `mr_${Date.now()}`;
+
     const payload = {
       id: `mr_${Date.now()}`,
       petId: form.petId,
@@ -98,17 +103,24 @@ export default function VetMedicalProcedure() {
       createdAt: new Date().toISOString(),
     };
 
+    const method = editingId ? "PUT" : "POST";
+    const url = editingId 
+      ? `http://localhost:5000/medical_records/${editingId}`
+      : "http://localhost:5000/medical_records";
+
     try {
-      const res = await fetch("http://localhost:5000/medical_records", {
-        method: "POST",
+      const res = await fetch(url, {
+        method: method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
 
       if (res.ok) {
+        setIsDraft(status === "draft");
         setOpenSuccessDialog(true);
         
         setForm({ procedureType: "", petId: "", date: "", notes: "" });
+        setEditingId(null);
         setSearch("");
         loadDrafts();
       } else {
@@ -128,6 +140,7 @@ export default function VetMedicalProcedure() {
   };
 
   const editDraft = (draft) => {
+    setEditingId(draft.id);
     setForm({
       procedureType: draft.type,
       petId: draft.petId,
@@ -346,15 +359,23 @@ export default function VetMedicalProcedure() {
             }
         }}
       >
-        <DialogTitle sx={{ fontWeight: 'bold', color: 'success.main', textAlign: 'center', fontSize: '1.5rem' }}>
-          Επιτυχής Καταχώριση!
+        <DialogTitle sx={{ fontWeight: 'bold', color: isDraft ? 'primary.main' : 'success.main', textAlign: 'center', fontSize: '1.5rem' }}>
+          {isDraft ? "Προσωρινή Αποθήκευση" : "Επιτυχής Καταχώριση!"}
         </DialogTitle>
         
         <DialogContent>
-          <DialogContentText sx={{ color: 'text.primary', textAlign: 'center', fontSize: '1.1rem', py: 2 }}>
-            Η ιατρική πράξη καταχωρήθηκε επιτυχώς.
-            <br />
-            Το ιστορικό του ζώου ενημερώθηκε.
+          <DialogContentText sx={{ color: 'primary', textAlign: 'center', fontSize: '1.1rem', py: 2 }}>
+            {isDraft ? (
+              <>
+                Η εγγραφή αποθηκεύτηκε στα πρόχειρα.<br />
+                Μπορείτε να τη συνεχίσετε αργότερα.
+              </>
+            ) : (
+              <>
+                Η ιατρική πράξη καταχωρήθηκε επιτυχώς.<br />
+                Το ιστορικό του ζώου ενημερώθηκε.
+              </>
+            )}
           </DialogContentText>
         </DialogContent>
         
@@ -367,15 +388,16 @@ export default function VetMedicalProcedure() {
           >
             Κλείσιμο
           </Button>
-
-          <Button 
-            onClick={handleGoToMedical} 
-            variant="contained" 
-            color="secondary"
-            sx={{ borderRadius: 2, px: 3, color: 'white' }}
-          >
-            Ιατρικά ζώων
-          </Button>
+          {!isDraft && (
+            <Button 
+                onClick={handleGoToMedical} 
+                variant="contained" 
+                color="secondary"
+                sx={{ borderRadius: 2, px: 3, color: 'white' }}
+            >
+                Ιατρικά ζώων
+            </Button>
+          )}
         </DialogActions>
       </Dialog>
 
