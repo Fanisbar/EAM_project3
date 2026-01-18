@@ -471,7 +471,7 @@ function AllLostPets() {
 
                     <Box sx={{ textAlign: 'center', mt: 6 }}>
                         <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 2 }}>
-                            Βρήκες κάποιο κατοικίδιο με κωδικό μικροτσίπ;
+                            Βρήκατε κάποιο κατοικίδιο με κωδικό μικροτσίπ;
                         </Typography>
                         <Button
                             variant="contained"
