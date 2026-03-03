@@ -11,6 +11,7 @@ import {
   Stack,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import Navigation from "../../components/Navigation";
 
 const faqs = [
   "Πώς καταχωρώ μία ιατρική πράξη;",
@@ -23,31 +24,16 @@ export default function VetHelp() {
   const navigate = useNavigate();
 
   return (
-    <Box sx={{ maxWidth: 900 }}>
-      {/* TOP ROW */}
-      <Stack
-        direction="row"
-        alignItems="center"
-        spacing={2}
-        sx={{ mb: 4 }}
-      >
-        <Button
-          variant="text"
-          onClick={() => navigate(-1)}
-        >
-          ← Επιστροφή
-        </Button>
-
-        <Breadcrumbs sx={{ fontSize: "0.85rem" }}>
-          <Link component={RouterLink} to="/" underline="hover">
-            Αρχική
-          </Link>
-          <Typography color="text.secondary">Κτηνίατρος</Typography>
-          <Typography color="text.primary" fontWeight={600}>
-            Βοήθεια
-          </Typography>
-        </Breadcrumbs>
-      </Stack>
+    <Box>
+      <Navigation
+        backLabel="Επιστροφή"
+        backPath="/vet"
+        crumbs={[
+          { label: "Αρχική", path: "/" },
+          { label: "Κτηνίατρος", path: "/vet" },
+          { label: "Βοήθεια" },
+        ]}
+      />
 
       <Typography variant="h2" sx={{ mb: 4 }}>
         Βοήθεια
