@@ -18,10 +18,12 @@ import {
   DialogTitle,
   DialogContent,
   DialogContentText,
-  DialogActions
+  DialogActions,
+  IconButton
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import Navigation from "../../components/Navigation";
+import DeleteIcon from "@mui/icons-material/Delete";
 
 export default function VetMedicalProcedure() {
   const navigate = useNavigate();
@@ -150,6 +152,29 @@ export default function VetMedicalProcedure() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const deleteDraft = async (draftId) => {
+    if (!window.confirm("Είστε σίγουροι ότι θέλετε να διαγράψετε αυτό το πρόχειρο;")) return;
+
+    try {
+      const res = await fetch(`http://localhost:5000/medical_records/${draftId}`, {
+        method: "DELETE",
+      });
+
+      if (res.ok) {
+        loadDrafts(); 
+        
+        if (editingId === draftId) {
+          handleClear();
+        }
+      } else {
+        alert("Αποτυχία διαγραφής πρόχειρου.");
+      }
+    } catch (error) {
+      console.error("Σφάλμα κατά τη διαγραφή:", error);
+      alert("Σφάλμα σύνδεσης.");
+    }
+  };
+
   return (
     <Box>
       <Navigation
@@ -274,7 +299,7 @@ export default function VetMedicalProcedure() {
               onClick={handleClear}
               disabled={loading}
             >
-              Καθαρισμός
+              Καθαρισμός όλων
             </Button>
 
             <Stack direction="row" spacing={2}>
@@ -326,12 +351,21 @@ export default function VetMedicalProcedure() {
                     </Typography>
                   </Box>
 
-                  <Button
-                    variant="outlined"
-                    onClick={() => editDraft(d)}
-                  >
-                    Συνέχεια επεξεργασίας
-                  </Button>
+                  <Stack direction="row" spacing={1} alignItems="center">
+                    <Button
+                      variant="outlined"
+                      onClick={() => editDraft(d)}
+                    >
+                      Συνέχεια επεξεργασίας
+                    </Button>
+                    <IconButton 
+                      color="error" 
+                      onClick={() => deleteDraft(d.id)}
+                      title="Διαγραφή πρόχειρου"
+                    >
+                      <DeleteIcon />
+                    </IconButton>
+                  </Stack>
                 </Stack>
               </Paper>
             ))}
