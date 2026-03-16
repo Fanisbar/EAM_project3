@@ -2,8 +2,6 @@ import { useState, useEffect } from "react";
 import {
   Box,
   Typography,
-  Breadcrumbs,
-  Link,
   Button,
   TextField,
   MenuItem,
@@ -15,7 +13,12 @@ import {
   DialogContent,
   DialogActions,
   DialogContentText,
-  IconButton
+  IconButton,
+  FormControl,
+  RadioGroup,
+  FormControlLabel,
+  Radio,
+  Avatar
 } from "@mui/material";
 import { Link as RouterLink, useNavigate } from "react-router-dom";
 import Navigation from "../../components/Navigation";
@@ -34,10 +37,25 @@ export default function VetEventReport() {
   const [editingId, setEditingId] = useState(null);
 
   const [form, setForm] = useState({
-    microchip: "", species: "", gender: "", name: "",
-    birthDate: "", eventType: "", eventDate: "", eventTime: "",
+    petId: "",
+    eventType: "", eventDate: "", eventTime: "",
     location: "", description: "",
   });
+
+  const [pets, setPets] = useState([]);
+  const [search, setSearch] = useState("");
+
+  useEffect(() => {
+    fetch("http://localhost:5000/pets")
+      .then((res) => res.json())
+      .then((data) => setPets(data));
+  }, []);
+
+  const filteredPets = pets.filter(
+    (pet) =>
+      pet.microchip?.includes(search) ||
+      pet.name.toLowerCase().includes(search.toLowerCase())
+  );
 
   // --- ΦΟΡΤΩΣΗ ΠΡΟΧΕΙΡΩΝ ---
   const loadDrafts = () => {
@@ -59,18 +77,19 @@ export default function VetEventReport() {
   const handleClear = () => {
     setEditingId(null);
     setForm({
-      microchip: "", species: "", gender: "", name: "",
-      birthDate: "", eventType: "", eventDate: "", eventTime: "",
+      petId: "",
+      eventType: "", eventDate: "", eventTime: "",
       location: "", description: "",
     });
+    setSearch("");
   };
 
   // --- ΕΠΕΞΕΡΓΑΣΙΑ ΠΡΟΧΕΙΡΟΥ ---
   const editDraft = (draft) => {
     setEditingId(draft.id);
     setForm({
-      microchip: draft.microchip || "", species: draft.species || "", gender: draft.gender || "",
-      name: draft.name || "", birthDate: draft.birthDate || "", eventType: draft.eventType || "",
+      petId: draft.petId || "", 
+      eventType: draft.eventType || "",
       eventDate: draft.eventDate || "", eventTime: draft.eventTime || "",
       location: draft.location || "", description: draft.description || "",
     });
@@ -102,7 +121,7 @@ export default function VetEventReport() {
   };
 
   const submitReport = async (saveStatus) => {
-    if (!form.microchip || !form.eventType) return;
+    if (!form.petId || !form.eventType) return;
 
     const reportId = editingId || `er_${Date.now()}`;
     const payload = {
@@ -169,63 +188,64 @@ export default function VetEventReport() {
           {/* ============================= */}
           <Box>
             <Typography variant="h4" sx={{ mb: 2 }}>
-              Ταυτότητα κατοικιδίου
+              Επιλογή κατοικιδίου
             </Typography>
 
             <Stack spacing={3}>
               <TextField
-                required
-                label="Αριθμός μικροτσίπ"
-                name="microchip"
-                value={form.microchip}
-                onChange={handleChange}
+                label="Αναζήτηση με όνομα ή microchip"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
               />
 
-              <Stack direction={{ xs: "column", md: "row" }} spacing={3}>
-                <TextField
-                  select
-                  fullWidth
-                  label="Είδος κατοικιδίου"
-                  name="species"
-                  value={form.species}
-                  onChange={handleChange}
+              <FormControl>
+                <RadioGroup
+                  value={form.petId}
+                  onChange={(e) =>
+                    setForm({ ...form, petId: e.target.value })
+                  }
                 >
-                  <MenuItem value="dog">Σκύλος</MenuItem>
-                  <MenuItem value="cat">Γάτα</MenuItem>
-                </TextField>
-
-                <TextField
-                  select
-                  fullWidth
-                  label="Φύλο"
-                  name="gender"
-                  value={form.gender}
-                  onChange={handleChange}
-                >
-                  <MenuItem value="male">Αρσενικό</MenuItem>
-                  <MenuItem value="female">Θηλυκό</MenuItem>
-                </TextField>
-              </Stack>
-
-              <Stack direction={{ xs: "column", md: "row" }} spacing={3}>
-                <TextField
-                  fullWidth
-                  label="Όνομα"
-                  name="name"
-                  value={form.name}
-                  onChange={handleChange}
-                />
-
-                <TextField
-                  fullWidth
-                  type="date"
-                  label="Ημερομηνία γέννησης"
-                  name="birthDate"
-                  InputLabelProps={{ shrink: true }}
-                  value={form.birthDate}
-                  onChange={handleChange}
-                />
-              </Stack>
+                  {filteredPets.map((pet) => (
+                    <Paper
+                      key={pet.id}
+                      variant="outlined"
+                      sx={{
+                        mb: 2,
+                        p: 2,
+                        cursor: "pointer",
+                        border:
+                          form.petId === pet.id
+                            ? "2px solid #1976d2"
+                            : "1px solid #e0e0e0",
+                      }}
+                      onClick={() =>
+                        setForm({ ...form, petId: pet.id })
+                      }
+                    >
+                      <FormControlLabel
+                        value={pet.id}
+                        control={<Radio />}
+                        label={
+                          <Box sx={{ display: "flex", gap: 2 }}>
+                            <Avatar src={pet.image}>
+                              {!pet.image && pet.name[0]}
+                            </Avatar>
+                            <Box>
+                              <Typography fontWeight="bold">
+                                {pet.name}
+                              </Typography>
+                              <Typography variant="body2">
+                                {pet.type} • {pet.microchip}
+                              </Typography>
+                            </Box>
+                          </Box>
+                        }
+                        sx={{ m: 0 }}
+                      />
+                    </Paper>
+                  ))}
+                </RadioGroup>
+              </FormControl>
             </Stack>
           </Box>
 
@@ -345,7 +365,9 @@ export default function VetEventReport() {
           </Typography>
         ) : (
           <Stack spacing={2}>
-            {drafts.map((d) => (
+            {drafts.map((d) => {
+              const draftPet = pets.find((p) => p.id === d.petId); // Βρίσκουμε το ζώο
+              return (
               <Paper key={d.id} variant="outlined" sx={{ p: 2 }}>
                 <Stack
                   direction={{ xs: "column", sm: "row" }}
@@ -355,7 +377,7 @@ export default function VetEventReport() {
                 >
                   <Box>
                     <Typography fontWeight="bold">
-                      {d.eventType || "Χωρίς τύπο"} - Microchip: {d.microchip}
+                      {d.eventType || "Χωρίς τύπο"} - Κατοικίδιο: {draftPet ? draftPet.name : "Άγνωστο"}
                     </Typography>
                     <Typography variant="body2" color="text.secondary">
                       {d.eventDate || "Χωρίς ημερομηνία"}
@@ -378,7 +400,7 @@ export default function VetEventReport() {
                   </Stack>
                 </Stack>
               </Paper>
-            ))}
+            )})}
           </Stack>
         )}
       </Paper>
