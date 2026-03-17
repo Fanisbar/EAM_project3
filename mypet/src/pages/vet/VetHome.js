@@ -13,7 +13,7 @@ const items = [
 export default function VetHome() {
   return (
     <Box sx={{ maxWidth: 1000, mx: "auto" }}>
-      <Typography variant="h2" sx={{ mb: 6, mt: 4 }}>
+      <Typography variant="h2" sx={{ mb: 10, mt: 6 }}>
         Μία πλατφόρμα για όλες τις υποχρεώσεις σας ως κτηνίατρος
       </Typography>
 
@@ -21,11 +21,11 @@ export default function VetHome() {
         sx={{
           display: "grid",
           gridTemplateColumns: "1fr 120px",
-          gap: 6,
+          gap: 1,
         }}
       >
         {/* TIMELINE */}
-        <Box sx={{ position: "relative", pl: 4 }}>
+        <Box sx={{ position: "relative", pl: 4 , mb: 6 }}>
           {/* Vertical line */}
           <Box
             sx={{
@@ -48,14 +48,14 @@ export default function VetHome() {
                     position: "absolute",
                     left: -2,
                     top: 12,
-                    width: 14,
-                    height: 14,
+                    width: 12,
+                    height: 12,
                     bgcolor: "primary.main",
                     borderRadius: "50%",
                   }}
                 />
 
-                <Typography sx={{ lineHeight: 1.6, fontSize: 24 }}>
+                <Typography sx={{ lineHeight: 1.6, fontSize: 22 }}>
                   {text}
                 </Typography>
               </Box>

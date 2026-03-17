@@ -13,18 +13,18 @@ export default function OwnerHome() {
   return (
     <Box sx={{ maxWidth: 1000, mx: "auto" }}>
       <Typography variant="h2" sx={{ mb: 6, mt: 4 }}>
-        Μία πλατφόρμα για όλες τις πληροφορίες για το κατοικίδιό σας
+        Μία πλατφόρμα, όλες οι πληροφορίες για το κατοικίδιό σας
       </Typography>
 
       <Box
         sx={{
           display: "grid",
           gridTemplateColumns: "1fr 120px",
-          gap: 6,
+          gap: 1,
         }}
       >
         {/* TIMELINE */}
-        <Box sx={{ position: "relative", pl: 4 }}>
+        <Box sx={{ position: "relative", pl: 4 , mb: 6 }}>
           {/* Vertical line */}
           <Box
             sx={{
@@ -47,14 +47,14 @@ export default function OwnerHome() {
                     position: "absolute",
                     left: -2,
                     top: 12,
-                    width: 14,
-                    height: 14,
+                    width: 12,
+                    height: 12,
                     bgcolor: "primary.main",
                     borderRadius: "50%",
                   }}
                 />
 
-                <Typography sx={{ lineHeight: 1.6, fontSize: 24 }}>
+                <Typography sx={{ lineHeight: 1.6, fontSize: 22 }}>
                   {text}
                 </Typography>
               </Box>
