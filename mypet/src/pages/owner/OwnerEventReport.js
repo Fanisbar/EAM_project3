@@ -63,9 +63,6 @@ export default function OwnerEventReport() {
       .then((res) => res.json())
       .then((data) => {
         setPets(data);
-        if (data.length > 0) {
-          setForm((prev) => ({ ...prev, pet: data[0].id }));
-        }
       });
     loadDrafts();
   }, [ownerId]);
@@ -77,7 +74,7 @@ export default function OwnerEventReport() {
   const handleClear = () => {
     setEditingId(null);
     setForm({
-      type: "", date: "", time: "", location: "", pet: pets.length > 0 ? pets[0].id : "", description: "",
+      type: "", date: "", time: "", location: "", pet: "", description: "",
     });
   };
 
