@@ -144,7 +144,7 @@ function App() {
           {/* ---------------- FALLBACK ---------------- */}
           <Route
             path="*"
-            element={<div style={{ padding: 40 }}>Σελίδα υπό κατασκευή</div>}
+            element={<Unauthorized />}
           />
         </Routes>
 
