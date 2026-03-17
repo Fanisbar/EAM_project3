@@ -165,6 +165,15 @@ export default function VetEventReport() {
     navigate("/vet/medical-records");
   };
 
+  // Λεξικό για να εμφανίζονται ωραία οι τίτλοι στα πρόχειρα
+  const eventTypeLabels = {
+    loss: "Απώλεια",
+    found: "Εύρεση",
+    transfer: "Μεταβίβαση",
+    adoption: "Υιοθεσία",
+    foster: "Αναδοχή"
+  };
+
   return (
     <Box sx={{ paddingTop: "" }}>
       <Navigation
@@ -377,10 +386,10 @@ export default function VetEventReport() {
                 >
                   <Box>
                     <Typography fontWeight="bold">
-                      {d.eventType || "Χωρίς τύπο"} - Κατοικίδιο: {draftPet ? draftPet.name : "Άγνωστο"}
+                      {eventTypeLabels[d.eventType] || "Χωρίς τύπο"}
                     </Typography>
                     <Typography variant="body2" color="text.secondary">
-                      {d.eventDate || "Χωρίς ημερομηνία"}
+                      {d.eventDate || "Χωρίς ημερομηνία"} • {draftPet ? draftPet.name : "Άγνωστο κατοικίδιο"}
                     </Typography>
                   </Box>
                   <Stack direction="row" spacing={1} alignItems="center">

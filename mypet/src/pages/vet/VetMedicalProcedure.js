@@ -334,41 +334,44 @@ export default function VetMedicalProcedure() {
           </Typography>
         ) : (
           <Stack spacing={2}>
-            {drafts.map((d) => (
-              <Paper key={d.id} variant="outlined" sx={{ p: 2 }}>
-                <Stack
-                  direction={{ xs: "column", sm: "row" }}
-                  justifyContent="space-between"
-                  alignItems="center"
-                  spacing={2}
-                >
-                  <Box>
-                    <Typography fontWeight="bold">
-                      {d.type}
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      {d.date}
-                    </Typography>
-                  </Box>
+            {drafts.map((d) => {
+              const draftPet = pets.find((p) => p.id === d.petId); // Βρίσκουμε το ζώο
+              return (
+                <Paper key={d.id} variant="outlined" sx={{ p: 2 }}>
+                  <Stack
+                    direction={{ xs: "column", sm: "row" }}
+                    justifyContent="space-between"
+                    alignItems="center"
+                    spacing={2}
+                  >
+                    <Box>
+                      <Typography fontWeight="bold">
+                        {d.type}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        {d.date} • {draftPet ? draftPet.name : "Άγνωστο κατοικίδιο"}
+                      </Typography>
+                    </Box>
 
-                  <Stack direction="row" spacing={1} alignItems="center">
-                    <Button
-                      variant="outlined"
-                      onClick={() => editDraft(d)}
-                    >
-                      Συνέχεια επεξεργασίας
-                    </Button>
-                    <IconButton 
-                      color="error" 
-                      onClick={() => deleteDraft(d.id)}
-                      title="Διαγραφή πρόχειρου"
-                    >
-                      <DeleteIcon />
-                    </IconButton>
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <Button
+                        variant="outlined"
+                        onClick={() => editDraft(d)}
+                      >
+                        Συνέχεια επεξεργασίας
+                      </Button>
+                      <IconButton 
+                        color="error" 
+                        onClick={() => deleteDraft(d.id)}
+                        title="Διαγραφή πρόχειρου"
+                      >
+                        <DeleteIcon />
+                      </IconButton>
+                    </Stack>
                   </Stack>
-                </Stack>
-              </Paper>
-            ))}
+                </Paper>
+              )
+            })}
           </Stack>
         )}
       </Paper>
