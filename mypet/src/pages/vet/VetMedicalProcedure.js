@@ -217,6 +217,7 @@ export default function VetMedicalProcedure() {
           <TextField
             label="Αναζήτηση με όνομα ή microchip"
             value={search}
+            required
             onChange={(e) => setSearch(e.target.value)}
           />
 
@@ -313,8 +314,8 @@ export default function VetMedicalProcedure() {
               <Button
                 variant="contained"
                 color="secondary"
+                disabled={!form.petId || !form.procedureType || !form.date}
                 onClick={() => submitRecord("submitted")}
-                disabled={loading}
               >
                 Επιβεβαίωση & καταχώριση
               </Button>

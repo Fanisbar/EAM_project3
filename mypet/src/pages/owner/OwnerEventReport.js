@@ -174,6 +174,7 @@ export default function OwnerEventReport() {
             fullWidth
             label="Τύπος δήλωσης"
             name="type"
+            required
             value={form.type}
             onChange={handleChange}
             disabled={isReadOnly}
@@ -215,7 +216,7 @@ export default function OwnerEventReport() {
 
           <Box>
             <Typography variant="h6" fontWeight="bold" sx={{ mb: 2 }}>
-              Επιλέξτε Κατοικίδιο
+              Επιλέξτε Κατοικίδιο*
             </Typography>
 
             <FormControl fullWidth>

@@ -355,6 +355,7 @@ export default function VetEventReport() {
               <Button
                 variant="contained"
                 color="secondary"
+                disabled={!form.petId || !form.eventType}
                 onClick={() => setConfirmOpen(true)}
               >
                 Οριστική υποβολή
