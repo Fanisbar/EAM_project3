@@ -60,8 +60,8 @@ npm start
 
 ## Ομάδα Ανάπτυξης
 
-- **Μαλχάζος Άγγελος-Νικόλαος** ([@Fanisbar](https://github.com/Fanisbar))
-- **Μπαρμπαρόσος Θεοφάνης** ([@aggelosmalchazos](https://github.com/aggelosmalchazos))
+- **Μαλχάζος Άγγελος-Νικόλαος** ([@aggelosmalchazos](https://github.com/aggelosmalchazos))
+- **Μπαρμπαρόσος Θεοφάνης** ([@Fanisbar](https://github.com/Fanisbar))
 - **Τζιμπράκου Ντιεγκίτος** ([@losbi](https://github.com/losbi))
 
 ---
