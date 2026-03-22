@@ -227,7 +227,7 @@ const BookAppointment = () => {
           crumbs={[{ label: "Αρχική", path: "/" }, { label: "Επιβεβαίωση" }]}
         />
         <Container maxWidth="md" sx={{ mt: 8, textAlign: "center" }}>
-          <Paper elevation={3} sx={{ p: 6, borderRadius: 4 }}>
+          <Paper elevation={3} sx={{ p: 6, borderRadius: 4, marginBottom: 12 }}>
             <CheckCircleIcon color="success" sx={{ fontSize: 100, mb: 3 }} />
             <Typography
               variant="h3"
@@ -235,7 +235,7 @@ const BookAppointment = () => {
               gutterBottom
               sx={{ color: "#2e7d32" }}
             >
-              Το ραντεβού κατοχυρώθηκε!
+              Το ραντεβού σας καταχωρήθηκε!
             </Typography>
             <Typography variant="h6" color="text.secondary" sx={{ mb: 5 }}>
               Θα λάβετε email επιβεβαίωσης στο{" "}
